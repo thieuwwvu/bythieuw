@@ -22,7 +22,7 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.6 — High-fideli
 
 | Task ID | Việc | Task Owner | Task Status | Acceptance Criteria |
 |---|---|---|---|---|
-| D-01 | Brand identity, information architecture, user flow, wireframe, design system | ChatGPT | In Review | Phase 2.1–2.5 đã được Owner duyệt, ghi DESIGN.md; chờ merge |
+| D-01 | Brand identity, information architecture, user flow, wireframe, design system | ChatGPT | Done | Phase 2.1–2.5 đã được Owner duyệt và merge PR #2 |
 | D-02 | Phản biện kỹ thuật cho đề xuất thiết kế | Claude | In Progress | Nêu rõ điểm khả thi, rủi ro và cách thay thế |
 | D-03 | Cung cấp thông tin dự án, tên thật và ảnh cá nhân | Project Owner | Ready | Đủ các mục "Cần trong Phase 2" ở mục 16 của PROJECT.md |
 | D-04 | High-fidelity UI, năm trang + Case Study + 404 | ChatGPT | In Progress | Các màn hình desktop/mobile, Light/Dark, VI/EN được Owner xem xét |
@@ -37,8 +37,9 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.6 — High-fideli
 | 2.3 | User Flow | Owner đã duyệt, ghi vào DESIGN.md |
 | 2.4 | Wireframe | Owner đã duyệt, ghi vào DESIGN.md |
 | 2.5 | Design System V1.0 chi tiết | Owner đã duyệt, ghi DESIGN.md |
-| 2.6 | High-fidelity UI | In Progress — bắt đầu Home |
-| 2.7–2.8 | Claude Technical Review, Final Approval | Backlog |
+| 2.6 | High-fidelity UI | In Progress — hiệu chỉnh R1–R19 trước khi duyệt Home/Projects |
+| 2.7 | Claude Technical Review | In Progress — đã merge review sơ bộ PR #4; chờ high-fidelity |
+| 2.8 | Final Approval | Backlog |
 
 ## Handover Notes
 
@@ -81,3 +82,10 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.6 — High-fideli
 - Chi tiết ở [DESIGN_REVIEW.md](DESIGN_REVIEW.md). Thiết kế khả thi với stack đã duyệt. Nên xử lý R1 đến R6 trước khi chốt Home và Projects.
 - Điểm chặn: static export lỗi khi chưa có case study nào được duyệt, nên cần thiết kế trạng thái 0, 1 và 2 dự án.
 - Owner đã duyệt R1, R2 và R15, ghi vào PROJECT.md (D15 đến D17). ChatGPT áp dụng được ngay và cập nhật DESIGN.md. Claude không sửa DESIGN.md. D-02 hoàn tất sau khi có high-fidelity.
+
+### 2027-01-02, ChatGPT → Claude / Owner: cập nhật sau phản biện sơ bộ (D-04)
+
+- PR #2 và #4 đã merge. Nhánh mới `design/phase-2-6` từ main commit e6675af68f5cdbd2da7b7259e8d15b8805093f6b. D-01 Done, D-02 In Progress (review sơ bộ hoàn thành; review hoàn chỉnh sau high-fidelity), D-04 In Progress.
+- DESIGN.md V0.6 đã tích hợp R1–R6 ưu tiên, R7–R19 ở cấp đặc tả, và D15–D17 đã duyệt. PROJECT.md mục 4, 5 đồng bộ Nhóm, CTA rỗng và copy email; không thay Publication Status.
+- Home/Projects cần thể hiện 0/1/≥2 dự án; mặc định thực tế 0. Chỉ sinh route case study khi có ít nhất một nội dung được duyệt. Không đưa mock nội dung/ảnh chưa duyệt vào public repository. Bản xem thiết kế riêng không phải code website.
+- Claude cần review high-fidelity, kiểm chứng static export/404 ở Cloudflare, font, contrast/focus, 320px, locale, theme, no-JS, Lighthouse và clipboard khi có bản chạy; chưa bắt đầu Phase 3. Favicon 16px production còn chờ.
