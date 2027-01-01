@@ -328,6 +328,9 @@ Ngân sách ưu tiên miễn phí. Mọi khoản chi phải được Owner duy�
 | D12 | Được dùng tên thật và ảnh cá nhân do Owner lựa chọn | Đã duyệt |
 | D13 | Lighthouse mục tiêu từ 90, kết hợp kiểm thử thủ công | Đã duyệt |
 | D14 | AI Procurement Assistant chỉ được giới thiệu qua ví dụ hoàn toàn giả lập, theo mục 5.2 | Đã duyệt. Thay thế nội dung D14 ở V1.1 |
+| D15 | Khi chưa có dự án nào được duyệt, Home ẩn khối dự án nổi bật và CTA phụ "Xem dự án" đổi thành "Liên hệ" | Đã duyệt (2027-01-02) |
+| D16 | Bộ lọc Projects dùng thuộc tính Nhóm: dự án 1, 2, 3 là Business; dự án 4, 5 là AI Lab | Đã duyệt (2027-01-02) |
+| D17 | Trang Contact có nút "Sao chép email" | Đã duyệt (2027-01-02) |
 | P01 | Ba giá trị của Publication Status | Đã duyệt |
 | P02 | Classification và Project Status của từng dự án | Đã duyệt |
 | P03 | Definition of Done và Acceptance Criteria chi tiết | Đã duyệt |
