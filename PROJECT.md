@@ -4,11 +4,11 @@
 |---|---|
 | Phiên bản | 1.2 |
 | Ngày | 2027-01-02 |
-| Trạng thái | ChatGPT đã review. Chờ Project Owner xác nhận các mục còn mở để kết thúc Phase 1 |
-| Nguồn | "Final Foundation Decisions" do Project Owner phê duyệt, hai bản review của ChatGPT (V1.0 và V1.1) |
+| Trạng thái | Project Owner đã phê duyệt các quyết định nền tảng. Có hiệu lực khi được merge vào `main` |
+| Nguồn | "Final Foundation Decisions" và "Final Foundation Approval" do Project Owner phê duyệt, hai bản review của ChatGPT (V1.0 và V1.1) |
 | Thay thế | V1.1 |
 
-**Cách đọc:** nội dung không có nhãn là đã được Project Owner duyệt. Nhãn **[Chờ duyệt]** đánh dấu đề xuất chưa có hiệu lực; mục 14 ghi rõ đề xuất nào đã được ChatGPT đồng ý. Khi hai nguồn khác nhau, quyết định của Owner được ưu tiên.
+**Cách đọc:** nội dung không có nhãn là đã được Project Owner duyệt. Mọi nội dung đều đã được Project Owner duyệt, trừ những mục ghi rõ là hoãn, chưa chọn hoặc còn thiếu. Khi các nguồn khác nhau, quyết định mới nhất của Owner được ưu tiên.
 
 Tài liệu này công khai. Không thêm vào đây bất kỳ thông tin nào thuộc danh sách cấm ở mục 9.
 
@@ -70,6 +70,8 @@ bythieuw tiếp nhận nhu cầu hợp tác theo từng dự án. Chưa cam kế
 
 ## 4. Phạm vi V1
 
+**Scope Freeze:** không bổ sung trang hoặc tính năng ngoài mục này nếu chưa có quyết định thay đổi chính thức của Owner.
+
 ### 4.1 Năm trang chính
 
 | Trang | Nội dung |
@@ -77,7 +79,7 @@ bythieuw tiếp nhận nhu cầu hợp tác theo từng dự án. Chưa cam kế
 | Home | Giới thiệu thương hiệu, thông điệp giá trị cho hộ kinh doanh và doanh nghiệp nhỏ, slogan, tổng quan ba nhóm giải pháp, dự án nổi bật, AI Lab preview, CTA khám phá giải pháp và liên hệ |
 | About | Giới thiệu cá nhân, định hướng, triết lý ứng dụng AI, kinh nghiệm và dự án thực tế, phương pháp làm việc, tên thật và ảnh do Owner chọn |
 | Services | Ba nhóm giải pháp, vấn đề khách hàng thường gặp, phạm vi hỗ trợ tiềm năng, dự án minh chứng, cách tiếp nhận nhu cầu, CTA liên hệ |
-| Projects | Danh sách, phân loại và trạng thái dự án, trang case study riêng, AI Lab là một nhóm, demo và kết quả khi đủ điều kiện công khai |
+| Projects | Danh sách, phân loại và trạng thái dự án, trang case study riêng cho dự án được phép công khai, AI Lab là một nhóm, demo và kết quả khi đủ điều kiện công khai |
 | Contact | Email, Facebook, CTA hợp tác, hướng dẫn gửi nhu cầu dự án |
 
 Khối Services trên Home chỉ giới thiệu tổng quan và dẫn đến trang Services. Website có thêm trang 404.
@@ -95,7 +97,7 @@ Khối Services trên Home chỉ giới thiệu tổng quan và dẫn đến tra
 
 Slug tiếng Anh dùng chung cho hai ngôn ngữ. Mọi route được tạo khi build.
 
-**[Chờ duyệt]** Xử lý địa chỉ gốc, ngôn ngữ và chuyển hướng:
+Xử lý địa chỉ gốc, ngôn ngữ và chuyển hướng:
 - `/` là một trang tĩnh nhỏ, chuyển đến ngôn ngữ người dùng đã chọn trước đó, mặc định là `/vi`. Trang có link dự phòng khi trình duyệt tắt JavaScript.
 - Không tự đoán ngôn ngữ theo trình duyệt, vì tiếng Việt là mặc định.
 - Khi đổi ngôn ngữ, lựa chọn được lưu trên trình duyệt và người dùng ở lại đúng trang tương ứng.
@@ -120,21 +122,30 @@ V1 dùng liên kết email và Facebook. Chưa bổ sung số điện thoại, Z
 |---|---|
 | Classification | **AI-powered**: sản phẩm có chức năng AI. **AI-built**: sản phẩm được xây dựng với sự hỗ trợ của AI. **AI-enabled Workflow**: quy trình công việc ứng dụng AI |
 | Project Status | Idea, Building, Testing, Live |
-| Publication Status **[Chờ duyệt]** | Pending Approval, Approved for Publication, Not for Publication |
+| Publication Status | Pending Approval, Approved for Publication, Not for Publication |
 
 ### 5.2 Danh sách dự án
 
-Project Status theo bản review của ChatGPT. Classification do Claude đề xuất từ mô tả của Owner. Cả hai đều **[Chờ duyệt]**. Một dự án có thể có nhiều Classification.
+Một dự án có thể có nhiều Classification nếu đáp ứng đúng định nghĩa. Classification được cập nhật khi có thêm thông tin thực tế, không tự suy diễn.
 
 | # | Dự án | Classification | Project Status | Publication Status |
 |---|---|---|---|---|
 | 1 | AI Content Automation | AI-enabled Workflow | Testing | Pending Approval |
-| 2 | Restaurant Management | AI-built | Chờ xác nhận | Pending Approval |
-| 3 | AI Procurement Assistant | AI-enabled Workflow | Chờ xác nhận | Pending Approval |
+| 2 | Restaurant Management (Quán Xiên Bẩn) | AI-built | Testing | Pending Approval |
+| 3 | AI Procurement Assistant | AI-enabled Workflow | Building | Pending Approval |
 | 4 | Personal AI Widgets (AI Lab) | AI-built | Testing | Pending Approval |
 | 5 | Building bythieuw | AI-built | Idea | Pending Approval |
 
-Về dự án 3: Owner đã trả lời trực tiếp câu hỏi "nơi làm việc có cho phép kể công khai về dự án mua hàng không" là **cho phép** (2027-01-02). Đây là xác nhận riêng cho dự án này, không suy ra từ nguyên tắc bảo mật chung. Publication Status vẫn là Pending Approval vì nội dung case study chưa được viết và duyệt. Việc được phép công khai không có nghĩa dự án ở trạng thái Live.
+Owner cho phép nêu tên Quán Xiên Bẩn công khai.
+
+**Quy định riêng cho AI Procurement Assistant:** chỉ giới thiệu qua ví dụ hoàn toàn giả lập.
+
+- Không công khai tên doanh nghiệp, tên nhà cung cấp, hợp đồng hoặc đơn giá thực tế.
+- Không dùng dữ liệu thực tế của doanh nghiệp, không tiết lộ quy trình nội bộ thuộc phạm vi bảo mật.
+- Hình ảnh, demo và case study dùng dữ liệu giả lập, và ghi rõ dữ liệu cùng tình huống là giả lập.
+- Ghi rõ vai trò kiểm tra và phê duyệt của con người.
+
+Owner cho phép xây dựng ví dụ giả lập. Điều này không có nghĩa doanh nghiệp đã cấp quyền công khai thông tin thực tế. Case study vẫn là Pending Approval cho đến khi nội dung cụ thể được duyệt.
 
 ### 5.3 Cấu trúc case study
 
@@ -144,7 +155,7 @@ Tên và mô tả; vấn đề; giải pháp; công nghệ; hình ảnh hoặc v
 
 - Chỉ đăng nội dung có trạng thái Approved for Publication.
 - Không suy diễn tính năng, kết quả, mức độ hoàn thiện hoặc quyền công khai khi Owner chưa cung cấp.
-- Dự án 3 chỉ dùng dữ liệu giả lập trong ảnh và demo, và ghi rõ con người phê duyệt các quyết định quan trọng.
+- Dự án 3 theo quy định riêng ở mục 5.2.
 - Chốt nội dung tiếng Việt trước, sau đó mới dịch sang tiếng Anh.
 - Nội dung chưa được phép công khai không đưa vào repository (kể cả bản nháp), sitemap hoặc bản build công khai. Trang case study chỉ được tạo cho dự án ở trạng thái Approved for Publication.
 
@@ -174,14 +185,17 @@ Màu sắc, typography, logo, design tokens và bố cục được xác định
 
 **Nguyên tắc:**
 - Không có server runtime riêng, Server Actions hoặc API động trong V1.
-- SEO có từ đầu: metadata, hreflang, sitemap, robots.txt. Canonical, hreflang và sitemap chỉ dùng cho trang nội dung chính thức, không dùng cho trang 404, địa chỉ gốc `/` và bản xem thử.
+- SEO có từ đầu: metadata, hreflang, sitemap, robots.txt. Canonical và hreflang dùng cho trang nội dung chính thức. Sitemap chỉ chứa URL chính thức được phép lập chỉ mục, không gồm trang 404, địa chỉ gốc `/` và bản xem thử.
+- Không dùng noindex như một biện pháp bảo mật. Nội dung chưa được phép công khai thì không đưa lên.
+- Phiên bản thư viện và khả năng tương thích được xác nhận khi thiết lập môi trường ở Phase 3.
+- Không đổi technology stack nếu chưa có lý do kỹ thuật rõ ràng và sự phê duyệt của Owner.
 - Nội dung tách khỏi component, component tái sử dụng được.
 - Hình ảnh được tối ưu trước hoặc trong khi build.
 - Quản lý dependency bằng lockfile.
 - Kiểm thử deployment thực tế trên Cloudflare ngay trong Phase 3, gồm truy cập trực tiếp từng URL.
 - Không thêm dịch vụ trả phí hoặc thư viện không cần thiết nếu Owner chưa duyệt.
 
-**[Chờ duyệt]** Bản khung và bản xem thử không cho công cụ tìm kiếm lập chỉ mục. Chỉ mở lập chỉ mục khi công bố V1.
+Bản khung và bản xem thử không cho công cụ tìm kiếm lập chỉ mục. Chỉ mở lập chỉ mục khi công bố V1.
 
 **Rủi ro đã biết:** nếu sau này chuyển sang tên miền riêng, các link cũ phải được chuyển hướng và thứ hạng tìm kiếm có thể bị ảnh hưởng tạm thời. Địa chỉ website cần nằm ở một chỗ duy nhất trong cấu hình để đổi dễ dàng.
 
@@ -204,7 +218,7 @@ Theo điều khoản của GitHub, người khác vẫn có thể xem và fork r
 
 Quy tắc thao tác chi tiết nằm trong `AGENTS.md`.
 
-## 10. Definition of Done **[Chờ duyệt]**
+## 10. Definition of Done
 
 Chỉ kiểm tra những điểm mà thay đổi có ảnh hưởng, và ghi trong Pull Request điểm nào không áp dụng kèm lý do. Điểm 1, 5, 7 và 8 luôn bắt buộc.
 
@@ -221,11 +235,11 @@ Một việc được coi là xong khi:
 
 Ví dụ: việc chỉ sửa tài liệu áp dụng các điểm 1, 5, 6, 7 và 8. Việc sửa một trang áp dụng điểm 3 và 4 cho trang đó, không phải kiểm tra lại toàn bộ website.
 
-## 11. Acceptance Criteria của V1 **[Chờ duyệt]**
+## 11. Acceptance Criteria của V1
 
 | Nhóm | Tiêu chí |
 |---|---|
-| Phạm vi | Đủ năm trang chính, trang case study và trang 404 ở cả tiếng Việt và tiếng Anh, đúng sitemap mục 4.2 |
+| Phạm vi | Đủ năm trang chính, trang case study của các dự án được phép công khai và trang 404 ở cả tiếng Việt và tiếng Anh, đúng sitemap mục 4.2 |
 | Điều hướng | Truy cập trực tiếp được từng URL. Không có link hỏng. Khi đổi ngôn ngữ, người dùng ở lại đúng trang tương ứng |
 | Giao diện | Lần đầu theo hệ điều hành, lựa chọn được giữ sau khi tải lại, không nháy màu |
 | Liên hệ | Link email và Facebook mở đúng địa chỉ trên desktop và mobile |
@@ -258,7 +272,7 @@ Lighthouse là công cụ hỗ trợ, không thay thế kiểm thử thủ công
 
 GitHub là Single Source of Truth. Mỗi phần mã nguồn chỉ có một AI chỉnh sửa tại một thời điểm. Hai AI không tự thay đổi quyết định đã duyệt.
 
-### Quản lý thay đổi **[Chờ duyệt]**
+### Quản lý thay đổi
 
 1. Người đề xuất ghi thay đổi, lý do và ảnh hưởng đến phạm vi, chi phí, thời gian.
 2. AI còn lại phản biện.
@@ -267,7 +281,7 @@ GitHub là Single Source of Truth. Mỗi phần mã nguồn chỉ có một AI c
 
 **Decision Status:** Chờ duyệt, Đã duyệt, Từ chối, Đã thay thế.
 
-### Xem thử và quay lại bản cũ **[Chờ duyệt]**
+### Xem thử và quay lại bản cũ
 
 - **Preview Deployment:** PR thay đổi giao diện hoặc bản chạy có link xem thử riêng, không được lập chỉ mục.
 - **Rollback:** nếu bản mới lỗi, đưa bản deploy trước đó trên Cloudflare trở lại, sau đó revert Pull Request trên GitHub để `main` khớp với bản đang chạy. Ghi sự cố vào `TASKS.md`.
@@ -279,11 +293,20 @@ Mỗi việc trong `TASKS.md` có Task ID, Task Owner, Task Status, Acceptance C
 
 | Phase | Nội dung |
 |---|---|
-| 1. Foundation | PROJECT.md V1.1, Decision Log, repository public, README, AGENTS, TASKS, quy trình quản lý |
+| 1. Foundation | PROJECT.md V1.1, Decision Log, repository public, README, AGENTS, TASKS, SETUP, quy trình quản lý |
 | 2. Branding & Design | Brand identity, sitemap, information architecture, user flow, wireframe, design system, Dark và Light Mode, thiết kế năm trang chính, DESIGN.md |
 | 3. MVP Development | Khởi tạo Next.js, static export, CI, triển khai website khung sớm trên Cloudflare, năm trang chính, đa ngôn ngữ, SEO kỹ thuật, kiểm thử deployment |
 | 4. Launch | Hoàn thiện nội dung, kiểm thử và nghiệm thu, analytics cơ bản nếu phù hợp, công bố trên tên miền miễn phí của Cloudflare |
 | 5. Commercialization & Expansion | Mở rộng dịch vụ, case study, AI Lab, Journal, công cụ AI, tính năng nâng cao, tên miền riêng khi Owner quyết định |
+
+### Điều kiện kết thúc Phase 1
+
+- PROJECT.md V1.2 cập nhật đầy đủ, Decision Log phản ánh đúng quyết định của Owner.
+- P01 đến P06 đã được duyệt, P07 được hoãn.
+- Phạm vi V1 đã chốt.
+- Repository public được thiết lập an toàn.
+- README, AGENTS, TASKS và SETUP đã được chuẩn bị.
+- Quy trình phối hợp và bàn giao được thống nhất.
 
 Ngân sách ưu tiên miễn phí. Mọi khoản chi phải được Owner duyệt trước.
 
@@ -295,25 +318,25 @@ Ngân sách ưu tiên miễn phí. Mọi khoản chi phải được Owner duy�
 | D02 | Home ưu tiên hộ kinh doanh và doanh nghiệp nhỏ | Đã duyệt |
 | D03 | Năm trang chính. Services có khối tổng quan trên Home và trang độc lập | Đã duyệt |
 | D04 | AI Lab là một nhóm trong Projects, Journal để sau V1 | Đã duyệt |
-| D05 | Ba nhóm giải pháp, hợp tác theo từng dự án, không có bảng giá cố định | Chờ Owner xác nhận lại. Có trong Final Foundation Decisions, mục 2 |
-| D06 | Slug tiếng Anh dùng chung cho hai ngôn ngữ | Chờ Owner xác nhận lại. Có trong Final Foundation Decisions, mục 4 |
+| D05 | Ba nhóm giải pháp, hợp tác theo từng dự án, không có bảng giá cố định | Đã duyệt |
+| D06 | Slug tiếng Anh dùng chung cho hai ngôn ngữ | Đã duyệt |
 | D07 | Dark và Light Mode, mặc định theo hệ điều hành | Đã duyệt |
 | D08 | Next.js Static Export trên Cloudflare Workers Free, Static Assets | Đã duyệt |
 | D09 | Repository public, chưa cấp giấy phép mã nguồn mở | Đã duyệt |
 | D10 | Chưa mua tên miền riêng, launch trên tên miền miễn phí của Cloudflare | Đã duyệt |
 | D11 | Liên hệ qua email và Facebook, không có form | Đã duyệt |
 | D12 | Được dùng tên thật và ảnh cá nhân do Owner lựa chọn | Đã duyệt |
-| D13 | Lighthouse mục tiêu từ 90, kết hợp kiểm thử thủ công | Chờ Owner xác nhận lại. Có trong Final Foundation Decisions, mục 9 |
-| D14 | Dự án AI Procurement Assistant được phép giới thiệu công khai, dữ liệu nhạy cảm giữ kín | Đã duyệt. Owner trả lời trực tiếp ngày 2027-01-02 |
-| P01 | Ba giá trị của Publication Status | Chờ Owner duyệt. ChatGPT đồng ý |
-| P02 | Classification và Project Status của từng dự án | Chờ Owner duyệt. ChatGPT đồng ý có điều kiện: trạng thái dự án 2 và 3 do Owner xác nhận, một dự án được có nhiều Classification |
-| P03 | Definition of Done và Acceptance Criteria chi tiết | Chờ Owner duyệt. ChatGPT đồng ý, đã áp dụng các chỉnh sửa |
-| P04 | Xử lý địa chỉ gốc `/`, ngôn ngữ và chuyển hướng | Chờ Owner duyệt. ChatGPT đồng ý |
-| P05 | Chặn lập chỉ mục bản thử nghiệm cho đến khi công bố V1 | Chờ Owner duyệt. ChatGPT đồng ý |
-| P06 | Quy trình quản lý thay đổi, preview và rollback | Chờ Owner duyệt. ChatGPT đồng ý, đã áp dụng các chỉnh sửa |
+| D13 | Lighthouse mục tiêu từ 90, kết hợp kiểm thử thủ công | Đã duyệt |
+| D14 | AI Procurement Assistant chỉ được giới thiệu qua ví dụ hoàn toàn giả lập, theo mục 5.2 | Đã duyệt. Thay thế nội dung D14 ở V1.1 |
+| P01 | Ba giá trị của Publication Status | Đã duyệt |
+| P02 | Classification và Project Status của từng dự án | Đã duyệt |
+| P03 | Definition of Done và Acceptance Criteria chi tiết | Đã duyệt |
+| P04 | Xử lý địa chỉ gốc `/`, ngôn ngữ và chuyển hướng | Đã duyệt |
+| P05 | Chặn lập chỉ mục bản thử nghiệm cho đến khi công bố V1 | Đã duyệt |
+| P06 | Quy trình quản lý thay đổi, preview và rollback | Đã duyệt |
 | P07 | Công cụ analytics | Hoãn, không cản trở Phase 2 |
 
-Các quyết định D01 đến D14 được ghi nhận ngày 2027-01-01 và 2027-01-02.
+Các quyết định trên được ghi nhận ngày 2027-01-01 và 2027-01-02.
 
 ## 15. Lịch sử thay đổi
 
@@ -321,11 +344,17 @@ Các quyết định D01 đến D14 được ghi nhận ngày 2027-01-01 và 202
 
 - Thêm KPI (mục 2).
 - Trang 404 phải trả về HTTP status 404 thực sự (mục 4.2, 11).
-- Một dự án được có nhiều Classification. Ghi rõ nguồn xác nhận quyền công khai dự án 3 (mục 5.2, D14).
+- Một dự án được có nhiều Classification (mục 5.2).
+- Chốt Project Status: Restaurant Management là Testing, AI Procurement Assistant là Building (mục 5.2).
+- AI Procurement Assistant chỉ giới thiệu qua ví dụ hoàn toàn giả lập (mục 5.2, D14).
+- Cho phép nêu tên Quán Xiên Bẩn (mục 5.2).
+- Thêm Scope Freeze cho V1 (mục 4).
+- Không dùng noindex để bảo mật, không đổi stack khi chưa được duyệt (mục 7).
+- Thêm điều kiện kết thúc Phase 1 (mục 13).
 - Nội dung chưa được phép công khai không vào repository, sitemap hoặc bản build (mục 5.4, 11).
 - Canonical, hreflang và sitemap chỉ áp dụng cho trang nội dung chính thức (mục 7, 11).
 - Definition of Done kiểm tra theo phạm vi ảnh hưởng của từng việc (mục 10).
-- D05, D06, D13 chuyển sang chờ Owner xác nhận lại. Cập nhật ý kiến của ChatGPT cho P01 đến P07 (mục 14).
+- Owner duyệt P01 đến P06 và xác nhận chính thức D05, D06, D13. P07 được hoãn (mục 14).
 
 ### V1.1 so với V1.0
 
@@ -349,20 +378,16 @@ Các quyết định D01 đến D14 được ghi nhận ngày 2027-01-01 và 202
 
 ## 16. Còn thiếu hoặc chưa được xác nhận
 
-### Cần trước khi kết thúc Phase 1
-1. Owner duyệt các mục P01 đến P06 và xác nhận lại D05, D06, D13 trong Decision Log.
-2. Project Status của Restaurant Management và AI Procurement Assistant.
-
 ### Cần trong Phase 2
 Không cần hoàn thiện toàn bộ nội dung case study trước khi bắt đầu Phase 2.
 
-3. Tên thật và ảnh cá nhân mà Owner chọn để hiển thị.
-4. Restaurant Management: tính năng, tình trạng sử dụng thực tế, phần mềm có chức năng AI hay không, và có được nêu tên quán không.
-5. AI Content Automation: nền tảng đang dùng, chủ đề, link công khai, bước nào có người duyệt.
-6. AI Procurement Assistant: là ứng dụng riêng hay quy trình dùng công cụ có sẵn, kèm một ví dụ giả lập.
-7. Personal AI Widgets: ảnh màn hình đã che thông tin cá nhân.
+1. Tên thật và ảnh cá nhân mà Owner chọn để hiển thị.
+2. Restaurant Management: tính năng, và phần mềm có chức năng AI hay không.
+3. AI Content Automation: nền tảng đang dùng, chủ đề, link công khai, bước nào có người duyệt.
+4. AI Procurement Assistant: là ứng dụng riêng hay quy trình dùng công cụ có sẵn, và tình huống giả lập muốn minh họa.
+5. Personal AI Widgets: ảnh màn hình đã che thông tin cá nhân.
 
 ### Cần trước khi launch
-8. Số liệu kết quả có bằng chứng cho từng dự án, nếu muốn công bố.
-9. Duyệt Publication Status cho từng case study.
-10. Công cụ analytics, nếu dùng.
+6. Số liệu kết quả có bằng chứng cho từng dự án, nếu muốn công bố.
+7. Duyệt Publication Status cho từng case study.
+8. Công cụ analytics, nếu dùng.
