@@ -82,7 +82,7 @@ bythieuw tiếp nhận nhu cầu hợp tác theo từng dự án. Chưa cam kế
 | Projects | Danh sách, phân loại và trạng thái dự án, trang case study riêng cho dự án được phép công khai, AI Lab là một nhóm, demo và kết quả khi đủ điều kiện công khai |
 | Contact | Email, Facebook, CTA hợp tác, hướng dẫn gửi nhu cầu dự án |
 
-Khối Services trên Home chỉ giới thiệu tổng quan và dẫn đến trang Services. D15: nếu không có dự án Approved for Publication, ẩn Featured Projects và AI Lab preview, CTA phụ Hero là Liên hệ; có dự án thì CTA phụ Xem dự án. D17: trang Contact hiển thị email dạng text chọn được và nút Sao chép email. Website có thêm trang 404.
+Khối Services trên Home chỉ giới thiệu tổng quan và dẫn đến trang Services. D15: nếu không có dự án Approved for Publication, ẩn Featured Projects và AI Lab preview, CTA phụ Hero là Liên hệ; có dự án thì CTA phụ Xem dự án. D17: trang Contact hiển thị email dạng text chọn được và nút Sao chép email. D18: Home VI dùng tên nhóm tiếng Anh, Services VI dùng tên nhóm tiếng Việt. D19: khi 0 dự án công khai, CTA About và 404 dẫn Services; menu vẫn có Projects. D20: About ẩn section không có nội dung được duyệt. Website có thêm trang 404.
 
 ### 4.2 Sitemap
 
@@ -356,8 +356,8 @@ Bổ sung log theo phê duyệt của Owner, chi tiết tại [DESIGN.md](DESIGN
 | DS-03 | User Flow: bốn nhóm, ưu tiên Business Owner, CTA/interaction flow, conversion measurement | Đã duyệt |
 | DS-04 | Wireframe: max-width 1200px, responsive grid, layout desktop/mobile, sticky header, motion tối giản | Đã duyệt |
 | DS-05 | Design System V1.0: tokens, typography, spacing, component/states, motion, media, accessibility | Đã duyệt |
-| DS-06 | High-fidelity UI | Prototype riêng đủ màn hình; In Review, chưa duyệt cuối |
-| DS-07 | Technical review | Đã có phản biện sơ bộ trong DESIGN_REVIEW.md; prototype sẵn sàng bàn giao review hoàn chỉnh |
+| DS-06 | High-fidelity UI | Prototype V0.8 riêng đã hiệu chỉnh sau Phase 2.7; In Review, chưa duyệt cuối |
+| DS-07 | Technical review | Review hoàn chỉnh của Claude đã merge PR #6; T1–T21 đã hiệu chỉnh trong V0.8, chờ Claude kiểm tra lại |
 | DS-08 | Final DESIGN.md | Chưa hoàn thành |
 
 ## 15. Lịch sử thay đổi

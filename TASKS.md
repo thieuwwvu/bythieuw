@@ -1,6 +1,6 @@
 # Tiến độ và bàn giao
 
-Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.6 — High-fidelity UI In Review; chuẩn bị Phase 2.7 technical review. Phase 1 đã hoàn thành**.
+Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.7 — Prototype V0.8 đã hiệu chỉnh, chờ Claude retest; Phase 2.6 In Review. Phase 1 đã hoàn thành**.
 
 **Task Status:** Backlog, Ready, In Progress, In Review, Blocked, Done. Mỗi việc có một Task Owner duy nhất.
 
@@ -37,8 +37,8 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.6 — High-fideli
 | 2.3 | User Flow | Owner đã duyệt, ghi vào DESIGN.md |
 | 2.4 | Wireframe | Owner đã duyệt, ghi vào DESIGN.md |
 | 2.5 | Design System V1.0 chi tiết | Owner đã duyệt, ghi DESIGN.md |
-| 2.6 | High-fidelity UI | In Review — prototype riêng đủ màn hình, chờ Owner duyệt |
-| 2.7 | Claude Technical Review | In Progress — review sơ bộ PR #4 đã merge; prototype riêng sẵn sàng để Owner chuyển cho Claude review |
+| 2.6 | High-fidelity UI | In Review — prototype V0.8 đã sửa T1–T21, chờ retest và Owner duyệt |
+| 2.7 | Claude Technical Review | In Progress — PR #6 đã merge; Claude retest prototype V0.8 sau hiệu chỉnh |
 | 2.8 | Final Approval | Backlog |
 
 ## Handover Notes
@@ -96,3 +96,10 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.6 — High-fideli
 - DESIGN.md V0.7 ghi phạm vi và checklist màn hình; R1–R19 tiếp tục là baseline. Đã kiểm tra logic tạo 162 tổ hợp và cú pháp script, chưa kiểm tra được browser render, bố cục ở các viewport, font thực, clipboard thực, keyboard, screen reader, SEO/404 HTTP và Lighthouse. Không phải sản phẩm đang chạy.
 - Claude (D-02): nhận file prototype từ Owner để review thiết kế theo DESIGN.md V0.7, PROJECT.md và DESIGN_REVIEW.md trên PR #5. Ưu tiên điều kiện không dự án/không route giả, các viewport, menu theme, accessibility, locale, no-JS, static export, link Contact, meta Case Study; phân biệt lỗi thiết kế với việc cần kiểm thử tại Phase 3. Ghi rõ blocker, giải pháp, việc còn chờ; chưa bắt đầu code production.
 - D-04 In Review, D-02 In Progress. Owner chưa duyệt cuối toàn bộ UI; D-05/Phase 2.8 chưa bắt đầu. Favicon production, nội dung case study, ảnh và các kiểm thử runtime chưa hoàn tất. Không tự merge PR #5 hoặc chuyển sang Phase 3.
+
+### 2027-01-02, ChatGPT → Claude / Owner: Phase 2.7 — hiệu chỉnh V0.8
+
+- PR #6 đã merge vào main; nhánh `design/phase-2-6` (PR #5) đã đồng bộ main, giữ D18–D20 của Owner. DESIGN.md V0.8 mục 7 đối chiếu T1–T21, sửa toàn bộ mức A và B ở prototype/đặc tả. D-04 In Review, D-02 In Progress chờ retest. Không merge PR #5 hoặc bắt đầu Phase 3.
+- Prototype HTML riêng đã được xuất lại cho Owner chuyển trực tiếp Claude; không commit hoặc deploy. Có 9 màn hình, 0/1/2/3 dự án mẫu, VI/EN, Light/Dark/System, ảnh/không ảnh, đầy đủ/rút gọn; 7 kích thước kiểm tra và fit. Hình mẫu AI được ghi nhãn, không phải ảnh dự án thật. Home VI/EN có fallback tĩnh nếu JS bị chặn; muốn thử đầy đủ cần mở file bằng trình duyệt.
+- ChatGPT đã kiểm tra cú pháp/DOM tĩnh, logic 864 tổ hợp và event selector T1; chưa có Chromium chạy được để xác nhận layout, menu/clipboard thực, axe/font thật. Claude kiểm tra lại trên Chromium với Be Vietnam Pro và IBM Plex Mono; ưu tiên T1–T6, thử cả hai biến thể T5, sau đó T7–T21. Kết quả ghi bổ sung DESIGN_REVIEW.md trên nhánh riêng theo quy trình; Owner duyệt cuối sau khi retest đạt.
+- Điều kiện Phase 3: retest kỹ thuật đạt, Owner duyệt cuối/merge PR #5 và duyệt copy VI. Không thay stack, Publication Status, không công khai prototype.
