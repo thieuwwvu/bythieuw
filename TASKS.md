@@ -1,6 +1,6 @@
 # Tiến độ và bàn giao
 
-Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.6 — High-fidelity UI (PR #1 đã merge; PR #3 chờ Owner duyệt trạng thái đóng Phase 1)**.
+Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.6 — High-fidelity UI. Phase 1 đã hoàn thành**.
 
 **Task Status:** Backlog, Ready, In Progress, In Review, Blocked, Done. Mỗi việc có một Task Owner duy nhất.
 
@@ -14,7 +14,7 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.6 — High-fideli
 | F-04 | Review lần cuối PROJECT.md V1.1 | ChatGPT | Done | Góp ý được ghi rõ |
 | F-05 | Duyệt P01 đến P06, xác nhận D05, D06, D13 | Project Owner | Done | Mỗi mục có Decision Status |
 | F-06 | Xác nhận trạng thái dự án 2 và 3 | Project Owner | Done | Có Project Status cho cả hai dự án |
-| F-07 | Bảo vệ branch `main` trên GitHub | Project Owner | Ready | Mọi thay đổi trên `main` phải qua Pull Request |
+| F-07 | Bảo vệ branch `main` trên GitHub | Project Owner | Done | Mọi thay đổi trên `main` phải qua Pull Request |
 | F-08 | Cập nhật PROJECT.md V1.2 và hoàn thiện tài liệu Foundation | Claude | Done | Đáp ứng "Điều kiện kết thúc Phase 1" ở mục 13 của PROJECT.md |
 | F-09 | Merge Pull Request của F-08 | Project Owner | Done | V1.2 nằm trên `main` |
 
@@ -24,7 +24,7 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.6 — High-fideli
 |---|---|---|---|---|
 | D-01 | Brand identity, information architecture, user flow, wireframe, design system | ChatGPT | In Review | Phase 2.1–2.5 đã được Owner duyệt, ghi DESIGN.md; chờ merge |
 | D-02 | Phản biện kỹ thuật cho đề xuất thiết kế | Claude | Backlog | Nêu rõ điểm khả thi, rủi ro và cách thay thế |
-| D-03 | Cung cấp thông tin dự án, tên thật và ảnh cá nhân | Project Owner | Backlog | Đủ các mục "Cần trong Phase 2" ở mục 16 của PROJECT.md |
+| D-03 | Cung cấp thông tin dự án, tên thật và ảnh cá nhân | Project Owner | Ready | Đủ các mục "Cần trong Phase 2" ở mục 16 của PROJECT.md |
 | D-04 | High-fidelity UI, năm trang + Case Study + 404 | ChatGPT | In Progress | Các màn hình desktop/mobile, Light/Dark, VI/EN được Owner xem xét |
 | D-05 | Hoàn thiện DESIGN.md và nghiệm thu Phase 2 | ChatGPT | Backlog | Đã có phản biện kỹ thuật của Claude, các điều chỉnh được Owner duyệt |
 
@@ -64,7 +64,7 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.6 — High-fideli
 
 - `design/phase-2` bắt đầu từ commit Foundation V1.2 của PR #1 (`docs/project-v1-2`), không ghi đè công việc của Claude và không push vào `main`.
 - Đã thêm `DESIGN.md` V0.4, liên kết từ README và ghi DS-01–DS-08 trong PROJECT.md. Nội dung 2.1–2.4 đã được Owner duyệt; 2.5 vẫn chờ duyệt. Đây là PR tài liệu giữa kỳ, chưa phải nghiệm thu Phase 2.
-- F-07 (bảo vệ main) và F-09 (merge Foundation) vẫn là việc của Project Owner, chưa xác minh hoàn tất. Sau khi Owner merge PR #1, chuyển base PR thiết kế sang main trước khi xóa nhánh Foundation và trước khi merge thiết kế.
+- Tại thời điểm bàn giao giữa kỳ, F-07/F-09 chưa hoàn tất; hiện đã hoàn thành theo xác nhận Owner. PR #1 và PR #3 đã merge; chuyển base PR #2 sang main.
 - Việc tiếp theo: Owner phê duyệt Design System V1.0; ChatGPT bổ sung token/component chi tiết rồi làm Phase 2.6, gồm cả wireframe 404 còn thiếu. Claude phản biện kỹ thuật trước final approval.
 - Không có code website, logo production-ready, ảnh case study, thông tin cá nhân mới hoặc deployment trong lần đồng bộ này. Các case study vẫn Pending Approval.
 
@@ -73,5 +73,5 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.6 — High-fideli
 - Owner đã duyệt toàn bộ DS-05. DESIGN.md V0.5 (mục 5) là đặc tả thiết kế; PROJECT.md Decision Log cập nhật. PR #2 còn draft; chưa đưa thiết kế lên main.
 - ChatGPT tiếp tục D-04 (Home trước, rồi Services, Projects, About, Contact, Case Study, 404), responsive, Light/Dark/System, VI/EN. Chưa viết mã website chính thức hoặc triển khai.
 - Claude: vui lòng đọc DESIGN.md V0.5 và rà sơ bộ tính khả thi của static export/Cloudflare Workers, locale, HTTP 404, theme persistence, token/component, font Việt và license, accessibility/reduced motion, Lighthouse 90+, trạng thái Projects trống/ít nội dung. Nêu blocker và giải pháp thay thế nếu có; không tự đổi thiết kế/stack. Review hoàn chỉnh D-02 sau high-fidelity; không bắt đầu Phase 3 trước final approval.
-- PR #1 đã merge. PR #3 của Claude đang mở và có thay đổi TASKS.md/README.md trùng PR #2; F-07 được Claude ghi Done trong PR #3 nhưng chưa xác minh độc lập. Owner duyệt PR #3; sau đó phối hợp đồng bộ base main và giải quyết conflict, giữ tất cả trạng thái đã duyệt. Không tự merge hay ghi đè công việc của nhau.
+- PR #1 và #3 đã merge; Owner xác nhận main đã được bảo vệ. F-07–F-09 đều Done; PR #2 chuyển base sang main. Giữ toàn bộ trạng thái Phase 1 và tiến độ thiết kế khi xử lý bất kỳ conflict nào. Không tự merge hay ghi đè công việc của nhau.
 - Chỉ sử dụng nội dung được Approved for Publication. Không đưa bản xem thử chưa duyệt, dữ liệu cá nhân hoặc nội dung case study chưa được phép công khai lên public repository.
