@@ -16,6 +16,13 @@
 6. Không thêm dịch vụ trả phí hoặc thư viện không cần thiết nếu chưa được duyệt.
 7. Trao đổi và viết tài liệu bằng tiếng Việt, dùng thuật ngữ tiếng Anh khi cần.
 
+## Phối hợp
+1. ChatGPT đề xuất yêu cầu hoặc thiết kế, Claude phản biện kỹ thuật, Project Owner quyết định.
+2. Claude phát triển trên branch riêng và mở Pull Request, ChatGPT review, Project Owner merge.
+3. Quyết định chỉ có hiệu lực khi đã ghi vào Decision Log trong `PROJECT.md` trên `main`.
+4. Không thêm trang hoặc tính năng ngoài phạm vi V1, không đổi technology stack, nếu Owner chưa duyệt.
+5. Khi thiếu thông tin thì hỏi Owner, không tự suy diễn.
+
 ## Bảo mật cho public repository
 Repository này là public. Mọi thứ đã đẩy lên đều có thể bị người khác lưu lại, kể cả khi xóa sau đó.
 
@@ -28,6 +35,7 @@ Repository này là public. Mọi thứ đã đẩy lên đều có thể bị n
 
 **Trước mỗi commit:**
 - Xem lại toàn bộ thay đổi, gồm cả ảnh chụp màn hình và metadata của ảnh.
+- Không dùng noindex như một biện pháp bảo mật.
 - Không commit file `.env`. Chỉ dùng `.env.example` với giá trị giả.
 - Dùng địa chỉ noreply cho Git, không dùng email thật.
 - Chỉ đưa nội dung dự án ở trạng thái Approved for Publication. Nội dung chưa duyệt không đưa lên, kể cả bản nháp.
