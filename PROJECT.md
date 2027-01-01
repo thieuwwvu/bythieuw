@@ -82,7 +82,7 @@ bythieuw tiếp nhận nhu cầu hợp tác theo từng dự án. Chưa cam kế
 | Projects | Danh sách, phân loại và trạng thái dự án, trang case study riêng cho dự án được phép công khai, AI Lab là một nhóm, demo và kết quả khi đủ điều kiện công khai |
 | Contact | Email, Facebook, CTA hợp tác, hướng dẫn gửi nhu cầu dự án |
 
-Khối Services trên Home chỉ giới thiệu tổng quan và dẫn đến trang Services. Website có thêm trang 404.
+Khối Services trên Home chỉ giới thiệu tổng quan và dẫn đến trang Services. D15: nếu không có dự án Approved for Publication, ẩn Featured Projects và AI Lab preview, CTA phụ Hero là Liên hệ; có dự án thì CTA phụ Xem dự án. D17: trang Contact hiển thị email dạng text chọn được và nút Sao chép email. Website có thêm trang 404.
 
 ### 4.2 Sitemap
 
@@ -116,25 +116,26 @@ V1 dùng liên kết email và Facebook. Chưa bổ sung số điện thoại, Z
 
 ## 5. Dự án và nội dung
 
-### 5.1 Ba thuộc tính độc lập
+### 5.1 Bốn thuộc tính độc lập (D16)
 
 | Thuộc tính | Giá trị |
 |---|---|
 | Classification | **AI-powered**: sản phẩm có chức năng AI. **AI-built**: sản phẩm được xây dựng với sự hỗ trợ của AI. **AI-enabled Workflow**: quy trình công việc ứng dụng AI |
 | Project Status | Idea, Building, Testing, Live |
 | Publication Status | Pending Approval, Approved for Publication, Not for Publication |
+| Nhóm | Business, AI Lab (dùng để lọc Projects; độc lập với ba thuộc tính trên) |
 
 ### 5.2 Danh sách dự án
 
 Một dự án có thể có nhiều Classification nếu đáp ứng đúng định nghĩa. Classification được cập nhật khi có thêm thông tin thực tế, không tự suy diễn.
 
-| # | Dự án | Classification | Project Status | Publication Status |
-|---|---|---|---|---|
-| 1 | AI Content Automation | AI-enabled Workflow | Testing | Pending Approval |
-| 2 | Restaurant Management (Quán Xiên Bẩn) | AI-built | Testing | Pending Approval |
-| 3 | AI Procurement Assistant | AI-enabled Workflow | Building | Pending Approval |
-| 4 | Personal AI Widgets (AI Lab) | AI-built | Testing | Pending Approval |
-| 5 | Building bythieuw | AI-built | Idea | Pending Approval |
+| # | Dự án | Classification | Project Status | Publication Status | Nhóm |
+|---|---|---|---|---|---|
+| 1 | AI Content Automation | AI-enabled Workflow | Testing | Pending Approval | Business |
+| 2 | Restaurant Management (Quán Xiên Bẩn) | AI-built | Testing | Pending Approval | Business |
+| 3 | AI Procurement Assistant | AI-enabled Workflow | Building | Pending Approval | Business |
+| 4 | Personal AI Widgets (AI Lab) | AI-built | Testing | Pending Approval | AI Lab |
+| 5 | Building bythieuw | AI-built | Idea | Pending Approval | AI Lab |
 
 Owner cho phép nêu tên Quán Xiên Bẩn công khai.
 
@@ -157,7 +158,7 @@ Tên và mô tả; vấn đề; giải pháp; công nghệ; hình ảnh hoặc v
 - Không suy diễn tính năng, kết quả, mức độ hoàn thiện hoặc quyền công khai khi Owner chưa cung cấp.
 - Dự án 3 theo quy định riêng ở mục 5.2.
 - Chốt nội dung tiếng Việt trước, sau đó mới dịch sang tiếng Anh.
-- Nội dung chưa được phép công khai không đưa vào repository (kể cả bản nháp), sitemap hoặc bản build công khai. Trang case study chỉ được tạo cho dự án ở trạng thái Approved for Publication.
+- Nội dung chưa được phép công khai không đưa vào repository (kể cả bản nháp), sitemap hoặc bản build công khai. Trang case study chỉ được tạo cho dự án ở trạng thái Approved for Publication. Khi chưa có case study được duyệt, không thêm route động case study vào static export và không dùng slug giả (R1/D15).
 
 ## 6. Giao diện
 
@@ -353,7 +354,8 @@ Bổ sung log theo phê duyệt của Owner, chi tiết tại [DESIGN.md](DESIGN
 | DS-04 | Wireframe: max-width 1200px, responsive grid, layout desktop/mobile, sticky header, motion tối giản | Đã duyệt |
 | DS-05 | Design System V1.0: tokens, typography, spacing, component/states, motion, media, accessibility | Đã duyệt |
 | DS-06 | High-fidelity UI | Đang thực hiện; chưa duyệt |
-| DS-07–DS-08 | Technical review và Final DESIGN.md | Chưa hoàn thành |
+| DS-07 | Technical review | Đã có phản biện sơ bộ trong DESIGN_REVIEW.md; chờ review hoàn chỉnh |
+| DS-08 | Final DESIGN.md | Chưa hoàn thành |
 
 ## 15. Lịch sử thay đổi
 
