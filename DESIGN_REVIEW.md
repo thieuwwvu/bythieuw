@@ -108,3 +108,131 @@ Gói `lucide-react` 1.98.0 không còn icon Facebook và GitHub, trong khi Conta
 - [Cloudflare: Previews](https://developers.cloudflare.com/workers/previews/)
 - [Cloudflare: Headers](https://developers.cloudflare.com/workers/static-assets/headers/)
 - [Next.js: lỗi generateStaticParams](https://nextjs.org/docs/messages/generate-static-params)
+
+---
+
+# Phase 2.7: Technical Review hoàn chỉnh cho DESIGN.md V0.7
+
+Ngày: 2027-01-02. Task ID: D-02. Đối tượng: DESIGN.md V0.7 (PR #5) và prototype high-fidelity do Owner gửi riêng. Prototype không được đưa vào repository. Các mục đánh số T tiếp nối R1 đến R19 ở trên.
+
+## A. Kết luận
+
+**Chưa nên duyệt cuối (Phase 2.8), nhưng không phải thiết kế lại.** Hướng thiết kế, design system và stack đều giữ nguyên. Cần ChatGPT sửa sáu lỗi mức A, rồi Claude kiểm tra lại riêng các điểm đó.
+
+**Đã kiểm tra:** chạy prototype trong Chromium với font thật Be Vietnam Pro và IBM Plex Mono.
+- 108 trạng thái: 9 màn hình × 0/1/2 dự án × VI/EN × Light/Dark.
+- Tràn ngang và vùng chạm ở 320, 390, 640, 700, 768, 1024 và 1440px (bản Light).
+- Kiểm tra tự động bằng axe cho các trạng thái 0 và 2 dự án.
+- Thao tác menu, filter, sao chép email, phím Tab và Escape.
+
+**Chưa kiểm tra được:** Cloudflare thật, Lighthouse, trình đọc màn hình, Safari, Firefox và điện thoại thật. Những việc này thuộc Phase 3.
+
+## B. Mức A: sửa trước khi Owner duyệt cuối
+
+### T1. Menu theme và hamburger không mở được trong prototype
+
+Bấm vào hai nút này không có gì xảy ra. Nút "Sao chép email" cũng không hiện phản hồi. Nguyên nhân: bộ bắt sự kiện tìm `[data-theme]`, mà thẻ `<html>` của trang mẫu cũng có thuộc tính này, nên gần như mọi cú bấm đều bị hiểu là đổi theme và trang bị vẽ lại.
+
+- **Hậu quả:** Owner chưa thể xem và duyệt menu mobile, menu theme và trạng thái "Đã sao chép".
+- **Cách sửa:** đổi `[data-theme]` trong bộ chọn thành `button[data-theme]`. Đã thử trên bản sao: cả hai menu mở được, Escape đóng menu và trả focus về đúng nút.
+
+### T2. Trang tràn ngang ở 768px khi card chiếm hết hàng
+
+Ở bản tiếng Việt 768px, trang rộng 823px (Home và Projects có 1 dự án) và 889px (khối AI Lab trên Home, Related Projects). Nguyên nhân: khung hình 16:10 có chiều cao tối thiểu 260px nên tự nở rộng hơn cột.
+
+- **Cách sửa:** chỉ xếp ngang card từ 1024px trở lên, dưới mức đó xếp dọc. Khung hình không dùng đồng thời tỷ lệ cố định và chiều cao tối thiểu.
+
+### T3. Sơ đồ ở trang Services lòi ra khỏi khung
+
+Xảy ra ở khoảng 320 đến 390px và 640 đến 800px. Ô đầu và ô cuối vượt ra ngoài nền xám, tổng cộng đến khoảng 110px.
+
+- **Cách sửa:** bỏ tỷ lệ 4:3 cố định cho sơ đồ, để chiều cao theo nội dung. Tỷ lệ 4:3 chỉ dùng cho ảnh.
+- **Đề xuất thêm:** sơ đồ đang lặp nguyên văn ba gạch đầu dòng bên cạnh. Nên vẽ luồng thật (đầu vào, AI hỗ trợ, người duyệt, kết quả), hoặc ẩn sơ đồ trên mobile.
+
+### T4. Card giải pháp trên Home dẫn sai trang
+
+Cả ba card đều dẫn đến Contact. PROJECT.md mục 4.1 yêu cầu khối này dẫn đến trang Services.
+
+- **Cách sửa:** mỗi card có link "Xem chi tiết" đến đúng nhóm trên trang Services, ví dụ `/vi/services#workflow`.
+
+### T5. About và Case Study thiếu phần đã duyệt ở DS-02
+
+| Trang | Còn thiếu trong prototype |
+|---|---|
+| About | My Story, Tools & Technologies, Collaboration; tên thật nếu Owner chọn hiển thị |
+| Case Study | Solution, How It Works, Gallery, Next Steps, trường Công nghệ trong meta |
+| ProjectCard, Case Study | Biến thể có ảnh thật. Hiện chỉ có bản không ảnh |
+
+- **Cách sửa:** vẽ một Case Study đầy đủ mọi section bằng nội dung giả, ghi rõ là mẫu, và một bản rút gọn khi thiếu dữ liệu. Thêm biến thể có ảnh cho card và hero. Với About, áp dụng D20.
+
+### T6. Nút "Xem dự án" vẫn dẫn đến trang trống ở About và 404
+
+D15 mới chỉ xử lý Home. Khi chưa có dự án, About, 404 VI/EN và 404 song ngữ vẫn mời xem dự án.
+
+- **Cách sửa (D19):** đổi nút thành "Khám phá giải pháp", dẫn đến Services.
+
+## C. Mức B: sửa trong DESIGN.md hoặc prototype, không chặn việc xem lại
+
+| # | Vấn đề | Đề xuất |
+|---|---|---|
+| T7 | Hai menu mở cùng lúc và đè lên nhau trên mobile; bấm ra ngoài không đóng (thấy sau khi sửa T1) | Mở menu này thì đóng menu kia. Bấm ra ngoài thì đóng |
+| T8 | Nút ngôn ngữ ghi "VI" khi đang ở tiếng Việt, nhưng bấm vào lại sang tiếng Anh. Tên đọc cho trình đọc màn hình không khớp chữ hiển thị (axe báo mức nghiêm trọng) | Hiện ngôn ngữ sẽ chuyển đến: "EN" khi đang xem tiếng Việt. Dùng link thay cho button để chạy khi không có JavaScript. Tên đọc chứa chữ hiển thị, ví dụ "EN, Switch to English" |
+| T9 | Khi sao chép email thất bại, thông báo hiện màu xanh thành công | Dùng `text-primary` hoặc `error`, kèm chữ |
+| T10 | Footer chỉ ghi chữ "VI / EN · Light / Dark / System", không bấm được. DS-02 yêu cầu footer có ngôn ngữ và theme | Link đổi ngôn ngữ hoạt động thật. Theme có thể bỏ khỏi footer, nếu Owner đồng ý khi duyệt cuối |
+| T11 | Với 2 dự án, dự án AI Lab xuất hiện hai lần trên Home | Dự án đã nằm ở Featured thì không lặp lại ở AI Lab preview. Nếu không còn dự án nào thì ẩn khối đó |
+| T12 | 404 song ngữ vẫn có menu và footer theo một ngôn ngữ | Bản này chỉ có wordmark và hai khối VI, EN. Không có menu |
+| T13 | Lọc còn một dự án thì card đổi từ dọc sang ngang | Giữ dạng card theo tổng số dự án, không theo kết quả lọc |
+| T14 | Card không ảnh lặp tên dự án hai lần và có khoảng trống lớn | Biến thể không ảnh bỏ hẳn khung hình, chỉ còn phần nội dung trên nền surface-muted |
+| T15 | Cỡ chữ 15, 19 và 30px, và 10px ở Hero trên tablet, không có trong bảng typography | Quy về token sẵn có. Nhỏ nhất là 12px. Nếu cần cỡ riêng cho tiêu đề card thì thêm một token "Card title" |
+| T16 | Prototype đổi bố cục ở 760px, DESIGN.md ghi 640 và 1024px | Chốt một bộ mốc. Đề xuất: menu hamburger dưới 768px, lưới theo 640 và 1024px |
+| T17 | Thứ tự heading nhảy bậc ở Contact, Projects và footer của trang 404 | Contact: tiêu đề card dùng h2. Projects có dự án: thêm h2 ẩn. Footer: dùng đoạn chữ hoặc h2, không dùng h3. Hình thức giữ nguyên |
+| T18 | Nhãn ở Hero ghi Understand, Explore, Build bằng tiếng Anh, lệch slogan Build, Explore, Evolve | Bỏ nhãn phụ, hoặc dùng đúng ba từ của slogan |
+| T19 | Khi chưa có dự án, câu giới thiệu trang Projects vẫn mời "khám phá" các ứng dụng | Câu giới thiệu riêng cho trạng thái 0 |
+| T20 | Link "Skip to content" chưa dịch. Icon "mở trang ngoài" gắn ở nút Gửi email | Dịch theo ngôn ngữ. Nút email dùng icon thư |
+| T21 | README.md trong PR #5 còn ghi V0.6, DESIGN.md mục 7 cũng nhắc V0.6 | Sửa thành V0.7 hoặc bản mới nhất |
+
+## D. Kết quả áp dụng R1 đến R19 và D15 đến D17
+
+| Mục | Kết quả | Ghi chú |
+|---|---|---|
+| R1, D15 | Đạt một phần | Home và Projects đúng. About và 404 còn sót (T6) |
+| R2, D16 | Đạt | Nhóm đã ghi trong PROJECT.md, filter đúng điều kiện |
+| R3 | Đạt | Với font thật, tiêu đề tiếng Việt viết thường không chạm dòng |
+| R4, R5, R6 | Đạt | Link gạch chân, focus 2px cách 2px, Facebook và GitHub bằng chữ |
+| R7 | Đạt | Cỡ chữ co giãn đúng. Còn cỡ ngoài bảng (T15) |
+| R8 | Đạt | Cả card bấm được bằng một link |
+| R9, R10 | Đạt ở đặc tả | Prototype chưa mở được menu (T1), cần thêm T7 |
+| R11 | Đạt | Header vừa ở 320px |
+| R12 | Đạt ở đặc tả | Prototype không có nút SM. Link menu desktop rộng 39 đến 43px, nên thêm khoảng đệm ngang cho đủ 44px |
+| R13 | Đạt một phần | Có bản không ảnh (T14), chưa có bản có ảnh (T5) |
+| R14 | Đạt | About không có ô ảnh trống |
+| R15, D17 | Đạt một phần | Thiết kế đúng. Phản hồi không hiện (T1), sai màu khi lỗi (T9) |
+| R16 | Đạt | Home 3 bước, Services 4 bước, có ghi cách gộp |
+| R17 | Đạt một phần | Thiếu trường Công nghệ (T5) |
+| R18 | Chưa làm | Favicon 16px. Có thể làm song song đầu Phase 3 |
+| R19 | Đạt | axe không báo lỗi tương phản ở cả hai theme |
+
+Ngoài mục T2 và T3, không thấy trang nào tràn ngang ở bảy kích thước đã thử, gồm cả 320px.
+
+## E. Câu hỏi cho Owner: đã trả lời ngày 2027-01-02
+
+| # | Câu hỏi | Quyết định của Owner |
+|---|---|---|
+| O1 | Tên ba nhóm giải pháp trên bản tiếng Việt: Home đang dùng tên tiếng Anh, Services dùng tên tiếng Việt | **D18:** giữ nguyên như prototype, không cần sửa |
+| O2 | Khi chưa có dự án, nút "Xem dự án" ở About và 404 | **D19:** đổi thành "Khám phá giải pháp", dẫn đến Services. Menu vẫn giữ mục Dự án |
+| O3 | About launch thế nào nếu chưa có nội dung My Story và Tools | **D20:** thiết kế đủ các phần. Phần nào chưa có nội dung được duyệt thì ẩn, giống Case Study |
+
+## F. Điều kiện trước khi vào Phase 3
+
+**Bắt buộc:**
+1. T1 đến T6 đã sửa, Claude đã kiểm tra lại trên prototype mới.
+2. D18 đến D20 có hiệu lực trên `main` (merge PR này).
+3. Các mục T7 đến T21 đã được sửa hoặc ghi rõ lý do không áp dụng trong DESIGN.md.
+4. Owner duyệt cuối giao diện (DS-06, DS-08). PR thiết kế đã được Owner merge vào `main`.
+5. Owner đã duyệt câu chữ tiếng Việt dùng trên website. Repository là public, nên chữ chưa duyệt không được đưa vào mã nguồn. Có thể duyệt theo từng trang.
+
+**Không chặn Phase 3, cần trước khi launch:** favicon và bộ logo (R18), tên thật và ảnh chân dung, nội dung case study được duyệt, bản dịch EN, lựa chọn analytics.
+
+**Claude kiểm tra trong Phase 3:** 404 và từng URL trên Cloudflare thật, theme không nháy, chạy khi không có JavaScript, filter khi bấm Back, title và mô tả từng trang, noindex của bản xem thử, Lighthouse mobile từ 90, trình đọc màn hình, phóng to 400%, và trình duyệt Safari, Firefox.
+
+Nên dựng khung website và chạy thử trên Cloudflare đầu tiên, trước khi làm từng trang.

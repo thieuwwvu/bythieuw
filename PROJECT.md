@@ -332,6 +332,9 @@ Ngân sách ưu tiên miễn phí. Mọi khoản chi phải được Owner duy�
 | D15 | Khi chưa có dự án nào được duyệt, Home ẩn khối dự án nổi bật và CTA phụ "Xem dự án" đổi thành "Liên hệ" | Đã duyệt (2027-01-02) |
 | D16 | Bộ lọc Projects dùng thuộc tính Nhóm: dự án 1, 2, 3 là Business; dự án 4, 5 là AI Lab | Đã duyệt (2027-01-02) |
 | D17 | Trang Contact có nút "Sao chép email" | Đã duyệt (2027-01-02) |
+| D18 | Bản tiếng Việt giữ tên ba nhóm giải pháp như prototype V0.7: Home dùng tên tiếng Anh, Services dùng tên tiếng Việt | Đã duyệt (2027-01-02) |
+| D19 | Khi chưa có dự án nào được duyệt, nút "Xem dự án" ở About và các trang 404 đổi thành "Khám phá giải pháp", dẫn đến Services. Menu vẫn giữ mục Dự án | Đã duyệt (2027-01-02) |
+| D20 | About được thiết kế đủ các phần theo DS-02. Phần nào chưa có nội dung được duyệt thì ẩn | Đã duyệt (2027-01-02) |
 | P01 | Ba giá trị của Publication Status | Đã duyệt |
 | P02 | Classification và Project Status của từng dự án | Đã duyệt |
 | P03 | Definition of Done và Acceptance Criteria chi tiết | Đã duyệt |
