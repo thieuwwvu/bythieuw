@@ -4,7 +4,7 @@
 
 Website thương hiệu cá nhân kết hợp AI Lab: biến AI thành giải pháp thực tế cho công việc và kinh doanh.
 
-**Trạng thái:** Phase 2.6, High-fidelity UI đang thực hiện; PR Foundation #1 đã merge, PR #3 chờ duyệt trạng thái đóng Phase 1. Repository hiện chỉ có tài liệu, chưa có mã nguồn website.
+**Trạng thái:** Phase 2.6, High-fidelity UI đang thực hiện; Phase 1 hoàn thành (PR #1 và #3 đã merge; main đã được bảo vệ theo xác nhận Owner). Repository hiện chỉ có tài liệu, chưa có mã nguồn website.
 
 ## Tài liệu
 
