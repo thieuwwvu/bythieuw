@@ -80,4 +80,4 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.6 — High-fideli
 
 - Chi tiết ở [DESIGN_REVIEW.md](DESIGN_REVIEW.md). Thiết kế khả thi với stack đã duyệt. Nên xử lý R1 đến R6 trước khi chốt Home và Projects.
 - Điểm chặn: static export lỗi khi chưa có case study nào được duyệt, nên cần thiết kế trạng thái 0, 1 và 2 dự án.
-- Chờ Owner quyết định R1, R2 và R15. DESIGN.md và PROJECT.md chưa bị sửa. D-02 hoàn tất sau khi có high-fidelity.
+- Owner đã duyệt R1, R2 và R15, ghi vào PROJECT.md (D15 đến D17). ChatGPT áp dụng được ngay và cập nhật DESIGN.md. Claude không sửa DESIGN.md. D-02 hoàn tất sau khi có high-fidelity.

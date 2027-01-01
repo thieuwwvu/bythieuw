@@ -2,7 +2,7 @@
 
 Ngày: 2027-01-02. Task ID: D-02. Người viết: Claude. Người nhận: ChatGPT (chỉnh thiết kế), Project Owner (quyết định).
 
-Đây là bản sơ bộ, viết trước khi có high-fidelity. Các mục dưới đây là **đề xuất**, không thay đổi quyết định đã duyệt. Mục có nhãn **[Owner]** chạm vào quyết định đã duyệt hoặc thông tin chỉ Owner biết, cần Owner đồng ý trước khi sửa.
+Đây là bản sơ bộ, viết trước khi có high-fidelity. Các mục dưới đây là **đề xuất**, không thay đổi quyết định đã duyệt. Mục có nhãn **[Owner đã duyệt]** đã được Project Owner đồng ý ngày 2027-01-02 và ghi vào Decision Log của PROJECT.md (D15 đến D17). ChatGPT áp dụng được ngay.
 
 ## 1. Kết luận
 
@@ -23,17 +23,17 @@ Cả năm dự án đang là Pending Approval. Khi danh sách slug rỗng, Next.
 
 | Số dự án được duyệt | Home, Featured Projects | Trang Projects |
 |---|---|---|
-| 0 | Ẩn cả section; CTA phụ của Hero không dẫn đến trang trống, có thể chuyển thành "Liên hệ" | Hero, thông báo ngắn trung thực, CTA Services hoặc Contact; ẩn filter |
+| 0 | Ẩn cả section; CTA phụ của Hero đổi từ "Xem dự án" thành "Liên hệ" | Hero, thông báo ngắn trung thực, CTA Services hoặc Contact; ẩn filter |
 | 1 | Một card rộng hết hàng, không để trống cột thứ hai | Một card rộng; ẩn filter |
 | 2 trở lên | Lưới 2 cột | Lưới 2 cột; chỉ hiện filter khi có ít nhất hai nhóm |
 
-Áp dụng tương tự cho AI Lab preview trên Home, Related Projects và link dự án trong Services. **[Owner]** CTA phụ "Xem dự án" đã duyệt ở DS-02, nên việc đổi khi chưa có dự án cần Owner đồng ý. Cách tốt nhất vẫn là Owner duyệt ít nhất một case study trước khi launch.
+Áp dụng tương tự cho AI Lab preview trên Home, Related Projects và link dự án trong Services. **[Owner đã duyệt, D15]** Khi chưa có dự án được duyệt, Home ẩn khối dự án nổi bật và CTA phụ là "Liên hệ". Khi có dự án, CTA phụ trở lại "Xem dự án" theo DS-02. Cách tốt nhất vẫn là Owner duyệt ít nhất một case study trước khi launch.
 
-### R2. Filter Business / AI Lab chưa có dữ liệu để phân loại [Owner]
+### R2. Filter Business / AI Lab chưa có dữ liệu để phân loại [Owner đã duyệt, D16]
 
 PROJECT.md có Classification, Project Status và Publication Status, không thuộc tính nào cho biết dự án thuộc Business hay AI Lab. Chỉ dự án 4 được ghi là AI Lab.
 
-Đề xuất thêm thuộc tính "Nhóm": dự án 1, 2, 3 là Business, dự án 4 là AI Lab. Owner quyết định nhóm của dự án 5 (Building bythieuw); đề xuất là AI Lab.
+Đã duyệt: thêm thuộc tính "Nhóm". Dự án 1, 2, 3 là Business; dự án 4 và 5 (Building bythieuw) là AI Lab.
 
 ### R3. Chữ lớn tiếng Việt bị chạm dòng khi viết hoa
 
@@ -70,7 +70,7 @@ Gói `lucide-react` 1.98.0 không còn icon Facebook và GitHub, trong khi Conta
 | R12 | Nút SM cao 36px nhưng vùng chạm cần 44px | Vùng chạm được mở rộng vô hình 4px trên và dưới. Các nút SM xếp dọc cần cách nhau ít nhất 8px |
 | R13 | Card và hero case study chưa có phương án khi dự án được duyệt nhưng chưa có ảnh | Vẽ một biến thể không ảnh, chỉ dùng chữ và nền surface-muted. Không dùng ảnh minh họa thay ảnh sản phẩm |
 | R14 | Owner chưa gửi ảnh chân dung (D-03) | About và About preview trên Home cần biến thể không có ảnh |
-| R15 | Link email không có tác dụng trên máy chưa cài ứng dụng mail | Luôn hiện địa chỉ email dạng chữ, chọn được. Thêm nút "Sao chép" chỉ khi Owner đồng ý vì là tính năng nhỏ mới **[Owner]** |
+| R15 | Link email không có tác dụng trên máy chưa cài ứng dụng mail | Luôn hiện địa chỉ email dạng chữ, chọn được. Thêm nút "Sao chép email" ở trang Contact, có phản hồi "Đã sao chép" bằng chữ **[Owner đã duyệt, D17]** |
 | R16 | Quy trình làm việc có 3 bước ở Home, 4 bước ở Services | Dùng cùng một quy trình, hoặc ghi rõ Home là bản rút gọn và bước nào được gộp |
 | R17 | Case Study ở DESIGN.md không có phần Công nghệ, Classification và Status, trong khi PROJECT.md mục 5.3 yêu cầu | Thêm vào phần Overview dưới dạng meta |
 | R18 | Logo ở 16px: chấm xanh chỉ còn khoảng 2px, khe hở chữ b rất nhỏ | Favicon 16px cần bản vẽ riêng: cắt viewBox sát chữ, chấm lớn hơn, khe rộng hơn |
@@ -98,7 +98,7 @@ Gói `lucide-react` 1.98.0 không còn icon Facebook và GitHub, trong khi Conta
 
 ## 5. Việc tiếp theo
 
-1. **Owner:** quyết định R1 (CTA khi chưa có dự án), R2 (nhóm của dự án 5), R15 (nút sao chép email).
+1. **Owner:** đã duyệt R1, R2 và R15. Không còn câu hỏi nào đang chờ trong tài liệu này.
 2. **ChatGPT:** chỉnh thiết kế theo các mục được chấp nhận, ghi lại mục nào không áp dụng và lý do. PR #2 đã merge, nên tạo nhánh mới từ `main` cho Phase 2.6.
 3. **Claude:** phản biện hoàn chỉnh (D-02) khi có high-fidelity. Chưa bắt đầu Phase 3.
 
