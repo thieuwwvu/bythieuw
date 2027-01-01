@@ -117,7 +117,7 @@ Ngày: 2027-01-02. Task ID: D-02. Đối tượng: DESIGN.md V0.7 (PR #5) và pr
 
 ## A. Kết luận
 
-**Chưa nên duyệt cuối (Phase 2.8), nhưng không phải thiết kế lại.** Hướng thiết kế, design system và stack đều giữ nguyên. Cần ChatGPT sửa sáu lỗi mức A, Owner trả lời ba câu hỏi ở mục E, rồi kiểm tra lại riêng các điểm đó.
+**Chưa nên duyệt cuối (Phase 2.8), nhưng không phải thiết kế lại.** Hướng thiết kế, design system và stack đều giữ nguyên. Cần ChatGPT sửa sáu lỗi mức A, rồi Claude kiểm tra lại riêng các điểm đó.
 
 **Đã kiểm tra:** chạy prototype trong Chromium với font thật Be Vietnam Pro và IBM Plex Mono.
 - 108 trạng thái: 9 màn hình × 0/1/2 dự án × VI/EN × Light/Dark.
@@ -163,11 +163,13 @@ Cả ba card đều dẫn đến Contact. PROJECT.md mục 4.1 yêu cầu khối
 | Case Study | Solution, How It Works, Gallery, Next Steps, trường Công nghệ trong meta |
 | ProjectCard, Case Study | Biến thể có ảnh thật. Hiện chỉ có bản không ảnh |
 
-- **Cách sửa:** vẽ một Case Study đầy đủ mọi section bằng nội dung giả, ghi rõ là mẫu, và một bản rút gọn khi thiếu dữ liệu. Thêm biến thể có ảnh cho card và hero. Với About, xem câu hỏi O3.
+- **Cách sửa:** vẽ một Case Study đầy đủ mọi section bằng nội dung giả, ghi rõ là mẫu, và một bản rút gọn khi thiếu dữ liệu. Thêm biến thể có ảnh cho card và hero. Với About, áp dụng D20.
 
 ### T6. Nút "Xem dự án" vẫn dẫn đến trang trống ở About và 404
 
-D15 mới chỉ xử lý Home. Khi chưa có dự án, About, 404 VI/EN và 404 song ngữ vẫn mời xem dự án. Xem câu hỏi O2.
+D15 mới chỉ xử lý Home. Khi chưa có dự án, About, 404 VI/EN và 404 song ngữ vẫn mời xem dự án.
+
+- **Cách sửa (D19):** đổi nút thành "Khám phá giải pháp", dẫn đến Services.
 
 ## C. Mức B: sửa trong DESIGN.md hoặc prototype, không chặn việc xem lại
 
@@ -212,19 +214,19 @@ D15 mới chỉ xử lý Home. Khi chưa có dự án, About, 404 VI/EN và 404 
 
 Ngoài mục T2 và T3, không thấy trang nào tràn ngang ở bảy kích thước đã thử, gồm cả 320px.
 
-## E. Câu hỏi cho Owner
+## E. Câu hỏi cho Owner: đã trả lời ngày 2027-01-02
 
-| # | Câu hỏi | Đề xuất |
+| # | Câu hỏi | Quyết định của Owner |
 |---|---|---|
-| O1 | Tên ba nhóm giải pháp trên bản tiếng Việt: Home đang dùng tên tiếng Anh, Services dùng tên tiếng Việt | Dùng tên tiếng Việt ở cả hai trang, vì khách chính là hộ kinh doanh. Bản EN giữ tên tiếng Anh |
-| O2 | Khi chưa có dự án, nút "Xem dự án" ở About và 404 | Đổi thành "Khám phá giải pháp". Menu vẫn giữ mục Dự án |
-| O3 | About launch thế nào nếu chưa có nội dung My Story và Tools | Thiết kế đủ các phần. Phần nào chưa có nội dung được duyệt thì ẩn, giống Case Study |
+| O1 | Tên ba nhóm giải pháp trên bản tiếng Việt: Home đang dùng tên tiếng Anh, Services dùng tên tiếng Việt | **D18:** giữ nguyên như prototype, không cần sửa |
+| O2 | Khi chưa có dự án, nút "Xem dự án" ở About và 404 | **D19:** đổi thành "Khám phá giải pháp", dẫn đến Services. Menu vẫn giữ mục Dự án |
+| O3 | About launch thế nào nếu chưa có nội dung My Story và Tools | **D20:** thiết kế đủ các phần. Phần nào chưa có nội dung được duyệt thì ẩn, giống Case Study |
 
 ## F. Điều kiện trước khi vào Phase 3
 
 **Bắt buộc:**
 1. T1 đến T6 đã sửa, Claude đã kiểm tra lại trên prototype mới.
-2. Owner đã trả lời O1 đến O3 và câu trả lời nằm trong Decision Log.
+2. D18 đến D20 có hiệu lực trên `main` (merge PR này).
 3. Các mục T7 đến T21 đã được sửa hoặc ghi rõ lý do không áp dụng trong DESIGN.md.
 4. Owner duyệt cuối giao diện (DS-06, DS-08). PR thiết kế đã được Owner merge vào `main`.
 5. Owner đã duyệt câu chữ tiếng Việt dùng trên website. Repository là public, nên chữ chưa duyệt không được đưa vào mã nguồn. Có thể duyệt theo từng trang.
