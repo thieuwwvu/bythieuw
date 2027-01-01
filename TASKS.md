@@ -25,6 +25,19 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2, Branding & Desig
 | D-01 | Brand identity, information architecture, user flow, wireframe, design system | ChatGPT | In Progress | Phase 2.1–2.4 đã được Owner duyệt; Phase 2.5 và tài liệu cần hoàn thiện |
 | D-02 | Phản biện kỹ thuật cho đề xuất thiết kế | Claude | Backlog | Nêu rõ điểm khả thi, rủi ro và cách thay thế |
 | D-03 | Cung cấp thông tin dự án, tên thật và ảnh cá nhân | Project Owner | Backlog | Đủ các mục "Cần trong Phase 2" ở mục 16 của PROJECT.md |
+| D-04 | High-fidelity UI, năm trang + Case Study + 404 | ChatGPT | Backlog | Các màn hình desktop/mobile, Light/Dark, VI/EN được Owner xem xét |
+| D-05 | Hoàn thiện DESIGN.md và nghiệm thu Phase 2 | ChatGPT | Backlog | Đã có phản biện kỹ thuật của Claude, các điều chỉnh được Owner duyệt |
+
+### Tiến độ chi tiết D-01
+
+| Bước | Nội dung | Tình trạng |
+|---|---|---|
+| 2.1 | Brand Identity (Concept A, logo 01) | Owner đã duyệt, ghi vào DESIGN.md |
+| 2.2 | Information Architecture & Sitemap | Owner đã duyệt, ghi vào DESIGN.md |
+| 2.3 | User Flow | Owner đã duyệt, ghi vào DESIGN.md |
+| 2.4 | Wireframe | Owner đã duyệt, ghi vào DESIGN.md |
+| 2.5 | Design System V1.0 chi tiết | In Review — chờ Owner duyệt |
+| 2.6–2.8 | High-fidelity UI, Claude Technical Review, Final Approval | Backlog |
 
 ## Handover Notes
 
@@ -45,3 +58,11 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2, Branding & Desig
 **Cần nhận lại:** DESIGN.md gồm design tokens, typography, spacing, breakpoint, component và các trạng thái của chúng; wireframe desktop và mobile cho năm trang chính, trang case study và trang 404.
 
 **Còn thiếu:** xem mục 16 của PROJECT.md.
+
+### 2027-01-02, ChatGPT → Project Owner / Claude: đồng bộ Phase 2 giữa kỳ (D-01)
+
+- `design/phase-2` bắt đầu từ commit Foundation V1.2 của PR #1 (`docs/project-v1-2`), không ghi đè công việc của Claude và không push vào `main`.
+- Đã thêm `DESIGN.md` V0.4, liên kết từ README và ghi DS-01–DS-08 trong PROJECT.md. Nội dung 2.1–2.4 đã được Owner duyệt; 2.5 vẫn chờ duyệt. Đây là PR tài liệu giữa kỳ, chưa phải nghiệm thu Phase 2.
+- F-07 (bảo vệ main) và F-09 (merge Foundation) vẫn là việc của Project Owner, chưa xác minh hoàn tất. Sau khi Owner merge PR #1, chuyển base PR thiết kế sang main trước khi xóa nhánh Foundation và trước khi merge thiết kế.
+- Việc tiếp theo: Owner phê duyệt Design System V1.0; ChatGPT bổ sung token/component chi tiết rồi làm Phase 2.6, gồm cả wireframe 404 còn thiếu. Claude phản biện kỹ thuật trước final approval.
+- Không có code website, logo production-ready, ảnh case study, thông tin cá nhân mới hoặc deployment trong lần đồng bộ này. Các case study vẫn Pending Approval.
