@@ -353,8 +353,8 @@ Bổ sung log theo phê duyệt của Owner, chi tiết tại [DESIGN.md](DESIGN
 | DS-03 | User Flow: bốn nhóm, ưu tiên Business Owner, CTA/interaction flow, conversion measurement | Đã duyệt |
 | DS-04 | Wireframe: max-width 1200px, responsive grid, layout desktop/mobile, sticky header, motion tối giản | Đã duyệt |
 | DS-05 | Design System V1.0: tokens, typography, spacing, component/states, motion, media, accessibility | Đã duyệt |
-| DS-06 | High-fidelity UI | Đang thực hiện; chưa duyệt |
-| DS-07 | Technical review | Đã có phản biện sơ bộ trong DESIGN_REVIEW.md; chờ review hoàn chỉnh |
+| DS-06 | High-fidelity UI | Prototype riêng đủ màn hình; In Review, chưa duyệt cuối |
+| DS-07 | Technical review | Đã có phản biện sơ bộ trong DESIGN_REVIEW.md; prototype sẵn sàng bàn giao review hoàn chỉnh |
 | DS-08 | Final DESIGN.md | Chưa hoàn thành |
 
 ## 15. Lịch sử thay đổi
