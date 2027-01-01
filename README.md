@@ -4,7 +4,7 @@
 
 Website thương hiệu cá nhân kết hợp AI Lab: biến AI thành giải pháp thực tế cho công việc và kinh doanh.
 
-**Trạng thái:** Phase 1, Foundation. Repository hiện chỉ có tài liệu, chưa có mã nguồn website.
+**Trạng thái:** Phase 2, Branding & Design đang thực hiện; Foundation chờ merge/kiểm tra bảo vệ main. Repository hiện chỉ có tài liệu, chưa có mã nguồn website.
 
 ## Tài liệu
 
@@ -14,8 +14,9 @@ Website thương hiệu cá nhân kết hợp AI Lab: biến AI thành giải ph
 | [AGENTS.md](AGENTS.md) | Quy tắc làm việc chung cho AI |
 | [TASKS.md](TASKS.md) | Tiến độ và bàn giao |
 | [SETUP.md](SETUP.md) | Chuẩn bị môi trường phát triển |
+| [DESIGN.md](DESIGN.md) | Thiết kế đã duyệt Phase 2.1–2.4; Design System chi tiết chờ duyệt |
 
-`DESIGN.md` được thêm ở Phase 2, `CHANGELOG.md` từ bản phát hành đầu tiên.
+`CHANGELOG.md` được duy trì từ bản phát hành đầu tiên.
 
 ## Bắt đầu
 
