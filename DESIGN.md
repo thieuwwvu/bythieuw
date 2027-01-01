@@ -1,12 +1,12 @@
 # bythieuw — DESIGN.md
 
-Phiên bản: **0.6 — Hiệu chỉnh sau phản biện kỹ thuật sơ bộ; Phase 2.6 đang thực hiện**  
+Phiên bản: **0.7 — High-fidelity UI đủ màn hình, chờ review hoàn chỉnh**  
 Ngày cập nhật: 2027-01-02  
 Task ID: D-01, D-04  
 Nguồn yêu cầu: [PROJECT.md V1.2](PROJECT.md), [TASKS.md](TASKS.md).  
 Phụ trách: ChatGPT (Branding & Design); Claude phản biện kỹ thuật; Project Owner quyết định cuối cùng.
 
-Tài liệu này ghi nhận các quyết định thiết kế đã được Owner phê duyệt và hiệu chỉnh kỹ thuật theo [DESIGN_REVIEW.md](DESIGN_REVIEW.md). D15–D17 đã được Owner duyệt; các chi tiết high-fidelity và phản biện hoàn chỉnh chưa được nghiệm thu. Hiệu lực chính thức sau khi merge theo quy trình dự án. Phase 2.5 (Design System V1.0) đã được Owner duyệt; Phase 2.6 đang thực hiện, Phase 2.7 và Phase 2.8 chưa hoàn tất. Không coi tài liệu này là thiết kế cuối cùng hay mã nguồn triển khai.
+Tài liệu này ghi nhận các quyết định thiết kế đã được Owner phê duyệt và hiệu chỉnh kỹ thuật theo [DESIGN_REVIEW.md](DESIGN_REVIEW.md). D15–D17 đã được Owner duyệt; các chi tiết high-fidelity và phản biện hoàn chỉnh chưa được nghiệm thu. Hiệu lực chính thức sau khi merge theo quy trình dự án. Phase 2.5 (Design System V1.0) đã được Owner duyệt; Phase 2.6 đã có prototype riêng đủ các màn hình, chờ Owner duyệt toàn bộ; Phase 2.7 và Phase 2.8 chưa hoàn tất. Không coi tài liệu này là thiết kế cuối cùng hay mã nguồn triển khai.
 
 ## 0. Design Decision Log
 
@@ -17,8 +17,8 @@ Tài liệu này ghi nhận các quyết định thiết kế đã được Owne
 | DS-03 | User Flow, bốn nhóm người dùng, CTA, interaction & accessibility principles | Owner đã duyệt |
 | DS-04 | Wireframe, layout 1200px, responsive grid, sticky header, motion tối giản | Owner đã duyệt |
 | DS-05 | Design System V1.0 chi tiết: component states, spacing tokens, breakpoints, motion, media, icon library | Owner đã duyệt |
-| DS-06 | High-fidelity UI | In Progress — chưa duyệt |
-| DS-07 | Claude technical review | Đã có review sơ bộ; chờ high-fidelity và review hoàn chỉnh |
+| DS-06 | High-fidelity UI | In Review — prototype riêng đủ màn hình; chưa duyệt cuối |
+| DS-07 | Claude technical review | Đã có review sơ bộ; bàn giao prototype qua Owner, chờ review hoàn chỉnh |
 | DS-08 | Final DESIGN.md và Owner approval | Chưa thực hiện |
 
 Mọi thay đổi phạm vi, hosting hoặc stack cần theo Change Management của PROJECT.md. Các bản hiển thị thử trong giai đoạn thiết kế không phải sản phẩm thật; không đưa nội dung case study chưa được phép công khai vào repo hoặc bản build.
@@ -310,10 +310,31 @@ Services trình bày bốn bước: (1) Tiếp nhận nhu cầu, (2) Đánh giá
 
 Không bác bỏ đề xuất nào trong R1–R19. Không thêm thư viện hoặc đổi stack. Các kiểm tra Cloudflare, SEO, Lighthouse 90+, screen reader, font file/version, 404 runtime và clipboard thực sẽ thực hiện khi có bản chạy; không coi review sơ bộ là chứng nhận đạt chuẩn. High-fidelity còn cần Owner duyệt các màn hình; không commit mock content/asset chưa được phép công khai.
 
+### High-fidelity UI — tình trạng bàn giao D-04 (V0.7)
+
+Prototype riêng đã có mẫu cho toàn bộ phạm vi thiết kế, không phải mã nguồn website hoặc bản deploy. Mọi nội dung minh họa trong prototype chỉ phục vụ thiết kế, không phải nội dung chính thức. Chủ dự án giữ bản prototype riêng, chia sẻ cho Claude nếu cần review; không commit lên public repository khi chưa có quyền công khai.
+
+| Màn hình | Đặc điểm cần review |
+|---|---|
+| Home | Hero ưu tiên giá trị cho doanh nghiệp nhỏ/hộ kinh doanh; 3 vấn đề, 3 nhóm giải pháp, quy trình rút gọn, giới thiệu/CTA; 0/1/≥2 dự án |
+| Services | 3 khối giải pháp, mô tả/các bước minh họa, CTA trao đổi theo nhu cầu; bốn bước quy trình; liên kết case study chỉ khi phù hợp và có nội dung được duyệt |
+| Projects | 0/1/≥2 dự án, filter có điều kiện, card text-only, title link cho toàn card |
+| About | Typography và nội dung editorial, dùng phương án không ảnh khi chưa có ảnh được duyệt; không tạo chân dung giả |
+| Contact | Email text + mailto + copy và trạng thái phản hồi; Facebook text, không form |
+| Case Study | Back Projects, hero/overview text-only nếu thiếu ảnh; meta Nhóm/Classification/Status và công nghệ nếu có xác nhận; vấn đề/cách tiếp cận/kết quả theo dữ liệu duyệt; không invent metric; Related Projects bị loại trừ khi trùng hoặc không có dữ liệu |
+| 404 | VI và EN theo locale, bản chung song ngữ không prefix, đường về Home/Projects |
+| Root / | Wordmark, hai lựa chọn VI/EN, link hoạt động khi không có JS theo đặc tả triển khai |
+
+Preview có lựa chọn viewport 320/390/768/1440, VI/EN, Light/Dark/System, số lượng dự án mẫu 0/1/2. Mặc định thực tế vẫn là 0 dự án công khai. Chỉ có bản xem thiết kế; địa chỉ email ví dụ, hình ảnh/tên dự án giả lập; không suy diễn dữ liệu, không thay Publication Status.
+
+Kiểm tra logic tạo 162 tổ hợp (9 lựa chọn màn hình bao gồm 404 chung và root × 3 số dự án × 2 locale × 3 theme) và cú pháp script; kiểm tra có điều kiện về empty state, filter, CTA, Case Study, Contact copy và 404. Chưa xác minh render trình duyệt, viewport/zoom, contrast thực tế, screen reader, keyboard, clipboard thực hoặc font Be Vietnam Pro/IBM Plex Mono ở runtime. Prototype có thể dùng font fallback; không phải chứng nhận WCAG hoặc Lighthouse. Asset favicon 16px còn chờ production.
+
+D-04 In Review; chưa ghi nhận Owner phê duyệt cuối toàn bộ màn hình. D-02 tiếp tục review kỹ thuật theo R1–R19; Phase 2.8 và Phase 3 chờ nghiệm thu.
+
 ## 7. Các bước tiếp theo và kiểm tra
 
 1. Phase 2.5 đã được Owner duyệt. R1–R19 và D15–D17 đã tích hợp vào đặc tả V0.6; asset production và kiểm thử còn chờ.
-2. Phase 2.6: high-fidelity từ Home, sau đó Services, Projects, About, Contact, Case Study và 404; desktop/mobile, light/dark, VI/EN.
+2. Phase 2.6: prototype riêng đã đủ Home, Services, Projects, About, Contact, Case Study và 404, có root và 404 chung; chờ Owner/Claude review theo các trạng thái thiết kế.
 3. Claude technical review: Next.js static export, locale routes, theme persistence/System, SEO/404, noindex preview, accessibility, CSS motion, responsive ở cả hai ngôn ngữ, performance và xử lý Projects khi ít/không có nội dung công khai.
 4. Owner phê duyệt cuối, cập nhật DESIGN.md và Decision Log trước khi merge. Chưa viết mã nguồn website, chưa deploy. Chưa xác minh Lighthouse, font file/license tại build, tương thích hoặc toàn bộ WCAG trong trình duyệt.
 5. Phase 3 chỉ bắt đầu khi thiết kế và Foundation được nghiệm thu phù hợp quy trình.
