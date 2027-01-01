@@ -14,9 +14,9 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 1, Foundation**.
 | F-04 | Review lần cuối PROJECT.md V1.1 | ChatGPT | Done | Góp ý được ghi rõ |
 | F-05 | Duyệt P01 đến P06, xác nhận D05, D06, D13 | Project Owner | Done | Mỗi mục có Decision Status |
 | F-06 | Xác nhận trạng thái dự án 2 và 3 | Project Owner | Done | Có Project Status cho cả hai dự án |
-| F-07 | Bảo vệ branch `main` trên GitHub | Project Owner | Ready | Mọi thay đổi trên `main` phải qua Pull Request |
-| F-08 | Cập nhật PROJECT.md V1.2 và hoàn thiện tài liệu Foundation | Claude | In Review | Đáp ứng "Điều kiện kết thúc Phase 1" ở mục 13 của PROJECT.md |
-| F-09 | Merge Pull Request của F-08 | Project Owner | Ready | V1.2 nằm trên `main` |
+| F-07 | Bảo vệ branch `main` trên GitHub | Project Owner | Done | Mọi thay đổi trên `main` phải qua Pull Request |
+| F-08 | Cập nhật PROJECT.md V1.2 và hoàn thiện tài liệu Foundation | Claude | Done | Đáp ứng "Điều kiện kết thúc Phase 1" ở mục 13 của PROJECT.md |
+| F-09 | Merge Pull Request của F-08 | Project Owner | Done | V1.2 nằm trên `main` |
 
 ## Phase 2
 
