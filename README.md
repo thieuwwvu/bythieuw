@@ -14,7 +14,8 @@ Website thương hiệu cá nhân kết hợp AI Lab: biến AI thành giải ph
 | [AGENTS.md](AGENTS.md) | Quy tắc làm việc chung cho AI |
 | [TASKS.md](TASKS.md) | Tiến độ và bàn giao |
 | [SETUP.md](SETUP.md) | Chuẩn bị môi trường phát triển |
-| [DESIGN.md](DESIGN.md) | Thiết kế đã duyệt Phase 2.1–2.5; High-fidelity UI đang thực hiện |
+| [DESIGN.md](DESIGN.md) | Thiết kế Phase 2.1–2.5 đã duyệt; V0.6 hiệu chỉnh theo review sơ bộ; High-fidelity đang thực hiện |
+| [DESIGN_REVIEW.md](DESIGN_REVIEW.md) | Phản biện kỹ thuật sơ bộ của Claude, D15–D17 đã duyệt |
 
 `CHANGELOG.md` được duy trì từ bản phát hành đầu tiên.
 
