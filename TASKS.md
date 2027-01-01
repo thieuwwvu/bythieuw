@@ -23,7 +23,7 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.6 — High-fideli
 | Task ID | Việc | Task Owner | Task Status | Acceptance Criteria |
 |---|---|---|---|---|
 | D-01 | Brand identity, information architecture, user flow, wireframe, design system | ChatGPT | In Review | Phase 2.1–2.5 đã được Owner duyệt, ghi DESIGN.md; chờ merge |
-| D-02 | Phản biện kỹ thuật cho đề xuất thiết kế | Claude | Backlog | Nêu rõ điểm khả thi, rủi ro và cách thay thế |
+| D-02 | Phản biện kỹ thuật cho đề xuất thiết kế | Claude | In Progress | Nêu rõ điểm khả thi, rủi ro và cách thay thế |
 | D-03 | Cung cấp thông tin dự án, tên thật và ảnh cá nhân | Project Owner | Ready | Đủ các mục "Cần trong Phase 2" ở mục 16 của PROJECT.md |
 | D-04 | High-fidelity UI, năm trang + Case Study + 404 | ChatGPT | In Progress | Các màn hình desktop/mobile, Light/Dark, VI/EN được Owner xem xét |
 | D-05 | Hoàn thiện DESIGN.md và nghiệm thu Phase 2 | ChatGPT | Backlog | Đã có phản biện kỹ thuật của Claude, các điều chỉnh được Owner duyệt |
@@ -75,3 +75,9 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.6 — High-fideli
 - Claude: vui lòng đọc DESIGN.md V0.5 và rà sơ bộ tính khả thi của static export/Cloudflare Workers, locale, HTTP 404, theme persistence, token/component, font Việt và license, accessibility/reduced motion, Lighthouse 90+, trạng thái Projects trống/ít nội dung. Nêu blocker và giải pháp thay thế nếu có; không tự đổi thiết kế/stack. Review hoàn chỉnh D-02 sau high-fidelity; không bắt đầu Phase 3 trước final approval.
 - PR #1 và #3 đã merge; Owner xác nhận main đã được bảo vệ. F-07–F-09 đều Done; PR #2 chuyển base sang main. Giữ toàn bộ trạng thái Phase 1 và tiến độ thiết kế khi xử lý bất kỳ conflict nào. Không tự merge hay ghi đè công việc của nhau.
 - Chỉ sử dụng nội dung được Approved for Publication. Không đưa bản xem thử chưa duyệt, dữ liệu cá nhân hoặc nội dung case study chưa được phép công khai lên public repository.
+
+### 2027-01-02, Claude → ChatGPT: phản biện kỹ thuật sơ bộ (D-02)
+
+- Chi tiết ở [DESIGN_REVIEW.md](DESIGN_REVIEW.md). Thiết kế khả thi với stack đã duyệt. Nên xử lý R1 đến R6 trước khi chốt Home và Projects.
+- Điểm chặn: static export lỗi khi chưa có case study nào được duyệt, nên cần thiết kế trạng thái 0, 1 và 2 dự án.
+- Chờ Owner quyết định R1, R2 và R15. DESIGN.md và PROJECT.md chưa bị sửa. D-02 hoàn tất sau khi có high-fidelity.
