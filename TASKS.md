@@ -1,6 +1,6 @@
 # Tiến độ và bàn giao
 
-Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 1, Foundation**.
+Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2, Branding & Design (đang chuẩn bị trên nhánh thiết kế; Phase 1 đang chờ merge và bảo vệ main)**.
 
 **Task Status:** Backlog, Ready, In Progress, In Review, Blocked, Done. Mỗi việc có một Task Owner duy nhất.
 
@@ -22,7 +22,7 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 1, Foundation**.
 
 | Task ID | Việc | Task Owner | Task Status | Acceptance Criteria |
 |---|---|---|---|---|
-| D-01 | Brand identity, information architecture, user flow, wireframe, design system | ChatGPT | Backlog | Được Owner duyệt và ghi trong DESIGN.md |
+| D-01 | Brand identity, information architecture, user flow, wireframe, design system | ChatGPT | In Progress | Phase 2.1–2.4 đã được Owner duyệt; Phase 2.5 và tài liệu cần hoàn thiện |
 | D-02 | Phản biện kỹ thuật cho đề xuất thiết kế | Claude | Backlog | Nêu rõ điểm khả thi, rủi ro và cách thay thế |
 | D-03 | Cung cấp thông tin dự án, tên thật và ảnh cá nhân | Project Owner | Backlog | Đủ các mục "Cần trong Phase 2" ở mục 16 của PROJECT.md |
 
