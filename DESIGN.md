@@ -1,12 +1,12 @@
 # bythieuw — DESIGN.md
 
-Phiên bản: **0.4 — Phê duyệt từng phần (Phase 2.1–2.4)**  
+Phiên bản: **0.5 — Phase 2.1–2.5 đã duyệt**  
 Ngày cập nhật: 2027-01-02  
-Task ID: D-01  
+Task ID: D-01, D-04  
 Nguồn yêu cầu: [PROJECT.md V1.2](PROJECT.md), [TASKS.md](TASKS.md).  
 Phụ trách: ChatGPT (Branding & Design); Claude phản biện kỹ thuật; Project Owner quyết định cuối cùng.
 
-Tài liệu này ghi nhận các quyết định thiết kế đã được Owner phê duyệt. Hiệu lực chính thức sau khi merge theo quy trình dự án. Phase 2.5 (Design System chi tiết), Phase 2.6 (High-fidelity UI), Phase 2.7 (technical review), Phase 2.8 (final approval) chưa hoàn tất. Không coi tài liệu này là thiết kế cuối cùng hay mã nguồn triển khai.
+Tài liệu này ghi nhận các quyết định thiết kế đã được Owner phê duyệt. Hiệu lực chính thức sau khi merge theo quy trình dự án. Phase 2.5 (Design System V1.0) đã được Owner duyệt; Phase 2.6 đang thực hiện, Phase 2.7 và Phase 2.8 chưa hoàn tất. Không coi tài liệu này là thiết kế cuối cùng hay mã nguồn triển khai.
 
 ## 0. Design Decision Log
 
@@ -16,8 +16,8 @@ Tài liệu này ghi nhận các quyết định thiết kế đã được Owne
 | DS-02 | Information Architecture & Sitemap, cấu trúc menu, năm trang, case study, bộ lọc Projects | Owner đã duyệt |
 | DS-03 | User Flow, bốn nhóm người dùng, CTA, interaction & accessibility principles | Owner đã duyệt |
 | DS-04 | Wireframe, layout 1200px, responsive grid, sticky header, motion tối giản | Owner đã duyệt |
-| DS-05 | Design System V1.0 chi tiết: component states, spacing tokens, breakpoints, motion, media, icon library | Chờ Owner duyệt |
-| DS-06 | High-fidelity UI | Chưa thực hiện |
+| DS-05 | Design System V1.0 chi tiết: component states, spacing tokens, breakpoints, motion, media, icon library | Owner đã duyệt |
+| DS-06 | High-fidelity UI | In Progress — chưa duyệt |
 | DS-07 | Claude technical review | Chưa thực hiện |
 | DS-08 | Final DESIGN.md và Owner approval | Chưa thực hiện |
 
@@ -71,7 +71,7 @@ Primary: **Be Vietnam Pro**; secondary: **IBM Plex Mono** cho thông tin kỹ th
 | Caption | 13px | 13px | 400 |
 | Technical label | 12px | 12px | 500 |
 
-Bộ tỷ lệ line-height, quy tắc tracking và weight chi tiết sẽ hoàn thiện trong DS-05. Không ép câu tiếng Việt hoặc tiếng Anh vào độ dài cố định.
+Bộ tỷ lệ line-height và weight chi tiết được ghi tại DS-05. Không ép câu tiếng Việt hoặc tiếng Anh vào độ dài cố định.
 
 ### Signature design, media và voice
 
@@ -162,7 +162,7 @@ Editorial layout kết hợp Bento Grid có chọn lọc. Hero ưu tiên typogra
 | Section spacing | 112px | 80px | 64px |
 | Header height | 72px | 64px | 64px |
 
-Điều chỉnh thực tế để không tràn ngang, kể cả khi chữ lớn, phóng to hoặc câu dịch dài. Breakpoint chính xác và spacing token chi tiết sẽ duyệt ở DS-05.
+Điều chỉnh thực tế để không tràn ngang, kể cả khi chữ lớn, phóng to hoặc câu dịch dài. Breakpoint chính xác và spacing token chi tiết xem DS-05.
 
 ### Wireframe theo trang (dạng đặc tả cấu trúc; chưa phải high-fidelity)
 
@@ -185,13 +185,85 @@ Trang 404: yêu cầu chức năng đã duyệt (HTTP 404 thật, Home/Projects 
 - Mobile CTA tự wrap; footer 2 cột hoặc dọc; 1 cột khi cần.
 - Motion tối giản: hover/press/menu/theme có phản hồi nhẹ; hỗ trợ prefers-reduced-motion; không loading screen dài, custom cursor rắc rối, 3D, scroll cưỡng chế. Nội dung phải hiển thị khi không animation/không JS.
 
-## 5. Phase 2.5 — Design System (chờ duyệt)
+## 5. Phase 2.5 — Design System V1.0 (đã duyệt)
 
-Các quyết định đã duyệt tại mục 1 và 4 là baseline. Những thông số chi tiết còn chờ Owner phê duyệt: semantic/functional color tokens, typography line-height, spacing scale và breakpoints, border radius/elevation, button sizes/states, ServiceCard/ProjectCard/Status/Filter, navigation/footer/CTA, icon library, motion durations/easing, asset ratios/formats, accessibility rules và component architecture. Không coi các thông số chưa duyệt là yêu cầu chính thức. Design System chi tiết sẽ được bổ sung sau phê duyệt; không đổi nguyên tắc nền tảng đã duyệt.
+### Semantic color tokens
+
+| Token | Light | Dark |
+|---|---|---|
+| background | #FAFAFA | #101112 |
+| surface | #FFFFFF | #18191B |
+| surface-muted | #F4F4F5 | #222326 |
+| text-primary | #101112 | #FAFAFA |
+| text-secondary | #52525B | #A1A1AA |
+| border | #E4E4E7 | #303136 |
+| border-interactive | #71717A | #71717A |
+| accent / focus-ring | #2563EB | #60A5FA |
+| accent-hover | #1D4ED8 | #93C5FD |
+| accent-foreground | #FFFFFF | #101112 |
+| success | #15803D | #86EFAC |
+| warning | #92400E | #FCD34D |
+| error | #B91C1C | #FCA5A5 |
+| info | #2563EB | #60A5FA |
+
+Màu chức năng chỉ diễn đạt trạng thái, kèm chữ hoặc biểu tượng; không dùng màu đơn độc. Kiểm tra WCAG AA (4.5:1 chữ thường, 3:1 chữ lớn; kiểm tra riêng affordance/focus). Viền phân cách không thay cho viền tương tác.
+
+### Typography
+
+Be Vietnam Pro (primary), IBM Plex Mono (technical). Kiểm tra giấy phép, glyph tiếng Việt và phương án tự lưu trữ trước triển khai.
+
+| Vai trò | Desktop / Mobile | Line-height | Weight |
+|---|---|---|---|
+| Display | 64 / 36px | 1.15 | 700 |
+| H1 | 48 / 32px | 1.2 | 700 |
+| H2 | 36 / 26px | 1.25 | 600 |
+| H3 | 24 / 22px | 1.35 | 600 |
+| Lead | 20 / 18px | 1.6 | 400 |
+| Body | 16 / 16px | 1.7 | 400 |
+| Small | 14 / 14px | 1.5 | 400 |
+| Caption | 13 / 13px | 1.5 | 400 |
+| Mono | 12 / 12px | 1.5 | 500 |
+
+Không cố định chiều cao theo số dòng, thử bản VI/EN và chữ lớn.
+
+### Spacing, grid, shape
+
+- Scale 4px: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 112, 128px.
+- Khoảng icon/text 8; nhóm nút 12; nội dung 16–24; padding card và card gap 24; khoảng heading section 32.
+- Mobile <640: 4 cột; tablet 640–1023: 8; desktop ≥1024: 12; wide ≥1440: 12. Gutter 16/20/24; padding tối thiểu 20/32/48; section 64/80/112; header 64/64/72px.
+- Container tối đa 1200px; reading width 760px. Không tràn ngang ở viewport nhỏ.
+- Radius kỹ thuật 4, nút 8, dropdown/service/project card 12, visual lớn 16px, avatar 50%. Chủ yếu dùng border/surface, shadow chỉ cho menu nổi.
+
+### Components
+
+- Button: primary (accent/foreground, hover accent-hover), secondary (border-interactive), ghost, text link. Default/hover/focus/pressed/disabled; focus thấy rõ, disabled không hành động. SM 36px / padding 12; MD 44 / 20; LG 52 / 24. Vùng chạm thực tế tối thiểu 44×44px. Anchor khi điều hướng, button khi hành động.
+- ServiceCard: icon, tiêu đề, giá trị/mô tả, link. ProjectCard: toàn card là anchor, visual 16:10 (thay tỷ lệ wireframe 16:9 của mục 4), project ID, title, classification, status, arrow. Trạng thái Idea neutral, Building info, Testing warning, Live success; chữ + dot. Publication Status tách riêng và không công khai nội dung Pending Approval.
+- Filter: All / Business / AI Lab; client state, ưu tiên khôi phục khi quay lại; nội dung được duyệt vẫn truy cập không JS. SectionHeading: label kỹ thuật và số chỉ khi hữu ích, title và subtitle tùy nội dung.
+- Header sticky 72px desktop, 64px mobile; logo về Home, Services/Projects/About, ngôn ngữ, theme và Contact; menu mobile có bàn phím/Escape, quay về System. Footer theo IA, CTA liên hệ. Không lặp CTA không cần thiết.
+- Icons: Lucide, stroke 1.75–2, kích thước 12/16/20/24/32px; kiểm tra giấy phép và brand marks trước dùng. Motion: 0/120/180/250/400ms, easing cubic-bezier(.2,.8,.2,1), hover dịch tối đa 3px, ảnh scale tối đa 1.035. Hỗ trợ reduced motion; nội dung không phụ thuộc JS/animation.
+
+### Media
+
+| Asset | Kích thước / tỷ lệ |
+|---|---|
+| Project thumbnail | 1280×800; 16:10 |
+| Case study hero | 1600×900; 16:9 |
+| Solution visual | 1200×900; 4:3 |
+| Portrait | 900×1200; 3:4 |
+
+SVG logo/sơ đồ; PNG/WebP screenshot; WebP/AVIF photo; PNG/JPEG social; video MP4 tải khi cần. Tối ưu tại build; nội dung thật cần duyệt công khai; procurement chỉ ví dụ giả lập đã duyệt. Không dùng hình minh họa như bằng chứng sản phẩm, không đưa dữ liệu riêng tư lên repo.
+
+### Accessibility & implementation architecture
+
+- WCAG 2.2 AA, Tab/Enter/Escape, focus không bị sticky header che, target 44×44, zoom và responsive text, landmark/heading đúng ngữ nghĩa, accessible name, alt phù hợp, reduced motion. Kiểm tra thực tế cả theme/locale.
+- Foundations → Primitives (Button, Link, Icon, Badge, Container) → Composites (ProjectCard, ServiceCard, SectionHeading, ContactCTA) → Templates (Header, Footer, PageLayout, CaseStudyTemplate).
+- Cấu trúc định hướng: src/app, src/components/ui, shared, sections, templates, src/styles/tokens.css, globals.css, content, messages, lib, public/brand, images, icons. Claude được đề xuất điều chỉnh tổ chức file trong stack đã duyệt, không tự đổi phạm vi.
+- Không dùng gradient/neon/glassmorphism tràn lan, layout mọi thứ thành card, animation phức tạp, chữ nhỏ khó đọc, cam kết kết quả chưa xác thực, hardcode màu lặp lại, hình robot chung chung.
+- Đây là đặc tả được Owner duyệt; chưa xác minh runtime, font/license, Lighthouse hay toàn bộ WCAG.
 
 ## 6. Các bước tiếp theo và kiểm tra
 
-1. Owner duyệt Phase 2.5. Bổ sung đúng giá trị token, component states, font/asset license checks vào tài liệu.
+1. Phase 2.5 đã được Owner duyệt, token/component ghi ở mục 5; kiểm tra font/asset license trong review kỹ thuật.
 2. Phase 2.6: high-fidelity từ Home, sau đó Services, Projects, About, Contact, Case Study và 404; desktop/mobile, light/dark, VI/EN.
 3. Claude technical review: Next.js static export, locale routes, theme persistence/System, SEO/404, noindex preview, accessibility, CSS motion, responsive ở cả hai ngôn ngữ, performance và xử lý Projects khi ít/không có nội dung công khai.
 4. Owner phê duyệt cuối, cập nhật DESIGN.md và Decision Log trước khi merge. Chưa viết mã nguồn website, chưa deploy. Chưa xác minh Lighthouse, font/license, tương thích hoặc toàn bộ WCAG trong trình duyệt.
