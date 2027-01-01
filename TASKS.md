@@ -1,6 +1,6 @@
 # Tiến độ và bàn giao
 
-Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.6 — High-fidelity UI. Phase 1 đã hoàn thành**.
+Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.6 — High-fidelity UI In Review; chuẩn bị Phase 2.7 technical review. Phase 1 đã hoàn thành**.
 
 **Task Status:** Backlog, Ready, In Progress, In Review, Blocked, Done. Mỗi việc có một Task Owner duy nhất.
 
@@ -25,7 +25,7 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.6 — High-fideli
 | D-01 | Brand identity, information architecture, user flow, wireframe, design system | ChatGPT | Done | Phase 2.1–2.5 đã được Owner duyệt và merge PR #2 |
 | D-02 | Phản biện kỹ thuật cho đề xuất thiết kế | Claude | In Progress | Nêu rõ điểm khả thi, rủi ro và cách thay thế |
 | D-03 | Cung cấp thông tin dự án, tên thật và ảnh cá nhân | Project Owner | Ready | Đủ các mục "Cần trong Phase 2" ở mục 16 của PROJECT.md |
-| D-04 | High-fidelity UI, năm trang + Case Study + 404 | ChatGPT | In Progress | Các màn hình desktop/mobile, Light/Dark, VI/EN được Owner xem xét |
+| D-04 | High-fidelity UI, năm trang + Case Study + 404 | ChatGPT | In Review | Các màn hình desktop/mobile, Light/Dark, VI/EN được Owner xem xét |
 | D-05 | Hoàn thiện DESIGN.md và nghiệm thu Phase 2 | ChatGPT | Backlog | Đã có phản biện kỹ thuật của Claude, các điều chỉnh được Owner duyệt |
 
 ### Tiến độ chi tiết D-01
@@ -37,8 +37,8 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.6 — High-fideli
 | 2.3 | User Flow | Owner đã duyệt, ghi vào DESIGN.md |
 | 2.4 | Wireframe | Owner đã duyệt, ghi vào DESIGN.md |
 | 2.5 | Design System V1.0 chi tiết | Owner đã duyệt, ghi DESIGN.md |
-| 2.6 | High-fidelity UI | In Progress — hiệu chỉnh R1–R19 trước khi duyệt Home/Projects |
-| 2.7 | Claude Technical Review | In Progress — đã merge review sơ bộ PR #4; chờ high-fidelity |
+| 2.6 | High-fidelity UI | In Review — prototype riêng đủ màn hình, chờ Owner duyệt |
+| 2.7 | Claude Technical Review | In Progress — review sơ bộ PR #4 đã merge; prototype riêng sẵn sàng để Owner chuyển cho Claude review |
 | 2.8 | Final Approval | Backlog |
 
 ## Handover Notes
@@ -89,3 +89,10 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.6 — High-fideli
 - DESIGN.md V0.6 đã tích hợp R1–R6 ưu tiên, R7–R19 ở cấp đặc tả, và D15–D17 đã duyệt. PROJECT.md mục 4, 5 đồng bộ Nhóm, CTA rỗng và copy email; không thay Publication Status.
 - Home/Projects cần thể hiện 0/1/≥2 dự án; mặc định thực tế 0. Chỉ sinh route case study khi có ít nhất một nội dung được duyệt. Không đưa mock nội dung/ảnh chưa duyệt vào public repository. Bản xem thiết kế riêng không phải code website.
 - Claude cần review high-fidelity, kiểm chứng static export/404 ở Cloudflare, font, contrast/focus, 320px, locale, theme, no-JS, Lighthouse và clipboard khi có bản chạy; chưa bắt đầu Phase 3. Favicon 16px production còn chờ.
+
+### 2027-01-02, ChatGPT → Project Owner / Claude: bàn giao high-fidelity đầy đủ (D-04)
+
+- Prototype nội bộ đã có Home, Services, Projects, About, Contact, Case Study, 404 VI/EN và 404 chung song ngữ, root. Đã triển khai màn mẫu 0/1/2+ dự án, VI/EN, Light/Dark/System và lựa chọn viewport 320/390/768/1440; không đăng prototype hoặc nội dung chưa được phép công khai lên GitHub.
+- DESIGN.md V0.7 ghi phạm vi và checklist màn hình; R1–R19 tiếp tục là baseline. Đã kiểm tra logic tạo 162 tổ hợp và cú pháp script, chưa kiểm tra được browser render, bố cục ở các viewport, font thực, clipboard thực, keyboard, screen reader, SEO/404 HTTP và Lighthouse. Không phải sản phẩm đang chạy.
+- Claude (D-02): nhận file prototype từ Owner để review thiết kế theo DESIGN.md V0.7, PROJECT.md và DESIGN_REVIEW.md trên PR #5. Ưu tiên điều kiện không dự án/không route giả, các viewport, menu theme, accessibility, locale, no-JS, static export, link Contact, meta Case Study; phân biệt lỗi thiết kế với việc cần kiểm thử tại Phase 3. Ghi rõ blocker, giải pháp, việc còn chờ; chưa bắt đầu code production.
+- D-04 In Review, D-02 In Progress. Owner chưa duyệt cuối toàn bộ UI; D-05/Phase 2.8 chưa bắt đầu. Favicon production, nội dung case study, ảnh và các kiểm thử runtime chưa hoàn tất. Không tự merge PR #5 hoặc chuyển sang Phase 3.
