@@ -1,6 +1,6 @@
 # Tiến độ và bàn giao
 
-Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 1, Foundation**.
+Cập nhật: 2027-01-02. Phase 1 đã hoàn thành. Giai đoạn hiện tại: **Phase 2, Branding & Design**.
 
 **Task Status:** Backlog, Ready, In Progress, In Review, Blocked, Done. Mỗi việc có một Task Owner duy nhất.
 
@@ -14,17 +14,17 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 1, Foundation**.
 | F-04 | Review lần cuối PROJECT.md V1.1 | ChatGPT | Done | Góp ý được ghi rõ |
 | F-05 | Duyệt P01 đến P06, xác nhận D05, D06, D13 | Project Owner | Done | Mỗi mục có Decision Status |
 | F-06 | Xác nhận trạng thái dự án 2 và 3 | Project Owner | Done | Có Project Status cho cả hai dự án |
-| F-07 | Bảo vệ branch `main` trên GitHub | Project Owner | Ready | Mọi thay đổi trên `main` phải qua Pull Request |
-| F-08 | Cập nhật PROJECT.md V1.2 và hoàn thiện tài liệu Foundation | Claude | In Review | Đáp ứng "Điều kiện kết thúc Phase 1" ở mục 13 của PROJECT.md |
-| F-09 | Merge Pull Request của F-08 | Project Owner | Ready | V1.2 nằm trên `main` |
+| F-07 | Bảo vệ branch `main` trên GitHub | Project Owner | Done | Mọi thay đổi trên `main` phải qua Pull Request |
+| F-08 | Cập nhật PROJECT.md V1.2 và hoàn thiện tài liệu Foundation | Claude | Done | Đáp ứng "Điều kiện kết thúc Phase 1" ở mục 13 của PROJECT.md |
+| F-09 | Merge Pull Request của F-08 | Project Owner | Done | V1.2 nằm trên `main` |
 
 ## Phase 2
 
 | Task ID | Việc | Task Owner | Task Status | Acceptance Criteria |
 |---|---|---|---|---|
-| D-01 | Brand identity, information architecture, user flow, wireframe, design system | ChatGPT | Backlog | Được Owner duyệt và ghi trong DESIGN.md |
+| D-01 | Brand identity, information architecture, user flow, wireframe, design system | ChatGPT | Ready | Được Owner duyệt và ghi trong DESIGN.md |
 | D-02 | Phản biện kỹ thuật cho đề xuất thiết kế | Claude | Backlog | Nêu rõ điểm khả thi, rủi ro và cách thay thế |
-| D-03 | Cung cấp thông tin dự án, tên thật và ảnh cá nhân | Project Owner | Backlog | Đủ các mục "Cần trong Phase 2" ở mục 16 của PROJECT.md |
+| D-03 | Cung cấp thông tin dự án, tên thật và ảnh cá nhân | Project Owner | Ready | Đủ các mục "Cần trong Phase 2" ở mục 16 của PROJECT.md |
 
 ## Handover Notes
 
