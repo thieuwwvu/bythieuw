@@ -338,6 +338,20 @@ Ngân sách ưu tiên miễn phí. Mọi khoản chi phải được Owner duy�
 
 Các quyết định trên được ghi nhận ngày 2027-01-01 và 2027-01-02.
 
+### Quyết định thiết kế Phase 2 (2027-01-02)
+
+Bổ sung log theo phê duyệt của Owner, chi tiết tại [DESIGN.md](DESIGN.md). Đây là đồng bộ quyết định thiết kế, không thay đổi phạm vi V1 hay stack của V1.2; có hiệu lực khi được merge vào `main`.
+
+| # | Quyết định | Trạng thái |
+|---|---|---|
+| DS-01 | Monochrome Intelligence, logo 01 The Signature, Brand Identity V1.0 | Đã duyệt |
+| DS-02 | Information Architecture & Sitemap: menu Services → Projects → About → Contact, năm trang, AI Lab trong Projects, case-study template, filter Business / AI Lab | Đã duyệt |
+| DS-03 | User Flow: bốn nhóm, ưu tiên Business Owner, CTA/interaction flow, conversion measurement | Đã duyệt |
+| DS-04 | Wireframe: max-width 1200px, responsive grid, layout desktop/mobile, sticky header, motion tối giản | Đã duyệt |
+| DS-05 | Design System V1.0: tokens, typography, spacing, component/states, motion, media, accessibility | Đã duyệt |
+| DS-06 | High-fidelity UI | Đang thực hiện; chưa duyệt |
+| DS-07–DS-08 | Technical review và Final DESIGN.md | Chưa hoàn thành |
+
 ## 15. Lịch sử thay đổi
 
 ### V1.2 so với V1.1
