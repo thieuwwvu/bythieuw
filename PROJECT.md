@@ -182,7 +182,7 @@ Màu sắc, typography, logo, design tokens và bố cục được xác định
 | Giao diện | Tailwind CSS; CSS Animation trước, Motion khi cần |
 | Đa ngôn ngữ | next-intl; tiếng Việt mặc định, tiếng Anh bổ sung |
 | Hosting | Cloudflare Workers Free, Static Assets |
-| Tên miền | Tên miền miễn phí của Cloudflare. Tên miền riêng chưa mua và không bắt buộc trước khi launch |
+| Tên miền | `bythieuw.com`, mua tại Cloudflare. Địa chỉ `workers.dev` cũ và `www` chuyển hướng 301 về tên miền chính |
 | Repository | GitHub, public |
 | Analytics | Xem xét triển khai bản cơ bản từ Phase 4, chưa chọn công cụ |
 
@@ -337,6 +337,7 @@ Ngân sách ưu tiên miễn phí. Mọi khoản chi phải được Owner duy�
 | D18 | Bản tiếng Việt giữ tên ba nhóm giải pháp như prototype V0.7: Home dùng tên tiếng Anh, Services dùng tên tiếng Việt | Đã duyệt (2027-01-02) |
 | D19 | Khi chưa có dự án nào được duyệt, nút "Xem dự án" ở About và các trang 404 đổi thành "Khám phá giải pháp", dẫn đến Services. Menu vẫn giữ mục Dự án | Đã duyệt (2027-01-02) |
 | D20 | About được thiết kế đủ các phần theo DS-02. Phần nào chưa có nội dung được duyệt thì ẩn | Đã duyệt (2027-01-02) |
+| D21 | Dùng tên miền riêng `bythieuw.com`, mua tại Cloudflare | Đã duyệt (2027-01-02). Thay thế D10 |
 | P01 | Ba giá trị của Publication Status | Đã duyệt |
 | P02 | Classification và Project Status của từng dự án | Đã duyệt |
 | P03 | Definition of Done và Acceptance Criteria chi tiết | Đã duyệt |
