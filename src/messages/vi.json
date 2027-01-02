@@ -311,7 +311,7 @@
       "title": "Xây dựng website bythieuw",
       "summary": "Chính website bạn đang xem, do tôi làm cùng ChatGPT và Claude.",
       "problem": "Tôi cần một nơi giới thiệu các dự án và giải pháp của mình, có tiếng Việt và tiếng Anh, với chi phí ban đầu thấp. Tôi bắt đầu từ con số không và dùng hai AI cùng lúc, nên phải có cách để chúng không làm trùng hay ghi đè việc của nhau.",
-      "approach": "Tôi quyết định và duyệt mọi thay đổi. ChatGPT lo kế hoạch, thiết kế và đánh giá. Claude phản biện kỹ thuật, lập trình và kiểm thử. Yêu cầu, quyết định và bàn giao đều ghi trên GitHub để cả hai cùng đọc. Từ lúc tôi gửi bản mô tả dự án cho Claude đến lúc website công bố mất khoảng 11 giờ.",
+      "approach": "Tôi quyết định và duyệt mọi thay đổi. ChatGPT lo kế hoạch, thiết kế và đánh giá. Claude phản biện kỹ thuật, lập trình và kiểm thử. Yêu cầu, quyết định và bàn giao đều ghi trên GitHub để cả hai cùng đọc. Từ lúc tôi gửi bản mô tả dự án cho Claude đến lúc ra mắt phiên bản đầu tiên của website mất khoảng 11 giờ.",
       "solution": "Website năm trang, hai ngôn ngữ, giao diện sáng và tối. Quy trình làm ra nó gồm bốn bước:",
       "features": {
         "plan": {
@@ -320,7 +320,7 @@
         },
         "design": {
           "title": "Thiết kế",
-          "body": "ChatGPT thiết kế, Claude kiểm tra và nêu 21 điểm cần sửa"
+          "body": "ChatGPT thiết kế, Claude kiểm tra và nêu 21 điểm cần sửa, chỉnh xong mới lập trình"
         },
         "build": {
           "title": "Lập trình",
@@ -331,15 +331,15 @@
           "body": "ChatGPT đánh giá website, Claude sửa, tôi quyết định công bố"
         }
       },
-      "current": "Website đã công bố, chạy trên gói miễn phí của Cloudflare và tự cập nhật mỗi khi tôi duyệt một thay đổi. Khi chạy thử trước ngày công bố, cả mười trang đạt từ 97 đến 100 điểm tốc độ trên Lighthouse, công cụ đo của Google.",
+      "current": "Website đã công bố, chạy trên gói miễn phí của Cloudflare và tự cập nhật mỗi khi tôi duyệt một thay đổi. Khi chạy thử ở chế độ di động trước ngày công bố, cả mười trang của hai ngôn ngữ đạt từ 97 đến 100 điểm tốc độ trên Lighthouse, công cụ đo của Google.",
       "limitsLead": "Những điểm chưa ổn:",
       "limits": {
         "handoff": "Hai AI chưa trao đổi trực tiếp, có lúc tôi vẫn phải tự chuyển file và tin nhắn.",
         "devices": "Chưa thử trên điện thoại Android, Firefox và Safari trên máy tính.",
         "about": "Trang Giới thiệu chưa có câu chuyện của tôi."
       },
-      "results": "Website chưa đo lượt xem nên tôi chưa công bố kết quả nào.",
-      "next": "Thử trên các thiết bị còn thiếu, hoàn thiện trang Giới thiệu và thêm các dự án khác.",
+      "results": "Website chưa bật công cụ đo lượt truy cập nên tôi chưa có số liệu về người xem hay khách liên hệ.",
+      "next": "Thử trên các trình duyệt và thiết bị còn thiếu, thêm câu chuyện của tôi vào trang Giới thiệu và đăng thêm bài dự án.",
       "images": {
         "home": {
           "caption": "Trang chủ",
