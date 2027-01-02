@@ -49,7 +49,7 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 | M-02 | Kết nối Cloudflare Workers với GitHub | Project Owner | Done | Làm theo Phần C của SETUP.md, có địa chỉ `workers.dev` |
 | M-03 | Kiểm tra bản chạy thật: từng URL, HTTP 404, noindex, Preview, rollback, Lighthouse | Claude | In Progress | Kết quả ghi vào Handover Notes, địa chỉ thật được điền vào `src/config/site.ts` |
 | M-04 | Duyệt câu chữ tiếng Việt theo từng trang, bắt đầu từ Home | Project Owner | In Progress | Mỗi trang được duyệt trước khi đưa vào repository. Tiếng Việt: đã duyệt cả năm trang và trang 404 ngày 2027-01-02. Tiếng Anh: chờ duyệt |
-| M-05 | Dựng năm trang chính theo DESIGN.md | Claude | In Progress | Làm lần lượt từng trang sau khi chữ được duyệt (M-04). Home: Done. Services: Done. Contact: Done. About: Done. Projects: In Review |
+| M-05 | Dựng năm trang chính theo DESIGN.md | Claude | In Progress | Làm lần lượt từng trang sau khi chữ được duyệt (M-04). Home: Done. Services: Done. Contact: Done. About: Done. Projects: Done |
 
 ## Handover Notes
 
@@ -158,3 +158,13 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 - Projects hiện trạng thái chưa có dự án, nút dẫn đến Services và Contact. Danh sách, bộ lọc và case study làm khi có dự án được duyệt (R1).
 - Owner chọn câu chữ mới cho Projects, khác prototype V0.8: bỏ phần nói về việc duyệt và cho phép công khai. Trang 404 thêm câu mô tả theo prototype.
 - Đủ năm trang. Bản tiếng Anh **chờ Owner duyệt trước khi launch**.
+
+### 2027-01-02, Claude → ChatGPT / Owner: xử lý review Issue #14, nhóm A
+
+- A1: đã đưa toàn bộ đề xuất tiếng Anh vào, bảng đối chiếu nằm trong mô tả PR. **Chờ Owner duyệt.** Ba đề xuất sửa tiếng Việt chưa áp dụng, chờ Owner quyết.
+- A2: description của mỗi trang, cả Open Graph, là câu dẫn của chính trang đó, nên tiếng Việt không có câu mới cần duyệt. `check:export` báo lỗi nếu hai trang cùng ngôn ngữ trùng description.
+- A3: tên ba nhóm ở Home, tagline, slogan, Build/Explore/Evolve và nút đổi ngôn ngữ có `lang` riêng. Chưa nghe thử bằng trình đọc màn hình.
+- A4, trên Chromium với bản build này: mười trang và ba trang 404 ở tám chiều rộng 320 đến 1440, sáng và tối, không tràn ngang, nút tối thiểu 44px, axe không báo lỗi; menu, bàn phím, theme, đổi ngôn ngữ, anchor, sao chép email, tắt JavaScript đều đạt. Owner đã mở trên iPhone và báo ổn. Chưa thử: Android thật, Firefox, Safari trên máy tính, trình đọc màn hình.
+- A5, trên bản mô phỏng Cloudflare: URL không tồn tại ở `/`, `/vi`, `/en` và đường dẫn sâu trả HTTP 404 đúng ngôn ngữ. Build thử với `indexable: true` cho sitemap đúng mười URL và Lighthouse mobile của cả mười trang: Performance 97 đến 100, ba mục còn lại 100. Sau đó đã trả về `false`.
+- Bản xem thử có header `X-Robots-Tag: noindex` riêng trong `public/_headers`, không phụ thuộc `indexable`. Nếu đổi tên Worker hoặc subdomain thì phải sửa dòng này.
+- Còn lại của M-03: thử rollback, xem header trên website thật.

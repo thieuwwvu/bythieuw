@@ -86,6 +86,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               key={key}
               Icon={Icon}
               title={t(`home.services.items.${key}.title`)}
+              titleLang="en"
               body={t(`home.services.items.${key}.body`)}
               href={`${servicesHref}#${key}`}
               linkLabel={t("cta.viewDetails")}

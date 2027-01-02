@@ -63,7 +63,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         <ThreeColumns>
           {method.map(({ key, name }) => (
             <article key={key} className="border-t border-border pt-6">
-              <h3 className="text-h2 font-semibold">
+              <h3 lang="en" className="text-h2 font-semibold">
                 {name}
                 <span className="text-accent">.</span>
               </h3>

@@ -17,6 +17,7 @@ export function LocaleLink({ locale }: { locale: Locale }) {
     <a
       href={pageHref(target, page)}
       hrefLang={target}
+      lang={target}
       aria-label={labels[target]}
       onClick={() => writeStorage(storageKeys.locale, target)}
       className="flex size-11 items-center justify-center rounded-control text-small font-semibold text-secondary hover:bg-muted hover:text-primary"

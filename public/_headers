@@ -8,3 +8,7 @@
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Bản xem thử <mã>-bythieuw luôn là noindex, kể cả sau khi công bố.
+https://:version-bythieuw.vthieu2204.workers.dev/*
+  X-Robots-Tag: noindex
