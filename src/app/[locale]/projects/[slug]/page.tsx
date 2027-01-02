@@ -1,5 +1,4 @@
 import { ArrowLeft } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -8,6 +7,7 @@ import { ContactCta } from "@/components/contact-cta";
 import { ProjectCover } from "@/components/project-cover";
 import { ProjectList } from "@/components/project-list";
 import { Section } from "@/components/section";
+import { ZoomableImage } from "@/components/zoomable-image";
 import { projectImage, projectImageSize, projects } from "@/config/projects";
 import { site } from "@/config/site";
 import { pageHref, projectHref, type Locale } from "@/i18n/routing";
@@ -56,6 +56,11 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
 export default async function CaseStudyPage(props: Props) {
   const { locale, project, t, text, paragraphs } = await load(props);
   const related = projects.filter(({ slug }) => slug !== project.slug);
+  const viewerLabels = {
+    close: t("case.viewer.close"),
+    zoomIn: t("case.viewer.zoomIn"),
+    zoomOut: t("case.viewer.zoomOut"),
+  };
   const meta = [
     ["group", project.group],
     ["classification", project.classification],
@@ -124,11 +129,12 @@ export default async function CaseStudyPage(props: Props) {
                 key={name}
                 className={index === 0 && !project.illustrations ? "col-span-2 sm:row-span-2" : undefined}
               >
-                <Image
+                <ZoomableImage
                   src={projectImage(project, name)}
                   alt={text(`images.${name}.alt`)}
                   {...projectImageSize(project, name)}
-                  className="h-auto w-full rounded-card border border-border"
+                  caption={text(`images.${name}.caption`)}
+                  labels={viewerLabels}
                 />
                 <figcaption className="mt-2 text-caption text-secondary">
                   {text(`images.${name}.caption`)}
