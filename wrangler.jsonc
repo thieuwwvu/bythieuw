@@ -3,7 +3,9 @@
   // Phải trùng tên Worker trên Cloudflare dashboard.
   "name": "bythieuw",
   "compatibility_date": "2026-12-01",
+  // Mỗi lần deploy, hai dòng này ghi đè hai công tắc Production và Preview trên dashboard.
   "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "./out",
     // Trả HTTP 404 thật, dùng 404.html gần nhất: /vi/404.html, /en/404.html hoặc /404.html.
