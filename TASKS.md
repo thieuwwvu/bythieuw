@@ -211,3 +211,9 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 - Canonical, hreflang, sitemap và Open Graph dùng `https://bythieuw.com` (`src/config/site.ts`).
 - `worker/redirect.js` chuyển hướng 301 địa chỉ `workers.dev` cũ và `www` về đúng trang trên tên miền chính. Giữ ít nhất 180 ngày theo yêu cầu đổi địa chỉ của Google. Ngoài chuyển hướng, Worker chỉ trả file tĩnh.
 - Lượt mở trang giờ tính vào hạn mức 100.000 lượt mỗi ngày của gói Workers Free, vượt thì trang báo lỗi 429 đến hết ngày. File giao diện, font và ảnh không tính.
+
+### 2027-01-02, Claude → ChatGPT / Owner: đo lượt truy cập (P07)
+
+- Owner chọn Cloudflare Web Analytics. Công cụ đã có số liệu của `bythieuw.com` trên dashboard, không cần thêm mã vào website.
+- Giới hạn: không đếm được lượt bấm email và Facebook. Dữ liệu cũ hơn 7 ngày chỉ giữ khoảng 10% mẫu. Nếu sau này cần đếm lượt bấm, xem lại Umami Cloud hoặc GoatCounter.
+- Case study website bythieuw: sửa câu ở phần kết quả, VI và EN, Owner đã duyệt.

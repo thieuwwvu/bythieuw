@@ -48,7 +48,7 @@ Nội dung phải dễ hiểu với người không có kiến thức kỹ thu�
 | Số liên hệ thực tế từ website | Owner ghi nhận thủ công email và tin nhắn nhận được |
 | Lượt xem trang Projects và case study | Analytics |
 | Lượt xem trang Services | Analytics |
-| Lượt bấm CTA liên hệ (email, Facebook) | Analytics, nếu công cụ được chọn có hỗ trợ |
+| Lượt bấm CTA liên hệ (email, Facebook) | Chưa đo được, vì Cloudflare Web Analytics không hỗ trợ sự kiện tùy chỉnh |
 
 **Hành trình mong muốn:** Nhận biết thương hiệu → Khám phá dự án → Hiểu giá trị ứng dụng → Xây dựng niềm tin → Liên hệ hợp tác.
 
@@ -184,7 +184,7 @@ Màu sắc, typography, logo, design tokens và bố cục được xác định
 | Hosting | Cloudflare Workers Free, Static Assets |
 | Tên miền | `bythieuw.com`, mua tại Cloudflare. Địa chỉ `workers.dev` cũ và `www` chuyển hướng 301 về tên miền chính |
 | Repository | GitHub, public |
-| Analytics | Xem xét triển khai bản cơ bản từ Phase 4, chưa chọn công cụ |
+| Analytics | Cloudflare Web Analytics, gói miễn phí, bật trên dashboard, không có mã trong repository |
 
 **Nguyên tắc:**
 - Không có server runtime riêng, Server Actions hoặc API động trong V1.
@@ -344,7 +344,7 @@ Ngân sách ưu tiên miễn phí. Mọi khoản chi phải được Owner duy�
 | P04 | Xử lý địa chỉ gốc `/`, ngôn ngữ và chuyển hướng | Đã duyệt |
 | P05 | Chặn lập chỉ mục bản thử nghiệm cho đến khi công bố V1 | Đã duyệt |
 | P06 | Quy trình quản lý thay đổi, preview và rollback | Đã duyệt |
-| P07 | Công cụ analytics | Hoãn, không cản trở Phase 2 |
+| P07 | Công cụ analytics: Cloudflare Web Analytics | Đã duyệt (2027-01-02) |
 
 Các quyết định trên được ghi nhận ngày 2027-01-01 và 2027-01-02.
 
@@ -415,4 +415,4 @@ Không cần hoàn thiện toàn bộ nội dung case study trước khi bắt �
 ### Cần trước khi launch
 6. Số liệu kết quả có bằng chứng cho từng dự án, nếu muốn công bố.
 7. Duyệt Publication Status cho từng case study.
-8. Công cụ analytics, nếu dùng.
+8. Công cụ analytics: đã chọn Cloudflare Web Analytics (P07).
