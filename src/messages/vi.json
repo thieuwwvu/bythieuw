@@ -11,6 +11,7 @@
     "home": "Trang chủ",
     "services": "Giải pháp",
     "projects": "Dự án",
+    "journal": "Chia sẻ",
     "about": "Giới thiệu",
     "contact": "Liên hệ"
   },
@@ -263,6 +264,17 @@
     "list": "Danh sách dự án",
     "filter": "Lọc dự án theo nhóm",
     "all": "Tất cả"
+  },
+  "journal": {
+    "title": "Những điều tôi học được.",
+    "lead": "Kinh nghiệm rút ra khi tôi tự xây dựng và thử nghiệm với AI, viết lại để bạn có thể áp dụng vào công việc của mình.",
+    "list": "Danh sách bài viết",
+    "read": "Đọc bài",
+    "back": "Quay lại Chia sẻ",
+    "prompt": "Câu lệnh mẫu",
+    "copy": "Sao chép câu lệnh",
+    "copyFailed": "Hãy chọn và sao chép câu lệnh thủ công.",
+    "related": "Dự án trong bài"
   },
   "case": {
     "back": "Quay lại dự án",

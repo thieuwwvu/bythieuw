@@ -11,6 +11,7 @@
     "home": "Home",
     "services": "Services",
     "projects": "Projects",
+    "journal": "Journal",
     "about": "About",
     "contact": "Contact"
   },
@@ -263,6 +264,17 @@
     "list": "Project list",
     "filter": "Filter projects by group",
     "all": "All"
+  },
+  "journal": {
+    "title": "What I have learned.",
+    "lead": "Lessons from building and testing with AI, written so you can apply them to your own work.",
+    "list": "Articles",
+    "read": "Read article",
+    "back": "Back to Journal",
+    "prompt": "Sample prompt",
+    "copy": "Copy prompt",
+    "copyFailed": "Please select and copy the prompt manually.",
+    "related": "The project in this article"
   },
   "case": {
     "back": "Back to projects",

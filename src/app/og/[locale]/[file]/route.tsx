@@ -3,20 +3,22 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { getTranslations } from "next-intl/server";
 import sharp from "sharp";
+import { posts } from "@/config/posts";
 import { projectImage, projects } from "@/config/projects";
 import { site } from "@/config/site";
+import { postContent } from "@/content/journal";
 import { locales, pageKeys, type Locale } from "@/i18n/routing";
 import { ogSize } from "@/lib/og-image";
 
 /**
- * Ảnh xem trước khi dán link lên Facebook, Zalo... Tạo lúc build cho mọi trang và dự án,
+ * Ảnh xem trước khi dán link lên Facebook, Zalo... Tạo lúc build cho mọi trang, dự án và bài viết,
  * chỉ dùng câu chữ và ảnh đã duyệt. Thêm dự án mới thì ảnh tự có, không cần làm gì thêm.
  */
 export const dynamic = "force-static";
 export const dynamicParams = false;
 export const generateStaticParams = () =>
   locales.flatMap((locale) =>
-    [...pageKeys, ...projects.map(({ slug }) => slug)].map((name) => ({ locale, file: `${name}.png` })),
+    [...pageKeys, ...projects.map(({ slug }) => slug), ...posts.map(({ slug }) => slug)].map((name) => ({ locale, file: `${name}.png` })),
   );
 
 // Bộ tạo ảnh không đọc được biến CSS, nên chép giá trị Light Mode từ src/styles/tokens.css.
@@ -36,6 +38,9 @@ async function content(locale: Locale, name: string) {
   const page = pageKeys.find((key) => key === name);
   if (page === "home") return { label: t("brand.tagline"), title: t("brand.message") };
   if (page) return { label: t(`nav.${page}`), title: t(`${page}.title`) };
+
+  const post = posts.find(({ slug }) => slug === name);
+  if (post) return { label: t("nav.journal"), title: postContent[post.slug][locale].title };
 
   const project = projects.find(({ slug }) => slug === name)!;
   // Ảnh chụp điện thoại đặt bên phải. Hình minh họa khổ ngang có chữ nhỏ nên không dùng.

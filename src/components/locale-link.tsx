@@ -1,11 +1,13 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { posts } from "@/config/posts";
 import { projects } from "@/config/projects";
 import {
   otherLocale,
   pageFromPathname,
   pageHref,
+  postHref,
   projectHref,
   type Locale,
 } from "@/i18n/routing";
@@ -21,9 +23,12 @@ export function LocaleLink({ locale }: { locale: Locale }) {
   const target = otherLocale(locale);
   const pathname = usePathname();
   const project = projects.find(({ slug }) => pathname === projectHref(locale, slug));
+  const post = posts.find(({ slug }) => pathname === postHref(locale, slug));
   const href = project
     ? projectHref(target, project.slug)
-    : pageHref(target, pageFromPathname(pathname) ?? "home");
+    : post
+      ? postHref(target, post.slug)
+      : pageHref(target, pageFromPathname(pathname) ?? "home");
   return (
     <a
       href={href}

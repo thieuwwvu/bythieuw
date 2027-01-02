@@ -9,7 +9,7 @@ import { NavLink } from "./nav-link";
 import { ThemeMenu } from "./theme-menu";
 import { Wordmark } from "./wordmark";
 
-const desktopPages = ["services", "projects", "about"] as const;
+const desktopPages = ["services", "projects", "journal", "about"] as const;
 
 export async function SiteHeader({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale });
