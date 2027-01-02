@@ -135,7 +135,7 @@ Một dự án có thể có nhiều Classification nếu đáp ứng đúng đ�
 | 2 | Restaurant Management (Buffet Xiên Anh Béo) | AI-built | Testing | Approved for Publication | Business |
 | 3 | AI Procurement Assistant | AI-enabled Workflow | Building | Pending Approval | Business |
 | 4 | Personal AI Widgets (AI Lab) | AI-built | Testing | Pending Approval | AI Lab |
-| 5 | Building bythieuw | AI-built | Idea | Pending Approval | AI Lab |
+| 5 | Building bythieuw | AI-built | Live | Approved for Publication | AI Lab |
 
 Owner cho phép công khai tên và logo Buffet Xiên Anh Béo (2027-01-02, trước đó tài liệu ghi là Quán Xiên Bẩn). Không công khai doanh thu, giá nhập hàng, số điện thoại và địa chỉ của quán. Ảnh Báo cáo dùng số liệu mẫu và có chú thích.
 

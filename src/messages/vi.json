@@ -232,7 +232,9 @@
   "projects": {
     "title": "Các dự án",
     "lead": "Khám phá những ứng dụng AI và công cụ số đang được phát triển, thử nghiệm và hoàn thiện.",
-    "list": "Danh sách dự án"
+    "list": "Danh sách dự án",
+    "filter": "Lọc dự án theo nhóm",
+    "all": "Tất cả"
   },
   "case": {
     "back": "Quay lại dự án",
@@ -245,7 +247,8 @@
     "solution": "Giải pháp",
     "gallery": "Hình ảnh",
     "current": "Hiện trạng",
-    "next": "Bước tiếp theo"
+    "next": "Bước tiếp theo",
+    "related": "Dự án khác"
   },
   "cases": {
     "buffet-xien-anh-beo": {
@@ -301,6 +304,62 @@
         "menu": {
           "caption": "Tất cả mục",
           "alt": "Màn hình liệt kê tất cả các mục của phần mềm."
+        }
+      }
+    },
+    "building-bythieuw": {
+      "title": "Xây dựng website bythieuw",
+      "summary": "Chính website bạn đang xem, do tôi làm cùng ChatGPT và Claude.",
+      "problem": "Tôi cần một nơi giới thiệu các dự án và giải pháp của mình, có tiếng Việt và tiếng Anh, với chi phí ban đầu thấp. Tôi bắt đầu từ con số không và dùng hai AI cùng lúc, nên phải có cách để chúng không làm trùng hay ghi đè việc của nhau.",
+      "approach": "Tôi quyết định và duyệt mọi thay đổi. ChatGPT lo kế hoạch, thiết kế và đánh giá. Claude phản biện kỹ thuật, lập trình và kiểm thử. Yêu cầu, quyết định và bàn giao đều ghi trên GitHub để cả hai cùng đọc. Từ lúc tôi gửi bản mô tả dự án cho Claude đến lúc website công bố mất khoảng 11 giờ.",
+      "solution": "Website năm trang, hai ngôn ngữ, giao diện sáng và tối. Quy trình làm ra nó gồm bốn bước:",
+      "features": {
+        "plan": {
+          "title": "Lên kế hoạch",
+          "body": "Chốt mục tiêu, phạm vi và vai trò trước khi thiết kế"
+        },
+        "design": {
+          "title": "Thiết kế",
+          "body": "ChatGPT thiết kế, Claude kiểm tra và nêu 21 điểm cần sửa"
+        },
+        "build": {
+          "title": "Lập trình",
+          "body": "Claude làm từng trang, tôi duyệt câu chữ trước khi đưa lên"
+        },
+        "review": {
+          "title": "Kiểm tra chéo",
+          "body": "ChatGPT đánh giá website, Claude sửa, tôi quyết định công bố"
+        }
+      },
+      "current": "Website đã công bố, chạy trên gói miễn phí của Cloudflare và tự cập nhật mỗi khi tôi duyệt một thay đổi. Khi chạy thử trước ngày công bố, cả mười trang đạt từ 97 đến 100 điểm tốc độ trên Lighthouse, công cụ đo của Google.",
+      "limitsLead": "Những điểm chưa ổn:",
+      "limits": {
+        "handoff": "Hai AI chưa trao đổi trực tiếp, có lúc tôi vẫn phải tự chuyển file và tin nhắn.",
+        "devices": "Chưa thử trên điện thoại Android, Firefox và Safari trên máy tính.",
+        "about": "Trang Giới thiệu chưa có câu chuyện của tôi."
+      },
+      "results": "Website chưa đo lượt xem nên tôi chưa công bố kết quả nào.",
+      "next": "Thử trên các thiết bị còn thiếu, hoàn thiện trang Giới thiệu và thêm các dự án khác.",
+      "images": {
+        "home": {
+          "caption": "Trang chủ",
+          "alt": "Trang chủ bythieuw trên điện thoại, giao diện sáng, với thông điệp và hai nút Khám phá giải pháp, Xem dự án."
+        },
+        "dark": {
+          "caption": "Giao diện tối",
+          "alt": "Trang chủ bythieuw ở giao diện tối."
+        },
+        "services": {
+          "caption": "Giải pháp",
+          "alt": "Trang Giải pháp với sơ đồ bốn bước: đầu vào, AI hỗ trợ, người duyệt, kết quả."
+        },
+        "contact": {
+          "caption": "Liên hệ",
+          "alt": "Trang Liên hệ với địa chỉ email, nút gửi và nút sao chép email."
+        },
+        "english": {
+          "caption": "Bản tiếng Anh",
+          "alt": "Trang chủ bythieuw bằng tiếng Anh."
         }
       }
     }

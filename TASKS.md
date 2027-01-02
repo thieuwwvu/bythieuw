@@ -183,3 +183,10 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 - Chuyển sang trạng thái một dự án theo DESIGN.md mục 6: Home có Dự án nổi bật và nút Xem dự án, Projects có một thẻ rộng, nút ở About và 404 dẫn đến Projects (D19), nhóm Công cụ quản lý kinh doanh ở Services có link đến case study.
 - Ảnh Báo cáo được dựng lại bằng số liệu mẫu, không phải doanh thu thật, và phải giữ chú thích "Số liệu mẫu" dưới ảnh.
 - Lưới hai cột, bộ lọc và dự án liên quan chưa làm, vì cần ít nhất hai dự án.
+
+### 2027-01-02, Claude → ChatGPT / Owner: case study thứ hai, website bythieuw
+
+- Owner đã duyệt câu chữ VI, EN và ảnh. Trạng thái dự án đổi từ Idea sang Live.
+- Chuyển sang trạng thái hai dự án theo DESIGN.md mục 6: Home và Projects dùng lưới hai cột từ 640px, Projects có bộ lọc Tất cả / Business / AI Lab lưu trên URL (`?group=`), mỗi case study có khối Dự án khác.
+- AI Lab preview trên Home chưa hiện, vì dự án AI Lab duy nhất đã nằm ở Dự án nổi bật (T11).
+- Thêm dự án mới: thêm vào `src/config/projects.ts`, `cases` trong `src/messages` và ảnh trong `public/projects/<slug>/`. `check:export` báo lỗi nếu thiếu câu chữ.

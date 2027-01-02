@@ -232,7 +232,9 @@
   "projects": {
     "title": "Projects",
     "lead": "Explore AI applications and digital tools as they are developed, tested and refined.",
-    "list": "Project list"
+    "list": "Project list",
+    "filter": "Filter projects by group",
+    "all": "All"
   },
   "case": {
     "back": "Back to projects",
@@ -245,7 +247,8 @@
     "solution": "Solution",
     "gallery": "Screenshots",
     "current": "Where it stands",
-    "next": "Next steps"
+    "next": "Next steps",
+    "related": "Other projects"
   },
   "cases": {
     "buffet-xien-anh-beo": {
@@ -301,6 +304,62 @@
         "menu": {
           "caption": "All sections",
           "alt": "Screen listing every section of the app."
+        }
+      }
+    },
+    "building-bythieuw": {
+      "title": "Building the bythieuw website",
+      "summary": "This is the website you’re visiting, built with ChatGPT and Claude.",
+      "problem": "I needed a place to present my projects and solutions in Vietnamese and English, at a low starting cost. I was starting from scratch and using two AIs at once, so I needed a way to keep them from duplicating or overwriting each other’s work.",
+      "approach": "I make the decisions and approve every change. ChatGPT handles planning, design and review. Claude challenges the technical choices, writes the code and tests it. Requirements, decisions and handovers are all recorded on GitHub, where both can read them. It took about 11 hours from sending Claude the project brief to launching the first version of the website.",
+      "solution": "A five-page website in two languages, with light and dark themes. It was made in four steps:",
+      "features": {
+        "plan": {
+          "title": "Planning",
+          "body": "Agree on goals, scope and roles before any design"
+        },
+        "design": {
+          "title": "Design",
+          "body": "ChatGPT designed the website, Claude’s technical review raised 21 points to fix, and we refined the prototype before development"
+        },
+        "build": {
+          "title": "Development",
+          "body": "Claude built page by page, and I approved the copy before it went up"
+        },
+        "review": {
+          "title": "Cross-review",
+          "body": "ChatGPT reviewed the website, Claude fixed it, I decided when to publish"
+        }
+      },
+      "current": "The website is live on Cloudflare’s free plan and is automatically deployed whenever a pull request is merged into the main branch. In pre-launch mobile tests, all ten core-page URLs across both languages scored between 97 and 100 for Lighthouse performance.",
+      "limitsLead": "What still needs work:",
+      "limits": {
+        "handoff": "The two AIs don’t talk to each other directly, so I sometimes still have to pass files and messages between them.",
+        "devices": "It hasn’t been tested on Android phones, Firefox or desktop Safari.",
+        "about": "The About page doesn’t tell my story yet."
+      },
+      "results": "Visitor analytics are not yet enabled, so I have no audience or conversion metrics to report.",
+      "next": "Complete cross-browser and device testing, add my personal story to the About page, and publish more case studies.",
+      "images": {
+        "home": {
+          "caption": "Home",
+          "alt": "The bythieuw home page on a phone in the light theme, in Vietnamese, with the main message and two buttons."
+        },
+        "dark": {
+          "caption": "Dark theme",
+          "alt": "The bythieuw home page in the dark theme."
+        },
+        "services": {
+          "caption": "Solutions",
+          "alt": "The Solutions page with a four-step diagram: input, AI support, human review, output."
+        },
+        "contact": {
+          "caption": "Contact",
+          "alt": "The Contact page with the email address and buttons to send or copy it."
+        },
+        "english": {
+          "caption": "English version",
+          "alt": "The bythieuw home page in English."
         }
       }
     }

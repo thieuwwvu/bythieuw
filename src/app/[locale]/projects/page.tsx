@@ -1,7 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { ContactCta } from "@/components/contact-cta";
 import { PageHero } from "@/components/page-hero";
-import { ProjectCard } from "@/components/project-card";
+import { ProjectFilter } from "@/components/project-filter";
+import { ProjectList } from "@/components/project-list";
 import { projects } from "@/config/projects";
 import type { Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/metadata";
@@ -10,10 +11,17 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/projects
   return pageMetadata((await params).locale as Locale, "projects");
 }
 
-/** Mới có một dự án nên chưa có bộ lọc và lưới hai cột. Làm khi có từ hai dự án (DESIGN.md mục 6). */
+const groups = [
+  { value: "Business", id: "business" },
+  { value: "AI Lab", id: "ai-lab" },
+];
+/** Bộ lọc chỉ hiện khi cả hai nhóm đều có dự án công khai (D16). */
+const filterable = groups.every(({ value }) => projects.some(({ group }) => group === value));
+
 export default async function ProjectsPage({ params }: PageProps<"/[locale]/projects">) {
   const locale = (await params).locale as Locale;
   const t = await getTranslations({ locale });
+  const list = <ProjectList locale={locale} projects={projects} />;
 
   return (
     <>
@@ -21,9 +29,16 @@ export default async function ProjectsPage({ params }: PageProps<"/[locale]/proj
 
       <section className="container-page pt-4 pb-(--section)">
         <h2 className="sr-only">{t("projects.list")}</h2>
-        {projects.map((project) => (
-          <ProjectCard key={project.slug} locale={locale} project={project} />
-        ))}
+        {filterable ? (
+          <ProjectFilter
+            groups={groups}
+            labels={{ filter: t("projects.filter"), all: t("projects.all") }}
+          >
+            {list}
+          </ProjectFilter>
+        ) : (
+          list
+        )}
       </section>
 
       <ContactCta locale={locale} />
