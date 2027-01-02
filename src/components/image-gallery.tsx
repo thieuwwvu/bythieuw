@@ -9,8 +9,7 @@ import {
   useState,
   type KeyboardEvent,
   type MouseEvent,
-  type PointerEvent,
-  type TouchEvent,
+  type TouchEvent as ReactTouchEvent,
 } from "react";
 import { flushSync } from "react-dom";
 
@@ -41,12 +40,14 @@ export function ImageGallery({
 }) {
   const [opened, setOpened] = useState<number | null>(null);
   const opener = useRef<HTMLAnchorElement>(null);
+  const pageTop = useRef(0);
 
   function onClick(event: MouseEvent<HTMLAnchorElement>, index: number) {
     // Giữ cách mở tab mới quen thuộc của trình duyệt.
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     opener.current = event.currentTarget;
+    pageTop.current = window.scrollY;
     setOpened(index);
   }
 
@@ -54,6 +55,8 @@ export function ImageGallery({
     setOpened(null);
     // Safari không focus link khi bấm, nên phải tự trả focus. Không làm trang cuộn đi chỗ khác.
     opener.current?.focus({ preventScroll: true });
+    if (window.scrollY !== pageTop.current)
+      window.scrollTo({ top: pageTop.current, behavior: "instant" });
   }
 
   return (
@@ -99,17 +102,21 @@ function Viewer({
 }) {
   const [index, setIndex] = useState(start);
   const [zoomed, setZoomed] = useState(false);
-  /** Ảnh đang phóng cao hơn màn hình thì vuốt dọc là để xem phần còn lại, không phải để đóng. */
+  /** Ảnh đang phóng cao hơn màn hình nên cần cuộn dọc. */
   const [tall, setTall] = useState(false);
   const [pinched, setPinched] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const track = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ id: number; x: number; y: number; time: number } | null>(null);
+  const drag = useRef<{
+    x: number;
+    y: number;
+    time: number;
+    mode: "undecided" | "closing" | "ignored";
+  } | null>(null);
   const shown = useRef(start);
   const settling = useRef(0);
   const touching = useRef(false);
   const captionId = useId();
-  const swipeToClose = !tall && !pinched;
 
   useEffect(() => {
     if (!dialog.current?.open) dialog.current?.showModal();
@@ -127,7 +134,7 @@ function Viewer({
   useEffect(() => {
     const viewport = window.visualViewport;
     if (!viewport) return;
-    const onResize = () => setPinched(viewport.scale > 1.01);
+    const onResize = () => setPinched(viewport.scale > 1.05);
     onResize();
     viewport.addEventListener("resize", onResize);
     return () => viewport.removeEventListener("resize", onResize);
@@ -158,7 +165,7 @@ function Viewer({
     }, 100);
   }
 
-  function onTouch(event: TouchEvent) {
+  function onTouch(event: ReactTouchEvent) {
     touching.current = event.touches.length > 0;
     settle();
   }
@@ -206,37 +213,70 @@ function Viewer({
     area.style.opacity = offset ? String(Math.max(0.3, 1 - Math.abs(offset) / 400)) : "";
   }
 
-  function cancelDrag() {
-    if (!drag.current) return;
-    drag.current = null;
-    moveTrack(0, true);
+  /** Ảnh đang phóng mà chưa kéo hết theo hướng vuốt thì vuốt dọc là để xem tiếp, không phải để đóng. */
+  function canClose(offset: number) {
+    if (pinched) return false;
+    const slide = track.current?.children[index];
+    if (!zoomed || !slide) return true;
+    const below = slide.scrollHeight - slide.clientHeight - slide.scrollTop;
+    return offset > 0 ? slide.scrollTop <= 1 : below <= 1;
   }
 
-  function onPointerDown(event: PointerEvent) {
+  function onDragStart(event: TouchEvent) {
+    const { clientX: x, clientY: y } = event.touches[0];
     // Ngón thứ hai chạm vào nghĩa là đang chụm để phóng, không phải vuốt.
-    if (!event.isPrimary) return cancelDrag();
-    if (event.pointerType === "mouse" || !swipeToClose) return;
-    drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp };
+    if (event.touches.length > 1) return cancelDrag("ignored");
+    drag.current = { x, y, time: event.timeStamp, mode: "undecided" };
   }
 
-  function onPointerMove(event: PointerEvent) {
+  function onDragMove(event: TouchEvent) {
     const from = drag.current;
-    if (from?.id !== event.pointerId) return;
-    const offset = event.clientY - from.y;
-    if (Math.abs(offset) > Math.abs(event.clientX - from.x)) moveTrack(offset);
+    if (!from || from.mode === "ignored") return;
+    const offset = event.touches[0].clientY - from.y;
+    if (from.mode === "undecided") {
+      const sideways = Math.abs(event.touches[0].clientX - from.x);
+      if (!offset && !sideways) return;
+      from.mode = Math.abs(offset) > sideways && canClose(offset) ? "closing" : "ignored";
+      if (from.mode === "ignored") return;
+    }
+    // Chặn ngay từ lần di chuyển đầu tiên, nếu không Safari coi đây là cuộn trang và giữ luôn thao tác.
+    if (event.cancelable) event.preventDefault();
+    moveTrack(offset);
   }
 
-  function onPointerUp(event: PointerEvent) {
+  function cancelDrag(mode?: "ignored") {
+    if (drag.current?.mode === "closing") moveTrack(0, true);
+    drag.current = mode && drag.current ? { ...drag.current, mode } : null;
+  }
+
+  function onDragEnd(event: TouchEvent) {
     const from = drag.current;
-    if (from?.id !== event.pointerId) return;
-    const offset = Math.abs(event.clientY - from.y);
+    if (event.touches.length > 0) return;
+    if (from?.mode !== "closing") return cancelDrag();
+    const offset = Math.abs(event.changedTouches[0].clientY - from.y);
     const speed = offset / Math.max(1, event.timeStamp - from.time);
-    const vertical = offset > Math.abs(event.clientX - from.x);
-    if (vertical && (offset > closeDistance || (offset > 30 && speed > closeSpeed))) {
+    if (offset > closeDistance || (offset > 30 && speed > closeSpeed)) {
       drag.current = null;
       dialog.current?.close();
     } else cancelDrag();
   }
+
+  // React gắn touchmove ở chế độ passive nên không chặn được cuộn. Phải tự gắn.
+  const handlers = useRef({ onDragStart, onDragMove, onDragEnd, cancelDrag });
+  useEffect(() => {
+    handlers.current = { onDragStart, onDragMove, onDragEnd, cancelDrag };
+  });
+  useEffect(() => {
+    const element = dialog.current;
+    if (!element) return;
+    const abort = new AbortController();
+    const options = { passive: false, signal: abort.signal };
+    element.addEventListener("touchstart", (event) => handlers.current.onDragStart(event), options);
+    element.addEventListener("touchmove", (event) => handlers.current.onDragMove(event), options);
+    element.addEventListener("touchend", (event) => handlers.current.onDragEnd(event), options);
+    element.addEventListener("touchcancel", () => handlers.current.cancelDrag(), options);
+    return () => abort.abort();
+  }, []);
 
   return (
     <dialog
@@ -244,12 +284,8 @@ function Viewer({
       aria-labelledby={captionId}
       onClose={onClose}
       onKeyDown={onKeyDown}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onPointerCancel={cancelDrag}
       // touch-action không tự truyền xuống khung cuộn bên trong, nên phần tử con phải kế thừa.
-      style={{ touchAction: swipeToClose ? "pan-x pinch-zoom" : "auto" }}
+      style={{ touchAction: tall || pinched ? "auto" : "pan-x pinch-zoom" }}
       className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden bg-background text-primary open:grid [&_*]:[touch-action:inherit]"
     >
       <div className="grid grid-cols-[1fr_auto_1fr] items-center border-b border-border px-2 py-1">

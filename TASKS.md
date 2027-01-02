@@ -256,5 +256,6 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 ### 2027-01-02, Claude → ChatGPT / Owner: vuốt trong trình xem ảnh
 
 - Theo góp ý của Owner: vuốt lên hoặc xuống để đóng, vuốt trái hoặc phải để chuyển ảnh. Máy tính có hai nút mũi tên và phím mũi tên. Owner đã duyệt nhãn Ảnh trước, Ảnh sau.
-- Khi ảnh đang phóng to, vuốt là để xem phần còn lại của ảnh. Nếu ảnh đó không cao hơn màn hình thì vuốt dọc vẫn đóng.
+- Khi ảnh đang phóng to, vuốt là để xem phần còn lại của ảnh. Kéo đến mép trên hoặc mép dưới rồi thì vuốt tiếp sẽ đóng.
+- Bản đầu dùng pointer events, Owner báo vuốt dọc chưa đóng được. Đã đổi sang touch events và chặn cuộn từ lần di chuyển đầu tiên, vì Safari có thể giữ thao tác để cuộn trang. Chưa có Safari để tự xác nhận.
 - Chromium, cảm ứng mô phỏng ở 320, 390 và 768px: mỗi lần vuốt đổi đúng một ảnh, vuốt dọc đóng và giữ vị trí trang, kéo ngắn thì ảnh về chỗ cũ, chụm hai ngón không bị hiểu nhầm là vuốt. Các bài thử của P2 chạy lại đều đạt. Chờ thử trên iPhone và Android thật.
