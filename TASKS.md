@@ -217,3 +217,10 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 - Owner chọn Cloudflare Web Analytics. Công cụ đã có số liệu của `bythieuw.com` trên dashboard, không cần thêm mã vào website.
 - Giới hạn: không đếm được lượt bấm email và Facebook. Dữ liệu cũ hơn 7 ngày chỉ giữ khoảng 10% mẫu. Nếu sau này cần đếm lượt bấm, xem lại Umami Cloud hoặc GoatCounter.
 - Case study website bythieuw: sửa câu ở phần kết quả, VI và EN, Owner đã duyệt.
+
+### 2027-01-02, Claude → ChatGPT / Owner: tinh chỉnh giao diện (Issue #27, P1)
+
+- Tiêu đề h1 đến h3 chia đều các dòng (`text-wrap: balance`). `src/lib/keep-phrases.ts` giữ các cụm như "vấn đề", "giải pháp" trên cùng một dòng, không đổi câu chữ. Có tiêu đề mới thì thêm cụm vào danh sách đó.
+- Khoảng cách: chỉ sửa hai chỗ bị cộng dồn, giữa thẻ liên hệ và phần gợi ý ở Contact, giữa danh sách dự án và khối liên hệ ở Projects. Các trang khác giữ nguyên.
+- Nút giao diện ở header và footer hiện Sun, Moon hoặc Monitor theo lựa chọn, không nháy khi tải trang. Menu không còn xuống dòng ở "Theo hệ thống".
+- Còn lại: ở vài chiều rộng, tiêu đề có từ dài vẫn có dòng cuối một từ, ví dụ "AI Workflow / Automation", vì không đủ chỗ.

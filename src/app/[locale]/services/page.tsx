@@ -9,6 +9,7 @@ import { serviceGroups } from "@/components/service-groups";
 import { StepItem } from "@/components/step-item";
 import { projects } from "@/config/projects";
 import { pageHref, projectHref, type Locale } from "@/i18n/routing";
+import { keepPhrases } from "@/lib/keep-phrases";
 import { pageMetadata } from "@/lib/metadata";
 
 const scope = ["first", "second", "third"] as const;
@@ -42,7 +43,9 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
           >
             <div className="min-w-0">
               <Icon aria-hidden="true" size={28} strokeWidth={1.8} className="text-accent" />
-              <h2 className="mt-3.5 text-h2 font-semibold">{t(`groups.${key}.title`)}</h2>
+              <h2 className="mt-3.5 text-h2 font-semibold">
+                {keepPhrases(t(`groups.${key}.title`))}
+              </h2>
               <p className="mt-3.5 text-secondary">{t(`groups.${key}.body`)}</p>
               <ul className="mt-5 grid gap-3.5">
                 {scope.map((item) => (
