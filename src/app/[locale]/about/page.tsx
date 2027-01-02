@@ -1,14 +1,79 @@
+import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { PageTitle } from "@/components/page-title";
-import type { Locale } from "@/i18n/routing";
+import { ButtonLink } from "@/components/button-link";
+import { ContactCta } from "@/components/contact-cta";
+import { Section, ThreeColumns } from "@/components/section";
+import { pageHref, type Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/metadata";
+
+const focus = ["work", "business", "research"] as const;
+/** Ba từ trong slogan, giữ nguyên ở cả hai ngôn ngữ. */
+const method = [
+  { key: "build", name: "Build" },
+  { key: "explore", name: "Explore" },
+  { key: "evolve", name: "Evolve" },
+] as const;
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/about">) {
   return pageMetadata((await params).locale as Locale, "about");
 }
 
+/**
+ * Câu chuyện, Công cụ, Hợp tác và ảnh chân dung chưa có nội dung được duyệt nên chưa hiện (D20).
+ * Chưa có dự án công khai nên nút chính dẫn đến Services (D19).
+ */
 export default async function AboutPage({ params }: PageProps<"/[locale]/about">) {
   const locale = (await params).locale as Locale;
-  const t = await getTranslations({ locale, namespace: "nav" });
-  return <PageTitle>{t("about")}</PageTitle>;
+  const t = await getTranslations({ locale });
+
+  return (
+    <>
+      <section className="border-b border-border py-13 sm:py-16 lg:py-23">
+        <div className="container-page">
+          <h1 className="max-w-[850px] text-display font-bold">{t("about.title")}</h1>
+          <p className="mt-6 max-w-[760px] text-lead text-secondary">{t("about.lead")}</p>
+          <div className="mt-6 flex flex-wrap gap-3 md:mt-8">
+            <ButtonLink href={pageHref(locale, "services")} size="lg">
+              {t("cta.exploreServices")}
+              <ArrowRight aria-hidden="true" size={20} />
+            </ButtonLink>
+            <ButtonLink href={pageHref(locale, "contact")} variant="secondary" size="lg">
+              {t("nav.contact")}
+              <ArrowRight aria-hidden="true" size={20} />
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-border py-(--section)">
+        <div className="container-page grid gap-6 sm:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] sm:gap-8 lg:gap-16">
+          <h2 className="text-h2 font-semibold">{t("about.focus.title")}</h2>
+          <div>
+            {focus.map((key) => (
+              <article key={key} className="border-t border-border py-5.5 last:pb-0">
+                <h3 className="text-h3 font-semibold">{t(`about.focus.items.${key}.title`)}</h3>
+                <p className="mt-2 text-secondary">{t(`about.focus.items.${key}.body`)}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Section title={t("about.method.title")}>
+        <ThreeColumns>
+          {method.map(({ key, name }) => (
+            <article key={key} className="border-t border-border pt-6">
+              <h3 className="text-h2 font-semibold">
+                {name}
+                <span className="text-accent">.</span>
+              </h3>
+              <p className="mt-3 text-secondary">{t(`about.method.items.${key}`)}</p>
+            </article>
+          ))}
+        </ThreeColumns>
+      </Section>
+
+      <ContactCta locale={locale} />
+    </>
+  );
 }

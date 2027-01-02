@@ -29,7 +29,8 @@
     "viewDetails": "View details"
   },
   "notFound": {
-    "title": "Page not found"
+    "title": "Page not found",
+    "body": "The page may have moved or may not be published. Return home or explore solutions."
   },
   "home": {
     "lead": "Bring AI into everyday work for small businesses — from content and operations to recurring workflows.",
@@ -194,6 +195,43 @@
         "outcome": "Your desired outcome",
         "scope": "Expected scope and timing"
       }
+    }
+  },
+  "about": {
+    "title": "Build from real-world problems.",
+    "lead": "bythieuw is a personal brand combining an AI lab with practical AI applications for work and business. The focus is on solutions that can be tested and improved, rather than on technology alone.",
+    "focus": {
+      "title": "Areas of focus",
+      "items": {
+        "work": {
+          "title": "AI for work",
+          "body": "Explore how AI can assist recurring tasks, from information organization to content preparation."
+        },
+        "business": {
+          "title": "Digital tools for business",
+          "body": "Build and experiment with tools that help organize and manage work."
+        },
+        "research": {
+          "title": "Research and exploration",
+          "body": "AI Lab is a space to try ideas, learn from outcomes and keep improving."
+        }
+      }
+    },
+    "method": {
+      "title": "The approach",
+      "items": {
+        "build": "Build solutions around genuine needs.",
+        "explore": "Test and find a suitable approach.",
+        "evolve": "Evaluate, learn and refine with each iteration."
+      }
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "lead": "Project content is being prepared and will be introduced here soon.",
+    "empty": {
+      "title": "No projects published yet",
+      "body": "In the meantime, explore solutions or discuss your needs."
     }
   }
 }

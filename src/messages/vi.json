@@ -29,7 +29,8 @@
     "viewDetails": "Xem chi tiết"
   },
   "notFound": {
-    "title": "Không tìm thấy trang"
+    "title": "Không tìm thấy trang",
+    "body": "Trang bạn đang tìm có thể đã được di chuyển hoặc chưa được công bố. Bạn có thể quay về trang chủ hoặc khám phá giải pháp."
   },
   "home": {
     "lead": "Ứng dụng AI vào những công việc hằng ngày của hộ kinh doanh và doanh nghiệp nhỏ — từ nội dung, vận hành đến quy trình làm việc.",
@@ -194,6 +195,43 @@
         "outcome": "Kết quả mong muốn",
         "scope": "Phạm vi và thời gian dự kiến"
       }
+    }
+  },
+  "about": {
+    "title": "Xây dựng từ những vấn đề thực tế.",
+    "lead": "bythieuw là thương hiệu cá nhân kết hợp AI Lab và ứng dụng AI vào công việc, kinh doanh. Trọng tâm là giải pháp có thể thử nghiệm và cải tiến, thay vì chỉ nói về công nghệ.",
+    "focus": {
+      "title": "Tôi tập trung vào",
+      "items": {
+        "work": {
+          "title": "AI cho công việc",
+          "body": "Khám phá cách AI hỗ trợ những bước lặp lại, từ tổ chức thông tin đến chuẩn bị nội dung."
+        },
+        "business": {
+          "title": "Công cụ số cho kinh doanh",
+          "body": "Xây dựng và thử nghiệm công cụ giúp tổ chức, quản lý công việc."
+        },
+        "research": {
+          "title": "Nghiên cứu và khám phá",
+          "body": "AI Lab là nơi thử nghiệm ý tưởng, học từ kết quả và tiếp tục cải thiện."
+        }
+      }
+    },
+    "method": {
+      "title": "Cách tiếp cận",
+      "items": {
+        "build": "Xây dựng giải pháp từ nhu cầu có thật.",
+        "explore": "Thử nghiệm và tìm cách tiếp cận phù hợp.",
+        "evolve": "Đánh giá, học hỏi và điều chỉnh qua từng phiên bản."
+      }
+    }
+  },
+  "projects": {
+    "title": "Các dự án",
+    "lead": "Nội dung dự án đang được chuẩn bị và sẽ sớm được giới thiệu tại đây.",
+    "empty": {
+      "title": "Chưa có dự án được công bố",
+      "body": "Trong thời gian này, bạn có thể khám phá giải pháp hoặc trao đổi nhu cầu."
     }
   }
 }
