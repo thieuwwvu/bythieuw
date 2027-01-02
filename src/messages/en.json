@@ -195,5 +195,34 @@
         "scope": "Expected scope and timing"
       }
     }
+  },
+  "about": {
+    "title": "Build from real-world problems.",
+    "lead": "bythieuw is a personal brand combining an AI lab with practical AI applications for work and business. The focus is on solutions that can be tested and improved, rather than on technology alone.",
+    "focus": {
+      "title": "Areas of focus",
+      "items": {
+        "work": {
+          "title": "AI for work",
+          "body": "Explore how AI can assist recurring tasks, from information organization to content preparation."
+        },
+        "business": {
+          "title": "Digital tools for business",
+          "body": "Build and experiment with tools that help organize and manage work."
+        },
+        "research": {
+          "title": "Research and exploration",
+          "body": "AI Lab is a space to try ideas, learn from outcomes and keep improving."
+        }
+      }
+    },
+    "method": {
+      "title": "The approach",
+      "items": {
+        "build": "Build solutions around genuine needs.",
+        "explore": "Test and find a suitable approach.",
+        "evolve": "Evaluate, learn and refine with each iteration."
+      }
+    }
   }
 }
