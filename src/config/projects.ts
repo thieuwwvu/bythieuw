@@ -37,7 +37,7 @@ const entries = [
     status: "Live",
     builtWith: "ChatGPT, Claude",
     features: ["plan", "design", "build", "review"],
-    limits: ["handoff", "devices", "about"],
+    limits: ["handoff", "devices"],
     cover: ["services", "home", "dark"],
     gallery: ["home", "dark", "services", "contact", "english"],
   },

@@ -203,6 +203,16 @@
   "about": {
     "title": "Building from real-world problems.",
     "lead": "bythieuw is a personal brand combining an AI Lab with practical AI applications for work and business. The focus is on solutions that can be tested and improved, rather than on technology alone.",
+    "portraitAlt": "Me standing in front of the Phan Vinh Lighthouse.",
+    "story": {
+      "title": "My story",
+      "body": {
+        "start": "I once spent weeks on YouTube looking for a genuinely useful source of AI knowledge. There was plenty of information, but what I learned felt fragmented and didn’t help me achieve my original goal.",
+        "curiosity": "I’ve been quick to pick up new technology since I was young. I started using ChatGPT as a student, initially to support my studies. Curiosity led me to explore other tools. Over time, I realised that I enjoyed exploring AI itself, not just what it could do.",
+        "now": "I currently work in the procurement department of a construction company. I also started Buffet Xiên Anh Béo to try my hand at running a business and experience the entire process from start to finish.",
+        "next": "I’m still learning, still experimenting, and there’s still so much to explore. That’s the spirit I want to keep at bythieuw."
+      }
+    },
     "focus": {
       "title": "Areas of focus",
       "items": {
@@ -226,6 +236,23 @@
         "build": "Build solutions around genuine needs.",
         "explore": "Test and find a suitable approach.",
         "evolve": "Evaluate, learn and refine with each iteration."
+      }
+    },
+    "audience": {
+      "title": "Who I want to help",
+      "items": {
+        "efficiency": {
+          "title": "People who want to work more efficiently",
+          "body": "Those who spend too much time on repetitive tasks."
+        },
+        "business": {
+          "title": "Business owners",
+          "body": "Owners of small and medium-sized businesses, restaurants, homestays and independent businesses who want to bring AI into their everyday work."
+        },
+        "explorers": {
+          "title": "People exploring AI",
+          "body": "Those who are curious about AI but haven’t found the right direction yet, just like me when I first started."
+        }
       }
     }
   },
@@ -335,11 +362,10 @@
       "limitsLead": "What still needs work:",
       "limits": {
         "handoff": "The two AIs don’t talk to each other directly, so I sometimes still have to pass files and messages between them.",
-        "devices": "It hasn’t been tested on Android phones, Firefox or desktop Safari.",
-        "about": "The About page doesn’t tell my story yet."
+        "devices": "It hasn’t been tested on Android phones, Firefox or desktop Safari."
       },
       "results": "Visitor analytics are not yet enabled, so I have no audience or conversion metrics to report.",
-      "next": "Complete cross-browser and device testing, add my personal story to the About page, and publish more case studies.",
+      "next": "Complete cross-browser and device testing, and publish more case studies.",
       "images": {
         "home": {
           "caption": "Home",

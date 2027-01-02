@@ -203,6 +203,16 @@
   "about": {
     "title": "Xây dựng từ những vấn đề thực tế.",
     "lead": "bythieuw là thương hiệu cá nhân kết hợp AI Lab và ứng dụng AI vào công việc, kinh doanh. Trọng tâm là giải pháp có thể thử nghiệm và cải tiến, thay vì chỉ nói về công nghệ.",
+    "portraitAlt": "Tôi đứng trước Đèn biển Phan Vinh.",
+    "story": {
+      "title": "Câu chuyện của tôi",
+      "body": {
+        "start": "Tôi từng dành hàng tuần trên YouTube chỉ để tìm một nguồn kiến thức AI thực sự hữu ích. Thông tin thì rất nhiều, nhưng những gì tôi học được lại rời rạc và chưa giúp tôi đạt được mục tiêu ban đầu.",
+        "curiosity": "Từ nhỏ, tôi đã khá nhanh nhạy với công nghệ. Tôi bắt đầu sử dụng ChatGPT khi còn là sinh viên, trước hết là để phục vụ việc học. Sự tò mò khiến tôi tìm hiểu thêm nhiều công cụ khác. Dần dần, tôi nhận ra mình thích cả quá trình khám phá AI, chứ không chỉ những gì nó có thể làm được.",
+        "now": "Hiện tại, tôi làm việc tại phòng mua hàng của một công ty xây dựng. Tôi cũng mở Buffet Xiên Anh Béo để thử sức với kinh doanh và có cơ hội tự mình trải qua toàn bộ quá trình từ đầu đến cuối.",
+        "next": "Tôi vẫn đang học, vẫn đang thử và vẫn còn nhiều điều muốn khám phá. Đó cũng là tinh thần mà tôi muốn giữ lại ở bythieuw."
+      }
+    },
     "focus": {
       "title": "Tôi tập trung vào",
       "items": {
@@ -226,6 +236,23 @@
         "build": "Xây dựng giải pháp từ nhu cầu có thật.",
         "explore": "Thử nghiệm và tìm cách tiếp cận phù hợp.",
         "evolve": "Đánh giá, học hỏi và điều chỉnh qua từng phiên bản."
+      }
+    },
+    "audience": {
+      "title": "Tôi muốn giúp những ai?",
+      "items": {
+        "efficiency": {
+          "title": "Người muốn làm việc hiệu quả hơn",
+          "body": "Những người đang dành quá nhiều thời gian cho các công việc lặp lại."
+        },
+        "business": {
+          "title": "Người đang kinh doanh",
+          "body": "Những chủ doanh nghiệp vừa và nhỏ, chủ quán ăn, homestay và hộ kinh doanh muốn đưa AI vào những công việc hằng ngày."
+        },
+        "explorers": {
+          "title": "Người đang khám phá AI",
+          "body": "Những người có sự tò mò về AI nhưng chưa tìm được hướng đi phù hợp, giống như tôi khi mới bắt đầu."
+        }
       }
     }
   },
@@ -335,11 +362,10 @@
       "limitsLead": "Những điểm chưa ổn:",
       "limits": {
         "handoff": "Hai AI chưa trao đổi trực tiếp, có lúc tôi vẫn phải tự chuyển file và tin nhắn.",
-        "devices": "Chưa thử trên điện thoại Android, Firefox và Safari trên máy tính.",
-        "about": "Trang Giới thiệu chưa có câu chuyện của tôi."
+        "devices": "Chưa thử trên điện thoại Android, Firefox và Safari trên máy tính."
       },
       "results": "Website chưa bật công cụ đo lượt truy cập nên tôi chưa có số liệu về người xem hay khách liên hệ.",
-      "next": "Thử trên các trình duyệt và thiết bị còn thiếu, thêm câu chuyện của tôi vào trang Giới thiệu và đăng thêm bài dự án.",
+      "next": "Thử trên các trình duyệt và thiết bị còn thiếu và đăng thêm bài dự án.",
       "images": {
         "home": {
           "caption": "Trang chủ",
