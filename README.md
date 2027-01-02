@@ -4,7 +4,7 @@
 
 Website thương hiệu cá nhân kết hợp AI Lab: biến AI thành giải pháp thực tế cho công việc và kinh doanh.
 
-**Trạng thái:** Phase 3, đang dựng website. Phase 1 và Phase 2 đã hoàn thành. Website chưa công bố và chưa cho công cụ tìm kiếm lập chỉ mục.
+**Trạng thái:** V1 đã công bố tại https://bythieuw.vthieu2204.workers.dev. Chưa có case study nào được công khai.
 
 ## Tài liệu
 

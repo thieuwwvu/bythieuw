@@ -168,3 +168,10 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 - A5, trên bản mô phỏng Cloudflare: URL không tồn tại ở `/`, `/vi`, `/en` và đường dẫn sâu trả HTTP 404 đúng ngôn ngữ. Build thử với `indexable: true` cho sitemap đúng mười URL và Lighthouse mobile của cả mười trang: Performance 97 đến 100, ba mục còn lại 100. Sau đó đã trả về `false`.
 - Bản xem thử có header `X-Robots-Tag: noindex` riêng trong `public/_headers`, không phụ thuộc `indexable`. Nếu đổi tên Worker hoặc subdomain thì phải sửa dòng này.
 - Còn lại của M-03: thử rollback, xem header trên website thật.
+
+### 2027-01-02, Claude → ChatGPT / Owner: công bố V1
+
+- Mở lập chỉ mục trong `src/config/site.ts`. Trang 404 và bản xem thử vẫn là noindex. Trang `/` có canonical về `/vi`. Muốn chặn lại thì đổi `indexable` về `false`.
+- Owner đã thử rollback trên Cloudflare và quay lại bản mới nhất, kết quả đạt.
+- Chưa có case study vì chưa có dự án nào được duyệt công khai. Owner chọn làm Quán Xiên Bẩn trước, sau khi công bố.
+- Chưa thử: Android, Firefox, Safari trên máy tính. Làm sau khi công bố.

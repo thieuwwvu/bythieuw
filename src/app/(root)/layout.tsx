@@ -1,9 +1,10 @@
 import { Document } from "@/components/document";
-import { defaultLocale, locales } from "@/i18n/routing";
+import { defaultLocale, locales, pageHref } from "@/i18n/routing";
 import { baseMetadata, baseViewport } from "@/lib/metadata";
 import { storageKeys } from "@/lib/storage";
 
-export const metadata = baseMetadata;
+/** Trang này chỉ chuyển hướng, nên báo công cụ tìm kiếm dùng trang chủ tiếng Việt. */
+export const metadata = { ...baseMetadata, alternates: { canonical: pageHref(defaultLocale, "home") } };
 export const viewport = baseViewport;
 
 // Đến ngôn ngữ đã chọn, mặc định là tiếng Việt. Không đoán theo trình duyệt (P04).
