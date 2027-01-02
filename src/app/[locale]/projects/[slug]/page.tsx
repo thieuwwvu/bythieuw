@@ -8,7 +8,7 @@ import { ContactCta } from "@/components/contact-cta";
 import { ProjectCover } from "@/components/project-cover";
 import { ProjectList } from "@/components/project-list";
 import { Section } from "@/components/section";
-import { projectImage, projects } from "@/config/projects";
+import { projectImage, projectImageSize, projects } from "@/config/projects";
 import { site } from "@/config/site";
 import { pageHref, projectHref, type Locale } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/metadata";
@@ -25,7 +25,13 @@ async function load({ params }: Props) {
   const t = await getTranslations({ locale });
   /** Câu chữ của dự án. check:export báo lỗi nếu thiếu khóa nào. */
   const text = (key: string) => t(`cases.${project.slug}.${key}` as `cases.${typeof project.slug}.title`);
-  return { locale, project, t, text };
+  /** Tách đoạn theo dòng trống. Chỉ solutionMore và results được phép thiếu. */
+  const optional = ["solutionMore", "results"];
+  const paragraphs = (key: string) =>
+    !optional.includes(key) || t.has(`cases.${project.slug}.${key}` as `cases.${typeof project.slug}.title`)
+      ? text(key).split("\n\n").map((body) => <p key={body}>{body}</p>)
+      : null;
+  return { locale, project, t, text, paragraphs };
 }
 
 export async function generateMetadata(props: Props) {
@@ -48,12 +54,12 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
 }
 
 export default async function CaseStudyPage(props: Props) {
-  const { locale, project, t, text } = await load(props);
+  const { locale, project, t, text, paragraphs } = await load(props);
   const related = projects.filter(({ slug }) => slug !== project.slug);
   const meta = [
     ["group", project.group],
     ["classification", project.classification],
-    ["status", project.status],
+    ["status", project.statusLabel ?? project.status],
     ["builtWith", project.builtWith],
   ] as const;
 
@@ -88,10 +94,10 @@ export default async function CaseStudyPage(props: Props) {
 
       <article className="container-page border-b border-border pt-7 pb-7 md:pt-12 md:pb-16">
         <Block title={t("case.problem")}>
-          <p>{text("problem")}</p>
+          {paragraphs("problem")}
         </Block>
         <Block title={t("case.approach")}>
-          <p>{text("approach")}</p>
+          {paragraphs("approach")}
         </Block>
         <Block title={t("case.solution")}>
           <p>{text("solution")}</p>
@@ -103,21 +109,25 @@ export default async function CaseStudyPage(props: Props) {
               </div>
             ))}
           </dl>
+          {paragraphs("solutionMore")}
         </Block>
 
         <section className="mx-auto max-w-[960px] pb-9 md:pb-12">
-          <h2 className="mx-auto max-w-[760px] text-h2 font-semibold">{t("case.gallery")}</h2>
-          <div className="mt-6 grid grid-cols-2 items-start gap-x-4 gap-y-6 sm:grid-cols-4 sm:gap-x-6">
+          <h2 className="mx-auto max-w-[760px] text-h2 font-semibold">
+            {t(project.illustrations ? "case.illustrations" : "case.gallery")}
+          </h2>
+          <div
+            className={`mt-6 grid items-start gap-y-6 ${project.illustrations ? "mx-auto max-w-[760px]" : "grid-cols-2 gap-x-4 sm:grid-cols-4 sm:gap-x-6"}`}
+          >
             {project.gallery.map((name, index) => (
               <figure
                 key={name}
-                className={index === 0 ? "col-span-2 sm:row-span-2" : undefined}
+                className={index === 0 && !project.illustrations ? "col-span-2 sm:row-span-2" : undefined}
               >
                 <Image
                   src={projectImage(project, name)}
                   alt={text(`images.${name}.alt`)}
-                  width={720}
-                  height={1332}
+                  {...projectImageSize(project, name)}
                   className="h-auto w-full rounded-card border border-border"
                 />
                 <figcaption className="mt-2 text-caption text-secondary">
@@ -129,17 +139,21 @@ export default async function CaseStudyPage(props: Props) {
         </section>
 
         <Block title={t("case.current")}>
-          <p>{text("current")}</p>
-          <p>{text("limitsLead")}</p>
-          <ul className="grid list-disc gap-2 pl-5 marker:text-accent">
-            {project.limits.map((key) => (
-              <li key={key}>{text(`limits.${key}`)}</li>
-            ))}
-          </ul>
-          <p>{text("results")}</p>
+          {paragraphs("current")}
+          {project.limits.length > 0 && (
+            <>
+              <p>{text("limitsLead")}</p>
+              <ul className="grid list-disc gap-2 pl-5 marker:text-accent">
+                {project.limits.map((key) => (
+                  <li key={key}>{text(`limits.${key}`)}</li>
+                ))}
+              </ul>
+            </>
+          )}
+          {paragraphs("results")}
         </Block>
         <Block title={t("case.next")}>
-          <p>{text("next")}</p>
+          {paragraphs("next")}
         </Block>
       </article>
 

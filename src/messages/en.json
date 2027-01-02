@@ -98,7 +98,8 @@
       "body": "bythieuw is a space for developing, testing and applying AI to real-world work challenges.",
       "link": "Learn about bythieuw"
     },
-    "featured": "Featured project"
+    "featured": "Featured project",
+    "lab": "AI Lab"
   },
   "contactCta": {
     "title": "Let’s find a solution that fits the way you work.",
@@ -273,6 +274,7 @@
     "approach": "Approach",
     "solution": "Solution",
     "gallery": "Screenshots",
+    "illustrations": "Illustrations",
     "current": "Where it stands",
     "next": "Next steps",
     "related": "Other projects"
@@ -386,6 +388,52 @@
         "english": {
           "caption": "English version",
           "alt": "The bythieuw home page in English."
+        }
+      }
+    },
+    "iphone-vocabulary-widget": {
+      "title": "Building an iPhone Vocabulary Widget",
+      "summary": "A widget that helps me learn vocabulary directly from my iPhone home screen, built with Claude without writing any code myself.",
+      "problem": "I wanted to encounter English more frequently, even when I wasn’t actively opening a learning app. Instead of looking for an existing app, I decided to create a widget tailored to my TOEIC learning needs.\n\nEvery time I opened my phone, I wanted to see a new word, understand its pronunciation and meaning, and mark the words I had learned.",
+      "approach": "I started by describing my idea to Claude. From the first version, I tried using the widget, identified what didn’t work for me, and asked for further changes.\n\nSome seemingly simple requests were interpreted differently from what I intended. For example, when I asked for a background image, Claude initially placed it inside a small frame. When I requested a button to change the background, Claude made the image change every time I moved to another word.\n\nThrough these iterations, I realised that clearly communicating what I want is an important part of building products with AI.",
+      "solution": "The widget evolved through four main versions:",
+      "features": {
+        "v1": {
+          "title": "Version 1",
+          "body": "Started with 40 words and sentence patterns, with a button to mark items as learned."
+        },
+        "v2": {
+          "title": "Version 2",
+          "body": "Redesigned the layout, introduced background images and automatic image rotation."
+        },
+        "v3": {
+          "title": "Version 3",
+          "body": "Expanded the vocabulary collection to 4,031 entries, including 4,011 words and 20 sentence patterns."
+        },
+        "v4": {
+          "title": "Version 4",
+          "body": "Added parts of speech, refined the layout and introduced a manual background-switching button."
+        }
+      },
+      "solutionMore": "The current version displays vocabulary, pronunciation, parts of speech and Vietnamese definitions. Words marked as learned still reappear, but less frequently.\n\nThe widget comes in three sizes. The large version also displays example sentences, translations and the number of words marked as learned.",
+      "current": "The widget is now in everyday use on my iPhone home screen. I continue to observe the user experience and assess its usefulness for my learning.\n\nThe entire development process was carried out through conversations with Claude. I did not write any code myself.\n\nHowever, the AI-generated vocabulary collection has not been individually checked against a dictionary. I also haven’t used the widget long enough to evaluate its actual impact on my learning.",
+      "next": "Continue using the widget, verify the accuracy of its vocabulary collection and refine the review experience based on everyday use.\n\nI want to find out whether a small tool I built myself can become a useful part of my daily learning routine.",
+      "images": {
+        "sizes": {
+          "caption": "Illustration: the small, medium and large sizes.",
+          "alt": "Drawing of the widget in small, medium and large sizes, each showing the word quotation. The large size adds an example sentence, its translation and the number of words learned."
+        },
+        "parts": {
+          "caption": "Illustration: the parts and buttons of the medium widget.",
+          "alt": "Drawing of the medium widget with six numbered parts: the word, pronunciation and part of speech, Vietnamese meaning, change background button, learned button and next word button."
+        },
+        "versions": {
+          "caption": "Illustration: the four versions of the widget.",
+          "alt": "Drawing of four versions: picture in a small frame, picture as the background, more than 4,000 entries, and one with parts of speech and a change background button."
+        },
+        "backgrounds": {
+          "caption": "Illustration: the same word on three different backgrounds.",
+          "alt": "Drawing of three small widgets showing the word quotation, each on a background of a different colour."
         }
       }
     }

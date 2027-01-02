@@ -98,7 +98,8 @@
       "body": "bythieuw là không gian phát triển, thử nghiệm và ứng dụng AI vào những bài toán công việc thực tế.",
       "link": "Tìm hiểu về bythieuw"
     },
-    "featured": "Dự án nổi bật"
+    "featured": "Dự án nổi bật",
+    "lab": "AI Lab"
   },
   "contactCta": {
     "title": "Cùng tìm lời giải cho công việc của bạn.",
@@ -273,6 +274,7 @@
     "approach": "Cách tiếp cận",
     "solution": "Giải pháp",
     "gallery": "Hình ảnh",
+    "illustrations": "Hình minh họa",
     "current": "Hiện trạng",
     "next": "Bước tiếp theo",
     "related": "Dự án khác"
@@ -386,6 +388,52 @@
         "english": {
           "caption": "Bản tiếng Anh",
           "alt": "Trang chủ bythieuw bằng tiếng Anh."
+        }
+      }
+    },
+    "iphone-vocabulary-widget": {
+      "title": "Tự làm widget học tiếng Anh trên iPhone",
+      "summary": "Một widget giúp tôi học từ vựng ngay trên màn hình chính điện thoại, được xây dựng cùng Claude mà không cần tự viết code.",
+      "problem": "Tôi muốn tiếp xúc với tiếng Anh thường xuyên hơn, ngay cả khi không chủ động mở một ứng dụng học tập. Thay vì tìm một ứng dụng có sẵn, tôi thử tự tạo một widget phù hợp với nhu cầu học TOEIC của mình.\n\nTôi muốn mỗi lần mở điện thoại đều có thể nhìn thấy một từ mới, biết cách đọc, hiểu nghĩa và đánh dấu những từ mình đã thuộc.",
+      "approach": "Tôi bắt đầu bằng việc mô tả ý tưởng cho Claude. Từ phiên bản đầu tiên, tôi thử sử dụng, quan sát những điểm chưa phù hợp rồi tiếp tục yêu cầu chỉnh sửa.\n\nCó những yêu cầu tưởng chừng đơn giản nhưng Claude lại hiểu khác ý tôi. Chẳng hạn, khi tôi yêu cầu thêm ảnh nền, Claude đặt ảnh vào một khung nhỏ. Khi tôi muốn có nút đổi ảnh, Claude lại thay ảnh liên tục mỗi khi chuyển từ.\n\nQua những lần như vậy, tôi nhận ra rằng việc diễn đạt rõ mong muốn của mình cũng là một phần quan trọng khi xây dựng sản phẩm bằng AI.",
+      "solution": "Widget được phát triển qua bốn phiên bản chính:",
+      "features": {
+        "v1": {
+          "title": "Bản 1",
+          "body": "Bắt đầu với 40 từ và mẫu câu, có nút đánh dấu đã thuộc."
+        },
+        "v2": {
+          "title": "Bản 2",
+          "body": "Thay đổi bố cục, sử dụng ảnh làm nền và tự động luân phiên ảnh."
+        },
+        "v3": {
+          "title": "Bản 3",
+          "body": "Mở rộng kho nội dung lên 4.031 mục, gồm 4.011 từ và 20 mẫu câu."
+        },
+        "v4": {
+          "title": "Bản 4",
+          "body": "Bổ sung loại từ, hoàn thiện bố cục và thêm nút đổi ảnh nền theo ý muốn."
+        }
+      },
+      "solutionMore": "Phiên bản hiện tại có thể hiển thị từ vựng, phiên âm, loại từ và nghĩa tiếng Việt. Những từ đã được đánh dấu thuộc vẫn xuất hiện trở lại nhưng với tần suất thấp hơn.\n\nWidget có ba kích thước. Bản lớn hiển thị thêm câu ví dụ, bản dịch và số lượng từ đã đánh dấu thuộc.",
+      "current": "Widget đã được đưa vào sử dụng thực tế trên màn hình chính iPhone của tôi. Tôi vẫn tiếp tục theo dõi trải nghiệm sử dụng và hiệu quả học tập để hoàn thiện sản phẩm.\n\nToàn bộ quá trình xây dựng được thực hiện thông qua trao đổi với Claude. Tôi không trực tiếp viết mã nguồn.\n\nTuy nhiên, kho từ vựng do AI tạo ra chưa được kiểm tra từng mục với từ điển. Tôi cũng chưa có đủ thời gian sử dụng để đánh giá hiệu quả học tập thực tế.",
+      "next": "Tiếp tục sử dụng, kiểm tra độ chính xác của kho từ vựng và điều chỉnh cách ôn tập dựa trên trải nghiệm thực tế.\n\nTôi muốn xem liệu một công cụ nhỏ do mình tự xây dựng có thể trở thành một phần hữu ích trong thói quen học tập hằng ngày hay không.",
+      "images": {
+        "sizes": {
+          "caption": "Hình minh họa: ba kích thước nhỏ, vừa và lớn.",
+          "alt": "Hình vẽ widget ở cỡ nhỏ, vừa và lớn, cùng hiện từ quotation. Cỡ lớn có thêm câu ví dụ, bản dịch và số từ đã thuộc."
+        },
+        "parts": {
+          "caption": "Hình minh họa: các phần và nút trên widget cỡ vừa.",
+          "alt": "Hình vẽ widget cỡ vừa có đánh số sáu phần: từ mới, phiên âm và loại từ, nghĩa tiếng Việt, nút đổi ảnh nền, nút Đã thuộc và nút sang từ khác."
+        },
+        "versions": {
+          "caption": "Hình minh họa: bốn phiên bản của widget.",
+          "alt": "Hình vẽ bốn phiên bản: ảnh trong khung nhỏ, ảnh làm nền, kho hơn 4.000 mục, và bản có loại từ cùng nút đổi ảnh nền."
+        },
+        "backgrounds": {
+          "caption": "Hình minh họa: cùng một từ trên ba ảnh nền khác nhau.",
+          "alt": "Hình vẽ ba widget cỡ nhỏ cùng hiện từ quotation, mỗi widget một ảnh nền khác màu."
         }
       }
     }

@@ -30,7 +30,7 @@ export async function ProjectCard({
           <span>{project.classification}</span>
           <span className={`inline-flex items-center gap-2 font-semibold ${statusColor[project.status]}`}>
             <span aria-hidden="true" className="size-2 rounded-full bg-current" />
-            {project.status}
+            {project.statusLabel ?? project.status}
           </span>
         </p>
         <h3 className="text-h3 font-semibold">

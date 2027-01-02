@@ -134,10 +134,12 @@ Một dự án có thể có nhiều Classification nếu đáp ứng đúng đ�
 | 1 | AI Content Automation | AI-enabled Workflow | Testing | Pending Approval | Business |
 | 2 | Restaurant Management (Buffet Xiên Anh Béo) | AI-built | Testing | Approved for Publication | Business |
 | 3 | AI Procurement Assistant | AI-enabled Workflow | Building | Pending Approval | Business |
-| 4 | Personal AI Widgets (AI Lab) | AI-built | Testing | Pending Approval | AI Lab |
+| 4 | iPhone Vocabulary Widget (thuộc Personal AI Widgets) | AI-built | Live (Personal Use) | Approved for Publication | AI Lab |
 | 5 | Building bythieuw | AI-built | Live | Approved for Publication | AI Lab |
 
 Owner cho phép công khai tên và logo Buffet Xiên Anh Béo (2027-01-02, trước đó tài liệu ghi là Quán Xiên Bẩn). Không công khai doanh thu, giá nhập hàng, số điện thoại và địa chỉ của quán. Ảnh Báo cáo dùng số liệu mẫu và có chú thích.
+
+Với Personal AI Widgets, Owner chỉ cho phép công khai widget học tiếng Anh và hình minh họa không chứa dữ liệu cá nhân nhạy cảm (2027-01-02). Mọi nội dung khác của dự án này vẫn là Pending Approval.
 
 **Quy định riêng cho AI Procurement Assistant:** chỉ giới thiệu qua ví dụ hoàn toàn giả lập.
 
@@ -407,7 +409,7 @@ Không cần hoàn thiện toàn bộ nội dung case study trước khi bắt �
 2. Restaurant Management: tính năng, và phần mềm có chức năng AI hay không.
 3. AI Content Automation: nền tảng đang dùng, chủ đề, link công khai, bước nào có người duyệt.
 4. AI Procurement Assistant: là ứng dụng riêng hay quy trình dùng công cụ có sẵn, và tình huống giả lập muốn minh họa.
-5. Personal AI Widgets: ảnh màn hình đã che thông tin cá nhân.
+5. Personal AI Widgets: đã có case study iPhone Vocabulary Widget, dùng hình minh họa. Chưa có ảnh chụp thực tế.
 
 ### Cần trước khi launch
 6. Số liệu kết quả có bằng chứng cho từng dự án, nếu muốn công bố.
