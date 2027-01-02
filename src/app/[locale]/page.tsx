@@ -5,6 +5,8 @@ import { ButtonLink } from "@/components/button-link";
 import { ContactCta } from "@/components/contact-cta";
 import { Section, ThreeColumns } from "@/components/section";
 import { ServiceCard } from "@/components/service-card";
+import { serviceGroups } from "@/components/service-groups";
+import { StepItem } from "@/components/step-item";
 import { pageHref, type Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -14,12 +16,6 @@ const flow = [
   { key: "solution", Icon: PanelsTopLeft },
 ] as const;
 const problems = ["content", "operations", "repetition"] as const;
-/** key cũng là id của nhóm tương ứng trên trang Services (T4). */
-const services = [
-  { key: "content", Icon: SquarePlay },
-  { key: "management", Icon: PanelsTopLeft },
-  { key: "workflow", Icon: Workflow },
-] as const;
 const steps = ["intake", "proposal", "delivery"] as const;
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">) {
@@ -85,7 +81,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       <Section title={t("home.services.title")} lead={t("home.services.lead")}>
         <ThreeColumns>
-          {services.map(({ key, Icon }) => (
+          {serviceGroups.map(({ key, Icon }) => (
             <ServiceCard
               key={key}
               Icon={Icon}
@@ -101,13 +97,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <Section title={t("home.process.title")}>
         <ThreeColumns>
           {steps.map((key, index) => (
-            <article key={key} className="border-t border-border pt-5">
-              <p aria-hidden="true" className="font-mono text-caption font-medium text-accent">
-                0{index + 1}
-              </p>
-              <h3 className="mt-4 text-h3 font-semibold">{t(`home.process.items.${key}.title`)}</h3>
-              <p className="mt-2.5 text-secondary">{t(`home.process.items.${key}.body`)}</p>
-            </article>
+            <StepItem
+              key={key}
+              index={index}
+              title={t(`home.process.items.${key}.title`)}
+              body={t(`home.process.items.${key}.body`)}
+            />
           ))}
         </ThreeColumns>
       </Section>
@@ -129,12 +124,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <ContactCta
-        title={t("home.contact.title")}
-        body={t("home.contact.body")}
-        href={contactHref}
-        linkLabel={t("nav.contact")}
-      />
+      <ContactCta locale={locale} />
     </>
   );
 }

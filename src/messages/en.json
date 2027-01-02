@@ -94,10 +94,89 @@
       "title": "A practical approach to AI.",
       "body": "bythieuw is a space for building, exploring and applying AI to real-world work.",
       "link": "Learn about bythieuw"
+    }
+  },
+  "contactCta": {
+    "title": "Let’s find a solution for your work.",
+    "body": "Share your needs and explore an approach suited to your project."
+  },
+  "services": {
+    "title": "AI that fits the way you work.",
+    "lead": "Three solution groups focused on specific tasks. Each need is considered individually, from the problem to an implementation approach.",
+    "discuss": "Discuss this need",
+    "flow": {
+      "input": "Input",
+      "ai": "AI assistance",
+      "review": "Human review",
+      "output": "Output"
     },
-    "contact": {
-      "title": "Let’s find a solution for your work.",
-      "body": "Share your needs and explore an approach suited to your project."
+    "groups": {
+      "content": {
+        "title": "Content and marketing automation",
+        "body": "Build content workflows, reduce repeated tasks and organize feedback.",
+        "scope": {
+          "first": "Content ideas and drafting",
+          "second": "Publishing schedules and approval flows",
+          "third": "Feedback summaries and performance tracking"
+        },
+        "flow": {
+          "input": "Ideas or documents",
+          "ai": "Draft and organize content",
+          "review": "Check and confirm",
+          "output": "Approved content"
+        }
+      },
+      "management": {
+        "title": "Business management tools",
+        "body": "Organize operations and information using digital tools tailored to the actual need.",
+        "scope": {
+          "first": "Information and task management",
+          "second": "Operational tracking and reporting",
+          "third": "Straightforward interaction flows"
+        },
+        "flow": {
+          "input": "Operating data",
+          "ai": "Compile and classify",
+          "review": "Check and confirm",
+          "output": "Validated report"
+        }
+      },
+      "workflow": {
+        "title": "Workflow automation",
+        "body": "Connect manual steps so AI can assist with searching, comparing, summarizing and preparing documents.",
+        "scope": {
+          "first": "Identify recurring tasks",
+          "second": "Assist with information processing and review",
+          "third": "Keep human confirmation where needed"
+        },
+        "flow": {
+          "input": "Documents and requests",
+          "ai": "Search and compare",
+          "review": "Check and confirm",
+          "output": "Reviewed document"
+        }
+      }
+    },
+    "process": {
+      "title": "From a need to an implementation approach",
+      "items": {
+        "intake": {
+          "title": "Understand your needs",
+          "body": "Listen to the current process, challenges and desired outcomes."
+        },
+        "assessment": {
+          "title": "Assess the workflow",
+          "body": "Identify opportunities, data requirements and constraints."
+        },
+        "proposal": {
+          "title": "Propose an approach",
+          "body": "Agree on a suitable approach and project scope."
+        },
+        "delivery": {
+          "title": "Build and test",
+          "body": "Build, test and refine within the agreed scope."
+        }
+      }
     }
   }
 }
