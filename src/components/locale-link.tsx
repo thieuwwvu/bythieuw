@@ -1,7 +1,14 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { otherLocale, pageFromPathname, pageHref, type Locale } from "@/i18n/routing";
+import { projects } from "@/config/projects";
+import {
+  otherLocale,
+  pageFromPathname,
+  pageHref,
+  projectHref,
+  type Locale,
+} from "@/i18n/routing";
 import { storageKeys, writeStorage } from "@/lib/storage";
 
 const labels: Record<Locale, string> = {
@@ -12,10 +19,14 @@ const labels: Record<Locale, string> = {
 /** Hiện ngôn ngữ sẽ chuyển đến và giữ nguyên trang đang xem (T8). Trang 404 thì về Home. */
 export function LocaleLink({ locale }: { locale: Locale }) {
   const target = otherLocale(locale);
-  const page = pageFromPathname(usePathname()) ?? "home";
+  const pathname = usePathname();
+  const project = projects.find(({ slug }) => pathname === projectHref(locale, slug));
+  const href = project
+    ? projectHref(target, project.slug)
+    : pageHref(target, pageFromPathname(pathname) ?? "home");
   return (
     <a
-      href={pageHref(target, page)}
+      href={href}
       hrefLang={target}
       lang={target}
       aria-label={labels[target]}

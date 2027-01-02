@@ -19,6 +19,9 @@ export const isLocale = (value: string): value is Locale =>
 
 export const pageHref = (locale: Locale, page: PageKey) => `/${locale}${pages[page]}`;
 
+export const projectHref = (locale: Locale, slug: string) =>
+  `${pageHref(locale, "projects")}/${slug}`;
+
 export const otherLocale = (locale: Locale): Locale => (locale === "vi" ? "en" : "vi");
 
 /** Trang đang xem ứng với pathname, hoặc undefined (ví dụ trang 404). */

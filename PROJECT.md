@@ -132,12 +132,12 @@ Một dự án có thể có nhiều Classification nếu đáp ứng đúng đ�
 | # | Dự án | Classification | Project Status | Publication Status | Nhóm |
 |---|---|---|---|---|---|
 | 1 | AI Content Automation | AI-enabled Workflow | Testing | Pending Approval | Business |
-| 2 | Restaurant Management (Quán Xiên Bẩn) | AI-built | Testing | Pending Approval | Business |
+| 2 | Restaurant Management (Buffet Xiên Anh Béo) | AI-built | Testing | Approved for Publication | Business |
 | 3 | AI Procurement Assistant | AI-enabled Workflow | Building | Pending Approval | Business |
 | 4 | Personal AI Widgets (AI Lab) | AI-built | Testing | Pending Approval | AI Lab |
 | 5 | Building bythieuw | AI-built | Idea | Pending Approval | AI Lab |
 
-Owner cho phép nêu tên Quán Xiên Bẩn công khai.
+Owner cho phép công khai tên và logo Buffet Xiên Anh Béo (2027-01-02, trước đó tài liệu ghi là Quán Xiên Bẩn). Không công khai doanh thu, giá nhập hàng, số điện thoại và địa chỉ của quán. Ảnh Báo cáo dùng số liệu mẫu và có chú thích.
 
 **Quy định riêng cho AI Procurement Assistant:** chỉ giới thiệu qua ví dụ hoàn toàn giả lập.
 

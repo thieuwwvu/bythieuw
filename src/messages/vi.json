@@ -26,11 +26,13 @@
   },
   "cta": {
     "exploreServices": "Khám phá giải pháp",
-    "viewDetails": "Xem chi tiết"
+    "viewDetails": "Xem chi tiết",
+    "viewProject": "Xem dự án",
+    "viewProjects": "Xem dự án"
   },
   "notFound": {
     "title": "Không tìm thấy trang",
-    "body": "Trang bạn đang tìm có thể đã được di chuyển hoặc chưa được công bố. Bạn có thể quay về trang chủ hoặc khám phá giải pháp."
+    "body": "Trang bạn đang tìm có thể đã được di chuyển hoặc chưa được công bố. Bạn có thể quay về trang chủ hoặc xem các dự án."
   },
   "home": {
     "lead": "Ứng dụng AI vào những công việc hằng ngày của hộ kinh doanh và doanh nghiệp nhỏ — từ nội dung, vận hành đến quy trình làm việc.",
@@ -95,7 +97,8 @@
       "title": "Một cách tiếp cận thực tế với AI.",
       "body": "bythieuw là không gian phát triển, thử nghiệm và ứng dụng AI vào những bài toán công việc thực tế.",
       "link": "Tìm hiểu về bythieuw"
-    }
+    },
+    "featured": "Dự án nổi bật"
   },
   "contactCta": {
     "title": "Cùng tìm lời giải cho công việc của bạn.",
@@ -228,10 +231,78 @@
   },
   "projects": {
     "title": "Các dự án",
-    "lead": "Nội dung dự án đang được chuẩn bị và sẽ sớm được giới thiệu tại đây.",
-    "empty": {
-      "title": "Chưa có dự án được công bố",
-      "body": "Trong thời gian này, bạn có thể khám phá giải pháp hoặc trao đổi nhu cầu."
+    "lead": "Khám phá những ứng dụng AI và công cụ số đang được phát triển, thử nghiệm và hoàn thiện.",
+    "list": "Danh sách dự án"
+  },
+  "case": {
+    "back": "Quay lại dự án",
+    "group": "Nhóm",
+    "classification": "Phân loại",
+    "status": "Trạng thái",
+    "builtWith": "Công cụ xây dựng",
+    "problem": "Bài toán",
+    "approach": "Cách tiếp cận",
+    "solution": "Giải pháp",
+    "gallery": "Hình ảnh",
+    "current": "Hiện trạng",
+    "next": "Bước tiếp theo"
+  },
+  "cases": {
+    "buffet-xien-anh-beo": {
+      "title": "Phần mềm quản lý Buffet Xiên Anh Béo",
+      "summary": "Web app giúp quán của tôi gom việc ghi chép hằng ngày vào một nơi, do tôi tự xây cùng Claude.",
+      "problem": "Trước đây quán ghi mọi thứ vào sổ tay, cuối ngày chốt lại rồi nhập lên Google Sheets. Hôm nào quên nhập, số liệu bị dồn lại 2 đến 3 ngày.",
+      "approach": "Tôi vừa là chủ quán vừa là người dùng, nên bắt đầu từ chính những việc phải làm mỗi ngày. Từ ý tưởng đến bản dùng được mất 2 ngày. AI hỗ trợ xây dựng phần mềm, còn bản thân phần mềm không có chức năng AI.",
+      "solution": "Một web app gồm các phần:",
+      "features": {
+        "sales": {
+          "title": "Bán hàng",
+          "body": "Bán tại quán, đơn online, thực đơn, khuyến mãi"
+        },
+        "stock": {
+          "title": "Hàng hóa",
+          "body": "Kho, nhập hàng"
+        },
+        "money": {
+          "title": "Tiền",
+          "body": "Chốt ca, sổ thu chi, báo cáo"
+        },
+        "people": {
+          "title": "Con người và công việc",
+          "body": "Nhân viên, khách hàng, việc mỗi tối"
+        }
+      },
+      "current": "Phần mềm đã được dùng thử tại quán. Một số mục đã làm xong nhưng quán chưa dùng đến, như nhân viên và khuyến mãi.",
+      "limitsLead": "Những điểm chưa ổn:",
+      "limits": {
+        "sync": "Việc đồng bộ dữ liệu chưa rõ ràng.",
+        "rush": "Lúc đông khách, đôi khi vẫn phải viết ra giấy trước.",
+        "integration": "Chưa kết nối với phần mềm bán hàng như KiotViet hoặc máy POS."
+      },
+      "results": "Chưa có số liệu đo hiệu quả nên tôi chưa công bố kết quả nào.",
+      "next": "Làm rõ cách đồng bộ dữ liệu và rút ngắn thao tác nhập lúc đông khách, trước khi nghĩ đến việc bàn giao cho quán khác.",
+      "images": {
+        "report": {
+          "caption": "Báo cáo. Số liệu mẫu.",
+          "alt": "Màn hình Báo cáo tháng với số liệu mẫu: lãi, doanh thu, các khoản chi và biểu đồ doanh thu từng tối."
+        },
+        "sales": {
+          "caption": "Bán hàng",
+          "alt": "Màn hình Bán hàng với vé buffet, xiên và giỏ hàng."
+        },
+        "orders": {
+          "caption": "Đơn hàng",
+          "alt": "Màn hình Đơn hàng với danh sách đơn chưa xong, đơn đã xong và nút tạo đơn online."
+        },
+        "tasks": {
+          "caption": "Việc mỗi tối",
+          "alt": "Màn hình Việc mỗi tối với danh sách việc khi mở quán và đóng quán."
+        },
+        "menu": {
+          "caption": "Tất cả mục",
+          "alt": "Màn hình liệt kê tất cả các mục của phần mềm."
+        }
+      }
     }
   }
 }

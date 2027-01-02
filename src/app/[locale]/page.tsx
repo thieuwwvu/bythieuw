@@ -3,10 +3,12 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { ButtonLink } from "@/components/button-link";
 import { ContactCta } from "@/components/contact-cta";
+import { ProjectCard } from "@/components/project-card";
 import { Section, ThreeColumns } from "@/components/section";
 import { ServiceCard } from "@/components/service-card";
 import { serviceGroups } from "@/components/service-groups";
 import { StepItem } from "@/components/step-item";
+import { projects } from "@/config/projects";
 import { pageHref, type Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -22,15 +24,11 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">) {
   return pageMetadata((await params).locale as Locale, "home");
 }
 
-/**
- * Chưa có dự án nào được duyệt, nên chưa có khối dự án nổi bật và AI Lab preview,
- * và CTA phụ của Hero là Liên hệ (D15).
- */
+/** Chưa có dự án nhóm AI Lab nào được duyệt nên chưa có AI Lab preview. */
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = (await params).locale as Locale;
   const t = await getTranslations({ locale });
   const servicesHref = pageHref(locale, "services");
-  const contactHref = pageHref(locale, "contact");
 
   return (
     <>
@@ -46,8 +44,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 {t("cta.exploreServices")}
                 <ArrowRight aria-hidden="true" size={20} />
               </ButtonLink>
-              <ButtonLink href={contactHref} variant="secondary" size="lg">
-                {t("nav.contact")}
+              <ButtonLink href={pageHref(locale, "projects")} variant="secondary" size="lg">
+                {t("cta.viewProjects")}
                 <ArrowRight aria-hidden="true" size={20} />
               </ButtonLink>
             </div>
@@ -93,6 +91,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             />
           ))}
         </ThreeColumns>
+      </Section>
+
+      <Section title={t("home.featured")}>
+        <ProjectCard locale={locale} project={projects[0]} />
       </Section>
 
       <Section title={t("home.process.title")}>

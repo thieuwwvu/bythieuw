@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/about">)
 
 /**
  * Câu chuyện, Công cụ, Hợp tác và ảnh chân dung chưa có nội dung được duyệt nên chưa hiện (D20).
- * Chưa có dự án công khai nên nút chính dẫn đến Services (D19).
+ * Nút chính dẫn đến Projects vì đã có dự án công khai (D19).
  */
 export default async function AboutPage({ params }: PageProps<"/[locale]/about">) {
   const locale = (await params).locale as Locale;
@@ -33,8 +33,8 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
           <h1 className="max-w-[850px] text-display font-bold">{t("about.title")}</h1>
           <p className="mt-6 max-w-[760px] text-lead text-secondary">{t("about.lead")}</p>
           <div className="mt-6 flex flex-wrap gap-3 md:mt-8">
-            <ButtonLink href={pageHref(locale, "services")} size="lg">
-              {t("cta.exploreServices")}
+            <ButtonLink href={pageHref(locale, "projects")} size="lg">
+              {t("cta.viewProjects")}
               <ArrowRight aria-hidden="true" size={20} />
             </ButtonLink>
             <ButtonLink href={pageHref(locale, "contact")} variant="secondary" size="lg">

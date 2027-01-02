@@ -26,11 +26,13 @@
   },
   "cta": {
     "exploreServices": "Explore solutions",
-    "viewDetails": "View details"
+    "viewDetails": "View details",
+    "viewProject": "View project",
+    "viewProjects": "View projects"
   },
   "notFound": {
     "title": "Page not found",
-    "body": "The page you’re looking for may have moved or may not have been published yet. You can return to the home page or explore solutions."
+    "body": "The page you’re looking for may have moved or may not have been published yet. You can return to the home page or view projects."
   },
   "home": {
     "lead": "Bring AI into the everyday work of small businesses and independent business owners — from content creation and operations to recurring workflows.",
@@ -95,7 +97,8 @@
       "title": "A practical approach to AI.",
       "body": "bythieuw is a space for developing, testing and applying AI to real-world work challenges.",
       "link": "Learn about bythieuw"
-    }
+    },
+    "featured": "Featured project"
   },
   "contactCta": {
     "title": "Let’s find a solution that fits the way you work.",
@@ -228,10 +231,78 @@
   },
   "projects": {
     "title": "Projects",
-    "lead": "Projects are being prepared and will be featured here soon.",
-    "empty": {
-      "title": "No projects published yet",
-      "body": "In the meantime, explore solutions or discuss your needs."
+    "lead": "Explore AI applications and digital tools as they are developed, tested and refined.",
+    "list": "Project list"
+  },
+  "case": {
+    "back": "Back to projects",
+    "group": "Group",
+    "classification": "Classification",
+    "status": "Status",
+    "builtWith": "Built with",
+    "problem": "Problem",
+    "approach": "Approach",
+    "solution": "Solution",
+    "gallery": "Screenshots",
+    "current": "Where it stands",
+    "next": "Next steps"
+  },
+  "cases": {
+    "buffet-xien-anh-beo": {
+      "title": "Buffet Xiên Anh Béo management app",
+      "summary": "A web app that brings my restaurant’s daily record-keeping into one place. I built it myself with Claude.",
+      "problem": "We used to write everything down in a notebook, total it up at the end of the day, then enter it into Google Sheets. Whenever I forgot, two or three days of records piled up.",
+      "approach": "I’m both the owner and the user, so I started with the tasks I have to do every day. It took two days to go from idea to a usable version. AI helped build the software, but the software itself has no AI features.",
+      "solution": "One web app covering:",
+      "features": {
+        "sales": {
+          "title": "Sales",
+          "body": "In-store sales, online orders, menu, promotions"
+        },
+        "stock": {
+          "title": "Stock",
+          "body": "Inventory, purchasing"
+        },
+        "money": {
+          "title": "Money",
+          "body": "Shift closing, income and expenses, reports"
+        },
+        "people": {
+          "title": "People and tasks",
+          "body": "Staff, customers, nightly tasks"
+        }
+      },
+      "current": "The app has been trialled at the restaurant. Some sections are built but not in use yet, such as staff and promotions.",
+      "limitsLead": "What still needs work:",
+      "limits": {
+        "sync": "How data syncs is still unclear.",
+        "rush": "During busy hours, I sometimes still have to write things on paper first.",
+        "integration": "It doesn’t connect to sales software such as KiotViet or to POS systems yet."
+      },
+      "results": "I haven’t measured its impact, so I’m not publishing any results yet.",
+      "next": "Clarify how data syncs and make data entry faster during busy hours, before considering handing it over to other restaurants.",
+      "images": {
+        "report": {
+          "caption": "Reports. Sample data.",
+          "alt": "Monthly report screen with sample data: profit, revenue, expenses and a chart of revenue per night."
+        },
+        "sales": {
+          "caption": "Sales",
+          "alt": "Sales screen with buffet tickets, skewers and a cart."
+        },
+        "orders": {
+          "caption": "Orders",
+          "alt": "Orders screen with pending orders, completed orders and a button to create an online order."
+        },
+        "tasks": {
+          "caption": "Nightly tasks",
+          "alt": "Nightly tasks screen with opening and closing checklists."
+        },
+        "menu": {
+          "caption": "All sections",
+          "alt": "Screen listing every section of the app."
+        }
+      }
     }
   }
 }

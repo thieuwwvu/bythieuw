@@ -1,4 +1,5 @@
 import { ArrowRight, Check, PanelsTopLeft, SquarePlay, Workflow } from "lucide-react";
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { ButtonLink } from "@/components/button-link";
 import { ContactCta } from "@/components/contact-cta";
@@ -6,7 +7,8 @@ import { PageHero } from "@/components/page-hero";
 import { Section } from "@/components/section";
 import { serviceGroups } from "@/components/service-groups";
 import { StepItem } from "@/components/step-item";
-import { pageHref, type Locale } from "@/i18n/routing";
+import { projects } from "@/config/projects";
+import { pageHref, projectHref, type Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/metadata";
 
 const scope = ["first", "second", "third"] as const;
@@ -22,10 +24,10 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/services
   return pageMetadata((await params).locale as Locale, "services");
 }
 
-/** Chưa có dự án nào được duyệt, nên các nhóm chưa có link case study. */
 export default async function ServicesPage({ params }: PageProps<"/[locale]/services">) {
   const locale = (await params).locale as Locale;
   const t = await getTranslations({ locale, namespace: "services" });
+  const root = await getTranslations({ locale });
 
   return (
     <>
@@ -58,6 +60,18 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
                 {t("discuss")}
                 <ArrowRight aria-hidden="true" size={18} />
               </ButtonLink>
+              {projects
+                .filter((project) => project.service === key)
+                .map(({ slug }) => (
+                  <p key={slug} className="mt-3">
+                    <Link
+                      href={projectHref(locale, slug)}
+                      className="inline-flex min-h-11 items-center text-small text-accent underline underline-offset-4 hover:text-accent-hover"
+                    >
+                      {root("cta.viewProject")}: {root(`cases.${slug}.title`)}
+                    </Link>
+                  </p>
+                ))}
             </div>
             <div className="min-w-0 rounded-visual border border-border bg-muted p-3 sm:p-6">
               <ol className="mx-auto max-w-[360px]">
