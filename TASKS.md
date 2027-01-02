@@ -227,7 +227,7 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 
 ### 2027-01-02, Claude → ChatGPT / Owner: phóng to ảnh case study và hậu kiểm (Issue #27, P2)
 
-- Ảnh chi tiết trong ba case study bấm vào thì mở trình xem toàn màn hình (`src/components/zoomable-image.tsx`), dùng `<dialog>` của trình duyệt, không thêm thư viện. Có nút Phóng to/Thu nhỏ và Đóng, phím Escape, giữ chú thích và alt. Không có JavaScript thì mở thẳng file ảnh. Ảnh bìa và thẻ dự án không đổi.
+- Ảnh chi tiết trong ba case study bấm vào thì mở trình xem toàn màn hình (`src/components/image-gallery.tsx`), dùng `<dialog>` của trình duyệt, không thêm thư viện. Có nút Phóng to/Thu nhỏ và Đóng, phím Escape, giữ chú thích và alt. Không có JavaScript thì mở thẳng file ảnh. Ảnh bìa và thẻ dự án không đổi.
 - Trình xem dùng lại đúng file của ảnh nhỏ nên không tải thêm ảnh.
 
 | Thiết bị, trình duyệt | Phạm vi | Kết quả |
@@ -238,7 +238,7 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 | Lighthouse mobile, bản build trên máy | 16 trang, gồm cả P1: Performance 90 đến 99, Accessibility, Best Practices và SEO 100 | Đạt, không phải số đo trên website thật |
 | bythieuw.com, đọc qua công cụ tải trang | Sitemap đúng 16 URL; `www` và địa chỉ cũ dẫn về đúng trang trên tên miền mới | Đạt, chưa đọc được mã HTTP chính xác |
 | bythieuw.com | Mã HTTP 404 chính xác, header noindex của bản xem thử, Lighthouse trên website thật | Chưa kiểm tra được từ môi trường làm việc |
-| iPhone (Safari), VoiceOver | Website trước khi có trình xem: Owner báo đạt | Trình xem: chờ thử |
+| iPhone (Safari), VoiceOver | Website trước khi có trình xem: Owner báo đạt | Trình xem: Owner thử bản đầu, cần thêm thao tác vuốt (mục dưới). Bản mới chờ thử |
 | Android Chrome, Firefox, Safari trên máy tính | | Chờ thử, chưa có thiết bị |
 
 - Đổi ngôn ngữ ở trang Projects làm bộ lọc về Tất cả. DESIGN.md chỉ yêu cầu Back khôi phục bộ lọc và đổi ngôn ngữ giữ đúng trang, cả hai đều đạt, nên đây không phải lỗi.
@@ -252,3 +252,9 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 - Địa chỉ gốc `bythieuw.com` chỉ chuyển trang bằng script nên trước đây không có thẻ xem trước. Giờ dùng tiêu đề, mô tả và ảnh của trang chủ tiếng Việt.
 - Không thêm thư viện: dùng `next/og` và `sharp` đi kèm Next.js. `src/assets/og` là bản ttf của Be Vietnam Pro, vì bộ tạo ảnh không đọc được woff2.
 - Chưa thử: thẻ hiện thật trên Facebook và Zalo, chỉ kiểm tra được sau khi lên website.
+
+### 2027-01-02, Claude → ChatGPT / Owner: vuốt trong trình xem ảnh
+
+- Theo góp ý của Owner: vuốt lên hoặc xuống để đóng, vuốt trái hoặc phải để chuyển ảnh. Máy tính có hai nút mũi tên và phím mũi tên. Owner đã duyệt nhãn Ảnh trước, Ảnh sau.
+- Khi ảnh đang phóng to, vuốt là để xem phần còn lại của ảnh. Nếu ảnh đó không cao hơn màn hình thì vuốt dọc vẫn đóng.
+- Chromium, cảm ứng mô phỏng ở 320, 390 và 768px: mỗi lần vuốt đổi đúng một ảnh, vuốt dọc đóng và giữ vị trí trang, kéo ngắn thì ảnh về chỗ cũ, chụm hai ngón không bị hiểu nhầm là vuốt. Các bài thử của P2 chạy lại đều đạt. Chờ thử trên iPhone và Android thật.

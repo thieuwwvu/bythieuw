@@ -281,7 +281,9 @@
     "viewer": {
       "close": "Close",
       "zoomIn": "Zoom in",
-      "zoomOut": "Zoom out"
+      "zoomOut": "Zoom out",
+      "previous": "Previous image",
+      "next": "Next image"
     }
   },
   "cases": {
