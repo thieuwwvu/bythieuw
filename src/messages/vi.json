@@ -281,7 +281,9 @@
     "viewer": {
       "close": "Đóng",
       "zoomIn": "Phóng to",
-      "zoomOut": "Thu nhỏ"
+      "zoomOut": "Thu nhỏ",
+      "previous": "Ảnh trước",
+      "next": "Ảnh sau"
     }
   },
   "cases": {

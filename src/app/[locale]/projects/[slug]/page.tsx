@@ -4,10 +4,10 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { ContactCta } from "@/components/contact-cta";
+import { ImageGallery } from "@/components/image-gallery";
 import { ProjectCover } from "@/components/project-cover";
 import { ProjectList } from "@/components/project-list";
 import { Section } from "@/components/section";
-import { ZoomableImage } from "@/components/zoomable-image";
 import { projectImage, projectImageSize, projects } from "@/config/projects";
 import { site } from "@/config/site";
 import { pageHref, projectHref, type Locale } from "@/i18n/routing";
@@ -61,6 +61,8 @@ export default async function CaseStudyPage(props: Props) {
     close: t("case.viewer.close"),
     zoomIn: t("case.viewer.zoomIn"),
     zoomOut: t("case.viewer.zoomOut"),
+    previous: t("case.viewer.previous"),
+    next: t("case.viewer.next"),
   };
   const meta = [
     ["group", project.group],
@@ -122,27 +124,17 @@ export default async function CaseStudyPage(props: Props) {
           <h2 className="mx-auto max-w-[760px] text-h2 font-semibold">
             {t(project.illustrations ? "case.illustrations" : "case.gallery")}
           </h2>
-          <div
+          <ImageGallery
+            images={project.gallery.map((name) => ({
+              src: projectImage(project, name),
+              alt: text(`images.${name}.alt`),
+              caption: text(`images.${name}.caption`),
+              ...projectImageSize(project, name),
+            }))}
+            labels={viewerLabels}
             className={`mt-6 grid items-start gap-y-6 ${project.illustrations ? "mx-auto max-w-[760px]" : "grid-cols-2 gap-x-4 sm:grid-cols-4 sm:gap-x-6"}`}
-          >
-            {project.gallery.map((name, index) => (
-              <figure
-                key={name}
-                className={index === 0 && !project.illustrations ? "col-span-2 sm:row-span-2" : undefined}
-              >
-                <ZoomableImage
-                  src={projectImage(project, name)}
-                  alt={text(`images.${name}.alt`)}
-                  {...projectImageSize(project, name)}
-                  caption={text(`images.${name}.caption`)}
-                  labels={viewerLabels}
-                />
-                <figcaption className="mt-2 text-caption text-secondary">
-                  {text(`images.${name}.caption`)}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+            firstClassName={project.illustrations ? undefined : "col-span-2 sm:row-span-2"}
+          />
         </section>
 
         <Block title={t("case.current")}>
