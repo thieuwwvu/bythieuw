@@ -236,3 +236,73 @@ Ngoài mục T2 và T3, không thấy trang nào tràn ngang ở bảy kích th�
 **Claude kiểm tra trong Phase 3:** 404 và từng URL trên Cloudflare thật, theme không nháy, chạy khi không có JavaScript, filter khi bấm Back, title và mô tả từng trang, noindex của bản xem thử, Lighthouse mobile từ 90, trình đọc màn hình, phóng to 400%, và trình duyệt Safari, Firefox.
 
 Nên dựng khung website và chạy thử trên Cloudflare đầu tiên, trước khi làm từng trang.
+
+---
+
+# Phase 2.7: Kết quả kiểm tra lại V0.8
+
+Ngày: 2027-01-02. Task ID: D-02. Đối tượng: DESIGN.md V0.8 (PR #5, commit `a88ea2c`) và prototype V0.8 do Owner gửi riêng.
+
+## A. Kết luận
+
+**Đủ điều kiện chuyển sang Phase 2.8 (Final Design Approval).** T1 đến T6 đều đạt. T7 đến T21 và D18 đến D20 cũng đạt. Không còn blocker về thiết kế. Các điểm ở mục D là điểm nhỏ, không cần thêm một vòng prototype.
+
+Chưa đủ điều kiện vào Phase 3. Xem mục E.
+
+**Cách kiểm tra:** Chromium với font thật Be Vietnam Pro và IBM Plex Mono.
+- Bố cục: 288 trạng thái (9 màn hình × 0/1/2/3 dự án × VI/EN × có/không ảnh × rút gọn/đầy đủ) ở 10 bề rộng: 320, 360, 390, 640, 700, 768, 800, 1023, 1024 và 1440px. Tổng cộng 2.880 lần đo, bản Light.
+- axe: một phần đại diện các trạng thái, ở 390 và 1440px, cả Light và Dark.
+- Thao tác: chuột, bàn phím, sao chép email thành công và thất bại, tắt JavaScript ở trang Home.
+
+**Chưa kiểm tra:** Cloudflare thật, Lighthouse, trình đọc màn hình, Safari, Firefox, điện thoại thật.
+
+## B. Mức A
+
+| # | Kết quả | Bằng chứng |
+|---|---|---|
+| T1 | Đạt | Hamburger và menu theme mở được bằng chuột và bàn phím. Đổi theme hoạt động. Sao chép email có phản hồi |
+| T2 | Đạt | Không tràn ngang trong 2.880 lần đo. Card đơn xếp dọc dưới 1024px |
+| T3 | Đạt | Sơ đồ nằm gọn trong khung ở mọi bề rộng. Nội dung là luồng đầu vào, AI hỗ trợ, người duyệt, kết quả |
+| T4 | Đạt | Ba card trên Home đến đúng nhóm ở Services, VI và EN. Tiêu đề không bị header che |
+| T5 | Đạt | About và Case Study đủ phần đã duyệt, có bản rút gọn. Card và hero có bản có ảnh và không ảnh. Có trường Công nghệ |
+| T6 | Đạt | Khi 0 dự án, About và cả hai loại 404 dẫn đến Services. Khi có dự án thì dẫn đến Projects |
+
+## C. Mức B và quyết định của Owner
+
+| Mục | Kết quả | Ghi chú |
+|---|---|---|
+| T7 | Đạt | Chỉ một menu mở, bấm ra ngoài và Escape đều đóng, Escape trả focus về nút. Xem N2 |
+| T8, T10 | Đạt | Link ngôn ngữ hiện ngôn ngữ đích. Footer có link ngôn ngữ và menu theme hoạt động |
+| T9 | Đạt | Thông báo lỗi dùng màu chữ chính, thành công dùng màu xanh |
+| T11, T13, T14 | Đạt | Không lặp dự án. Card giữ kích thước khi lọc. Card không ảnh bỏ hẳn khung hình |
+| T12 | Đạt | 404 song ngữ chỉ có wordmark và hai khối VI, EN |
+| T15 | Đạt | Không còn cỡ 10, 15, 19 và 30px |
+| T16 | Đạt | Hamburger dưới 768px, lưới đổi ở 640 và 1024px. Xem N1 |
+| T17, T20 | Đạt | axe không còn báo lỗi thứ tự heading. Skip link đã dịch. Nút email dùng icon thư |
+| T18, T19 | Đạt | Bỏ nhãn phụ ở Hero. Projects có câu giới thiệu riêng khi 0 dự án |
+| T21 | Đạt | README.md và DESIGN.md đều ghi V0.8 |
+| D18, D19, D20 | Đạt | Đúng theo Decision Log |
+| R18 | Còn chờ | Favicon 16px, làm đầu Phase 3 như đã thống nhất |
+
+axe chỉ còn báo trùng vùng banner. Nguyên nhân là thanh điều khiển của prototype cũng là một header, không phải lỗi thiết kế. axe không báo lỗi tương phản.
+
+## D. Điểm nhỏ, không chặn duyệt
+
+| # | Điểm | Đề xuất |
+|---|---|---|
+| N1 | Từ 640 đến 1023px, các khối ba mục (vấn đề, giải pháp, quy trình, cách tiếp cận) xếp 2 cột nên mục thứ ba đứng lẻ một hàng | Ba cột từ 768px, một cột dưới 768px. ChatGPT ghi một dòng vào DESIGN.md, Claude áp dụng khi viết code |
+| N2 | Dùng phím Tab đi hết menu thì menu vẫn mở và che nội dung phía sau | Đóng menu khi focus rời khỏi. Claude xử lý trong Phase 3 |
+| N3 | Dòng bản quyền ở footer lệch hàng với nút ngôn ngữ và theme | Căn giữa theo chiều dọc. Claude xử lý trong Phase 3 |
+| N4 | Chưa có bản vẽ About kèm ảnh chân dung | Bổ sung khi Owner chọn ảnh. Kích thước 3:4 đã có trong DESIGN.md |
+| N5 | Prototype: chọn 768px hoặc 1024px thì vùng hiển thị hụt 2px do viền, nên hiện bố cục của mức nhỏ hơn | Chỉ ảnh hưởng bản xem thử. Xem ở "Vừa khung" hoặc 1440px để thấy bố cục desktop |
+
+## E. Việc còn lại
+
+**Để đóng Phase 2.8:**
+1. Owner xem prototype V0.8 và duyệt cuối giao diện.
+2. ChatGPT cập nhật DS-06, DS-07, DS-08, D-02, D-04, D-05, thêm N1 vào DESIGN.md, rồi chuyển PR #5 khỏi trạng thái draft.
+3. Owner merge PR #5.
+
+**Để bắt đầu Phase 3, thêm một điều kiện:** Owner duyệt câu chữ tiếng Việt, có thể theo từng trang. Phần khung kỹ thuật (khởi tạo dự án, chạy thử trên Cloudflare) không chứa nội dung nên có thể làm trước, ngay sau khi Phase 2.8 đóng.
+
+Danh sách kiểm tra Phase 3 ở mục F của phần review V0.7 vẫn giữ nguyên.
