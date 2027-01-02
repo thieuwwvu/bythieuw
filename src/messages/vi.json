@@ -94,10 +94,89 @@
       "title": "Một cách tiếp cận thực tế với AI.",
       "body": "bythieuw là không gian phát triển, thử nghiệm và ứng dụng AI vào những bài toán công việc thực tế.",
       "link": "Tìm hiểu về bythieuw"
+    }
+  },
+  "contactCta": {
+    "title": "Cùng tìm lời giải cho công việc của bạn.",
+    "body": "Chia sẻ nhu cầu và cùng đánh giá giải pháp phù hợp với từng dự án."
+  },
+  "services": {
+    "title": "AI phù hợp với cách bạn làm việc.",
+    "lead": "Ba nhóm giải pháp tập trung vào những công việc cụ thể. Mỗi nhu cầu được xem xét riêng, từ vấn đề đến hướng triển khai.",
+    "discuss": "Trao đổi nhu cầu này",
+    "flow": {
+      "input": "Đầu vào",
+      "ai": "AI hỗ trợ",
+      "review": "Người duyệt",
+      "output": "Kết quả"
     },
-    "contact": {
-      "title": "Cùng tìm lời giải cho công việc của bạn.",
-      "body": "Chia sẻ nhu cầu và cùng đánh giá giải pháp phù hợp với từng dự án."
+    "groups": {
+      "content": {
+        "title": "Tự động hóa nội dung và truyền thông",
+        "body": "Hỗ trợ xây dựng quy trình làm nội dung, giảm thao tác lặp lại và tổ chức thông tin phản hồi.",
+        "scope": {
+          "first": "Lên ý tưởng và soạn nội dung",
+          "second": "Tổ chức lịch đăng và luồng phê duyệt",
+          "third": "Tổng hợp phản hồi và theo dõi chỉ số"
+        },
+        "flow": {
+          "input": "Ý tưởng hoặc tài liệu",
+          "ai": "Soạn và tổ chức nội dung",
+          "review": "Kiểm tra và xác nhận",
+          "output": "Nội dung đã duyệt"
+        }
+      },
+      "management": {
+        "title": "Công cụ quản lý kinh doanh",
+        "body": "Tổ chức dữ liệu và quy trình vận hành bằng công cụ số phù hợp với nhu cầu thực tế.",
+        "scope": {
+          "first": "Quản lý thông tin và công việc",
+          "second": "Theo dõi hoạt động và tổng hợp báo cáo",
+          "third": "Thiết kế luồng thao tác đơn giản"
+        },
+        "flow": {
+          "input": "Dữ liệu vận hành",
+          "ai": "Tổng hợp và phân loại",
+          "review": "Kiểm tra và xác nhận",
+          "output": "Báo cáo đã xác nhận"
+        }
+      },
+      "workflow": {
+        "title": "Tự động hóa quy trình công việc",
+        "body": "Kết nối các bước thủ công để AI hỗ trợ tìm kiếm, so sánh, tổng hợp và chuẩn bị tài liệu.",
+        "scope": {
+          "first": "Xác định công việc lặp lại",
+          "second": "Hỗ trợ xử lý và kiểm tra thông tin",
+          "third": "Giữ bước xác nhận của con người khi cần"
+        },
+        "flow": {
+          "input": "Tài liệu và yêu cầu",
+          "ai": "Tìm kiếm và so sánh",
+          "review": "Kiểm tra và xác nhận",
+          "output": "Tài liệu đã kiểm tra"
+        }
+      }
+    },
+    "process": {
+      "title": "Từ nhu cầu đến hướng triển khai",
+      "items": {
+        "intake": {
+          "title": "Tiếp nhận nhu cầu",
+          "body": "Lắng nghe công việc hiện tại, khó khăn và kết quả mong muốn."
+        },
+        "assessment": {
+          "title": "Đánh giá quy trình",
+          "body": "Xác định bước nào có thể cải thiện, điều kiện dữ liệu và giới hạn."
+        },
+        "proposal": {
+          "title": "Đề xuất hướng giải quyết",
+          "body": "Thống nhất phạm vi và cách tiếp cận phù hợp."
+        },
+        "delivery": {
+          "title": "Thực hiện và kiểm thử",
+          "body": "Xây dựng, thử nghiệm và điều chỉnh trong phạm vi đã thống nhất."
+        }
+      }
     }
   }
 }
