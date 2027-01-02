@@ -25,13 +25,8 @@ async function load({ params }: Props) {
   const t = await getTranslations({ locale });
   /** Câu chữ của dự án. check:export báo lỗi nếu thiếu khóa nào. */
   const text = (key: string) => t(`cases.${project.slug}.${key}` as `cases.${typeof project.slug}.title`);
-  /** Tách đoạn theo dòng trống. Chỉ solutionMore và results được phép thiếu. */
-  const optional = ["solutionMore", "results"];
-  const paragraphs = (key: string) =>
-    !optional.includes(key) || t.has(`cases.${project.slug}.${key}` as `cases.${typeof project.slug}.title`)
-      ? text(key).split("\n\n").map((body) => <p key={body}>{body}</p>)
-      : null;
-  return { locale, project, t, text, paragraphs };
+  const has = (key: string) => t.has(`cases.${project.slug}.${key}` as `cases.${typeof project.slug}.title`);
+  return { locale, project, t, text, has };
 }
 
 export async function generateMetadata(props: Props) {
@@ -54,8 +49,37 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+function Metrics({ keys, text }: { keys: readonly string[]; text: (key: string) => string }) {
+  return (
+    <figure className="my-2">
+      <table className="w-full border-y border-border text-left">
+        <thead className="text-caption">
+          <tr>
+            <th scope="col" className="py-3 pr-4 font-semibold">{text("metrics.label")}</th>
+            <th scope="col" className="py-3 text-right font-semibold">{text("metrics.value")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {keys.map((key) => (
+            <tr key={key} className="border-t border-border">
+              <th scope="row" className="py-3 pr-4 font-normal">{text(`metrics.rows.${key}.label`)}</th>
+              <td className="py-3 text-right font-semibold text-primary tabular-nums">
+                {text(`metrics.rows.${key}.value`)}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <figcaption className="mt-2 text-caption">{text("metrics.caption")}</figcaption>
+    </figure>
+  );
+}
+
+const textLink = "text-accent underline underline-offset-4 hover:text-accent-hover";
+
 export default async function CaseStudyPage(props: Props) {
-  const { locale, project, t, text, paragraphs } = await load(props);
+  const { locale, project, t, text, has } = await load(props);
+  const { article } = project;
   const related = projects.filter(({ slug }) => slug !== project.slug);
   const viewerLabels = {
     close: t("case.viewer.close"),
@@ -64,6 +88,31 @@ export default async function CaseStudyPage(props: Props) {
     previous: t("case.viewer.previous"),
     next: t("case.viewer.next"),
   };
+  const images = project.gallery.map((name) => ({
+    src: projectImage(project, name),
+    alt: text(`images.${name}.alt`),
+    caption: text(`images.${name}.caption`),
+    ...projectImageSize(project, name),
+  }));
+  /** Tách đoạn theo dòng trống. Chỉ solutionMore và results được phép thiếu. Đoạn [tên] là ảnh hoặc bảng. */
+  const optional = ["solutionMore", "results"];
+  const paragraphs = (key: string) =>
+    optional.includes(key) && !has(key)
+      ? null
+      : text(key).split("\n\n").map((body) => {
+          const name = article && /^\[(\w+)\]$/.exec(body)?.[1];
+          if (!name) return <p key={body}>{body}</p>;
+          if (name === "metrics") return <Metrics key={body} keys={article.metrics} text={text} />;
+          return (
+            <ImageGallery
+              key={body}
+              images={images}
+              only={projectImage(project, name)}
+              labels={viewerLabels}
+              className="my-2"
+            />
+          );
+        });
   const meta = [
     ["group", project.group],
     ["classification", project.classification],
@@ -101,47 +150,58 @@ export default async function CaseStudyPage(props: Props) {
       </section>
 
       <article className="container-page border-b border-border pt-7 pb-7 md:pt-12 md:pb-16">
+        {article && (
+          <div className="mx-auto grid max-w-[760px] gap-4 pb-9 text-secondary md:pb-12">{paragraphs("intro")}</div>
+        )}
         <Block title={t("case.problem")}>
           {paragraphs("problem")}
         </Block>
         <Block title={t("case.approach")}>
           {paragraphs("approach")}
         </Block>
-        <Block title={t("case.solution")}>
-          <p>{text("solution")}</p>
-          <dl className="grid gap-x-(--gutter) sm:grid-cols-2">
-            {project.features.map((key) => (
-              <div key={key} className="border-t border-border py-4">
-                <dt className="font-semibold text-primary">{text(`features.${key}.title`)}</dt>
-                <dd className="mt-1">{text(`features.${key}.body`)}</dd>
-              </div>
+        {article ? (
+          <Block title={text("solutionTitle")}>
+            {article.stages.map((key) => (
+              <section key={key} className="grid gap-4 pt-4">
+                <h3 className="text-h3 font-semibold text-primary">{text(`stages.${key}.title`)}</h3>
+                {paragraphs(`stages.${key}.body`)}
+              </section>
             ))}
-          </dl>
-          {paragraphs("solutionMore")}
-        </Block>
+          </Block>
+        ) : (
+          <>
+            <Block title={t("case.solution")}>
+              <p>{text("solution")}</p>
+              <dl className="grid gap-x-(--gutter) sm:grid-cols-2">
+                {project.features.map((key) => (
+                  <div key={key} className="border-t border-border py-4">
+                    <dt className="font-semibold text-primary">{text(`features.${key}.title`)}</dt>
+                    <dd className="mt-1">{text(`features.${key}.body`)}</dd>
+                  </div>
+                ))}
+              </dl>
+              {paragraphs("solutionMore")}
+            </Block>
 
-        <section className="mx-auto max-w-[960px] pb-9 md:pb-12">
-          <h2 className="mx-auto max-w-[760px] text-h2 font-semibold">
-            {t(project.illustrations ? "case.illustrations" : "case.gallery")}
-          </h2>
-          <ImageGallery
-            images={project.gallery.map((name) => ({
-              src: projectImage(project, name),
-              alt: text(`images.${name}.alt`),
-              caption: text(`images.${name}.caption`),
-              ...projectImageSize(project, name),
-            }))}
-            labels={viewerLabels}
-            className={`mt-6 grid items-start gap-y-6 ${project.illustrations ? "mx-auto max-w-[760px]" : "grid-cols-2 gap-x-4 sm:grid-cols-4 sm:gap-x-6"}`}
-            firstClassName={project.illustrations ? undefined : "col-span-2 sm:row-span-2"}
-          />
-        </section>
+            <section className="mx-auto max-w-[960px] pb-9 md:pb-12">
+              <h2 className="mx-auto max-w-[760px] text-h2 font-semibold">
+                {t(project.illustrations ? "case.illustrations" : "case.gallery")}
+              </h2>
+              <ImageGallery
+                images={images}
+                labels={viewerLabels}
+                className={`mt-6 grid items-start gap-y-6 ${project.illustrations ? "mx-auto max-w-[760px]" : "grid-cols-2 gap-x-4 sm:grid-cols-4 sm:gap-x-6"}`}
+                firstClassName={project.illustrations ? undefined : "col-span-2 sm:row-span-2"}
+              />
+            </section>
+          </>
+        )}
 
-        <Block title={t("case.current")}>
+        <Block title={article ? text("currentTitle") : t("case.current")}>
           {paragraphs("current")}
           {project.limits.length > 0 && (
             <>
-              <p>{text("limitsLead")}</p>
+              {!article && <p>{text("limitsLead")}</p>}
               <ul className="grid list-disc gap-2 pl-5 marker:text-accent">
                 {project.limits.map((key) => (
                   <li key={key}>{text(`limits.${key}`)}</li>
@@ -153,7 +213,24 @@ export default async function CaseStudyPage(props: Props) {
         </Block>
         <Block title={t("case.next")}>
           {paragraphs("next")}
+          {article && (
+            <p>
+              <a href={article.link} className={`inline-flex min-h-11 items-center ${textLink}`}>{text("link")}</a>
+            </p>
+          )}
         </Block>
+        {article && (
+          <Block title={text("referencesTitle")}>
+            <p>{text("referencesNote")}</p>
+            <ul className="grid list-disc gap-2 pl-5 marker:text-accent">
+              {Object.entries(article.references).map(([key, href]) => (
+                <li key={key}>
+                  <a href={href} className={textLink}>{text(`references.${key}.label`)}</a>.
+                </li>
+              ))}
+            </ul>
+          </Block>
+        )}
       </article>
 
       {related.length > 0 && (

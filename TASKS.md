@@ -238,7 +238,7 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 | Lighthouse mobile, bản build trên máy | 16 trang, gồm cả P1: Performance 90 đến 99, Accessibility, Best Practices và SEO 100 | Đạt, không phải số đo trên website thật |
 | bythieuw.com, đọc qua công cụ tải trang | Sitemap đúng 16 URL; `www` và địa chỉ cũ dẫn về đúng trang trên tên miền mới | Đạt, chưa đọc được mã HTTP chính xác |
 | bythieuw.com | Mã HTTP 404 chính xác, header noindex của bản xem thử, Lighthouse trên website thật | Chưa kiểm tra được từ môi trường làm việc |
-| iPhone (Safari), VoiceOver | Website trước khi có trình xem: Owner báo đạt | Trình xem: Owner thử bản đầu, cần thêm thao tác vuốt (mục dưới). Bản mới chờ thử |
+| iPhone (Safari), VoiceOver | Website trước khi có trình xem: Owner báo đạt | Trình xem có thao tác vuốt: Owner báo đạt trên iPhone. VoiceOver với trình xem chờ thử |
 | Android Chrome, Firefox, Safari trên máy tính | | Chờ thử, chưa có thiết bị |
 
 - Đổi ngôn ngữ ở trang Projects làm bộ lọc về Tất cả. DESIGN.md chỉ yêu cầu Back khôi phục bộ lọc và đổi ngôn ngữ giữ đúng trang, cả hai đều đạt, nên đây không phải lỗi.
@@ -258,4 +258,12 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 - Theo góp ý của Owner: vuốt lên hoặc xuống để đóng, vuốt trái hoặc phải để chuyển ảnh. Máy tính có hai nút mũi tên và phím mũi tên. Owner đã duyệt nhãn Ảnh trước, Ảnh sau.
 - Khi ảnh đang phóng to, vuốt là để xem phần còn lại của ảnh. Kéo đến mép trên hoặc mép dưới rồi thì vuốt tiếp sẽ đóng.
 - Bản đầu dùng pointer events, Owner báo vuốt dọc chưa đóng được. Đã đổi sang touch events và chặn cuộn từ lần di chuyển đầu tiên, vì Safari có thể giữ thao tác để cuộn trang. Chưa có Safari để tự xác nhận.
-- Chromium, cảm ứng mô phỏng ở 320, 390 và 768px: mỗi lần vuốt đổi đúng một ảnh, vuốt dọc đóng và giữ vị trí trang, kéo ngắn thì ảnh về chỗ cũ, chụm hai ngón không bị hiểu nhầm là vuốt. Các bài thử của P2 chạy lại đều đạt. Chờ thử trên iPhone và Android thật.
+- Chromium, cảm ứng mô phỏng ở 320, 390 và 768px: mỗi lần vuốt đổi đúng một ảnh, vuốt dọc đóng và giữ vị trí trang, kéo ngắn thì ảnh về chỗ cũ, chụm hai ngón không bị hiểu nhầm là vuốt. Các bài thử của P2 chạy lại đều đạt. Owner đã thử trên iPhone và báo đạt. Chờ thử trên Android thật.
+
+### 2027-01-02, Claude → ChatGPT / Owner: case study AI Content Automation
+
+- Owner đã duyệt câu chữ VI, EN và 9 ảnh theo bản bàn giao của ChatGPT, bỏ một dòng tài liệu tham khảo về tuổi dùng Claude. Câu chữ còn lại giữ nguyên văn, chỉ bỏ in đậm ở một cụm từ.
+- Dùng lại template case study và design tokens hiện có. Thêm lựa chọn `article` trong `src/config/projects.ts` cho bài dài: giai đoạn đánh số, ảnh nằm giữa bài, bảng số liệu, link kênh và tài liệu tham khảo. Ba case study cũ không đổi.
+- Ảnh trong bài vẫn mở trình xem chung, vuốt qua được cả 9 ảnh. Ảnh chuyển sang WebP, không có metadata.
+- Home: dự án này đứng thứ hai nên hai dự án Business ở Dự án nổi bật, hai dự án AI Lab ở khối AI Lab, không lặp (T11). Services: nhóm nội dung và truyền thông có link đến case study.
+- Trạng thái là Testing. Chỉ đổi khi Owner quyết định.

@@ -131,13 +131,15 @@ Một dự án có thể có nhiều Classification nếu đáp ứng đúng đ�
 
 | # | Dự án | Classification | Project Status | Publication Status | Nhóm |
 |---|---|---|---|---|---|
-| 1 | AI Content Automation | AI-enabled Workflow | Testing | Pending Approval | Business |
+| 1 | AI Content Automation | AI-enabled Workflow | Testing | Approved for Publication | Business |
 | 2 | Restaurant Management (Buffet Xiên Anh Béo) | AI-built | Testing | Approved for Publication | Business |
 | 3 | AI Procurement Assistant | AI-enabled Workflow | Building | Pending Approval | Business |
 | 4 | iPhone Vocabulary Widget (thuộc Personal AI Widgets) | AI-built | Live (Personal Use) | Approved for Publication | AI Lab |
 | 5 | Building bythieuw | AI-built | Live | Approved for Publication | AI Lab |
 
 Owner cho phép công khai tên và logo Buffet Xiên Anh Béo (2027-01-02, trước đó tài liệu ghi là Quán Xiên Bẩn). Không công khai doanh thu, giá nhập hàng, số điện thoại và địa chỉ của quán. Ảnh Báo cáo dùng số liệu mẫu và có chú thích.
+
+Với AI Content Automation, Owner cho phép công khai tên kênh Hóa Ra Là Vậy, số liệu kèm phạm vi và ngày đo, và 9 ảnh đã xử lý (2027-01-02). Không công khai link Shopee, phần quản trị kênh, ảnh gốc và tên preset giọng đọc. Quyền công khai chỉ áp dụng cho nội dung case study về quy trình sản xuất video.
 
 Với Personal AI Widgets, Owner chỉ cho phép công khai widget học tiếng Anh và hình minh họa không chứa dữ liệu cá nhân nhạy cảm (2027-01-02). Mọi nội dung khác của dự án này vẫn là Pending Approval.
 
@@ -408,7 +410,7 @@ Không cần hoàn thiện toàn bộ nội dung case study trước khi bắt �
 
 1. Tên thật và ảnh cá nhân mà Owner chọn để hiển thị.
 2. Restaurant Management: tính năng, và phần mềm có chức năng AI hay không.
-3. AI Content Automation: nền tảng đang dùng, chủ đề, link công khai, bước nào có người duyệt.
+3. AI Content Automation: đã có case study về quy trình sản xuất video. Còn thiếu ảnh YouTube Analytics và tên giọng đọc nếu muốn bổ sung.
 4. AI Procurement Assistant: là ứng dụng riêng hay quy trình dùng công cụ có sẵn, và tình huống giả lập muốn minh họa.
 5. Personal AI Widgets: đã có case study iPhone Vocabulary Widget, dùng hình minh họa. Chưa có ảnh chụp thực tế.
 

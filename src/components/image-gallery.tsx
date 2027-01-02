@@ -32,11 +32,14 @@ export function ImageGallery({
   labels,
   className,
   firstClassName,
+  only,
 }: {
   images: GalleryImage[];
   labels: Labels;
   className: string;
   firstClassName?: string;
+  /** Chỉ hiện ảnh này ngay trong bài viết. Trình xem vẫn vuốt qua được mọi ảnh. */
+  only?: string;
 }) {
   const [opened, setOpened] = useState<number | null>(null);
   const opener = useRef<HTMLAnchorElement>(null);
@@ -61,7 +64,7 @@ export function ImageGallery({
 
   return (
     <div className={className}>
-      {images.map(({ caption, ...image }, index) => (
+      {images.map(({ caption, ...image }, index) => (only === undefined || image.src === only) && (
         <figure key={image.src} className={index === 0 ? firstClassName : undefined}>
           <a
             href={image.src}
