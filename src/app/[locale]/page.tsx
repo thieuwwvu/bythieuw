@@ -10,6 +10,7 @@ import { serviceGroups } from "@/components/service-groups";
 import { StepItem } from "@/components/step-item";
 import { featuredProjects, labPreviewProjects } from "@/config/projects";
 import { pageHref, type Locale } from "@/i18n/routing";
+import { keepPhrases } from "@/lib/keep-phrases";
 import { pageMetadata } from "@/lib/metadata";
 
 const flow = [
@@ -35,7 +36,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <section className="border-b border-border py-13 sm:py-16 lg:py-24">
         <div className="container-page grid gap-7 md:gap-10 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:items-end lg:gap-16">
           <div>
-            <h1 className="max-w-[870px] text-display font-bold">{t("brand.message")}</h1>
+            <h1 className="max-w-[870px] text-display font-bold">{keepPhrases(t("brand.message"))}</h1>
             <p className="mt-4.5 max-w-[680px] text-lead text-secondary md:mt-6">
               {t("home.lead")}
             </p>
@@ -70,7 +71,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <ThreeColumns>
           {problems.map((key) => (
             <article key={key} className="border-t border-border pt-5">
-              <h3 className="text-h3 font-semibold">{t(`home.problems.items.${key}.title`)}</h3>
+              <h3 className="text-h3 font-semibold">
+                {keepPhrases(t(`home.problems.items.${key}.title`))}
+              </h3>
               <p className="mt-2 text-secondary">{t(`home.problems.items.${key}.body`)}</p>
             </article>
           ))}
@@ -112,7 +115,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       <section className="border-b border-border py-(--section)">
         <div className="container-page grid gap-6 sm:grid-cols-2 sm:gap-10">
-          <h2 className="text-h2 font-semibold">{t("home.about.title")}</h2>
+          <h2 className="text-h2 font-semibold">{keepPhrases(t("home.about.title"))}</h2>
           <div className="text-lead text-secondary">
             <p>{t("home.about.body")}</p>
             <p className="mt-4">

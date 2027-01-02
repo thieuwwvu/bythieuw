@@ -51,8 +51,16 @@ export function ThemeMenu({
 
   return (
     <DisclosureMenu
-      label={labels.label}
-      icon={<Monitor aria-hidden="true" size={20} strokeWidth={1.8} />}
+      label={`${labels.label}: ${labels[current]}`}
+      icon={options.map(({ value, Icon }) => (
+        <Icon
+          key={value}
+          aria-hidden="true"
+          size={20}
+          strokeWidth={1.8}
+          className={`theme-icon theme-icon-${value}`}
+        />
+      ))}
       className="requires-js"
       popoverClassName={placement === "below" ? "top-13" : "bottom-13"}
     >
@@ -65,13 +73,16 @@ export function ThemeMenu({
             writeStorage(storageKeys.theme, value === "system" ? null : value);
             applyTheme(value);
           }}
-          className="flex min-h-11 w-full items-center gap-2.5 rounded-[6px] px-3 text-left text-small hover:bg-muted"
+          className="flex min-h-11 w-full items-center gap-2.5 rounded-[6px] px-3 text-left text-small whitespace-nowrap hover:bg-muted"
         >
           <Icon aria-hidden="true" size={20} strokeWidth={1.8} />
           {labels[value]}
-          {current === value && (
-            <Check aria-hidden="true" size={16} className="ml-auto text-accent" />
-          )}
+          {/* Luôn giữ chỗ cho dấu chọn để menu không đổi chiều rộng. */}
+          <Check
+            aria-hidden="true"
+            size={16}
+            className={`ml-auto shrink-0 text-accent ${current === value ? "" : "invisible"}`}
+          />
         </button>
       ))}
     </DisclosureMenu>
