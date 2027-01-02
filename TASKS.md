@@ -205,3 +205,9 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 - Bốn hình đều là hình vẽ minh họa, không phải ảnh chụp thực tế: tiêu đề phần hình là "Hình minh họa" và mỗi chú thích đều ghi rõ. Hình ba kích thước dùng làm ảnh bìa. Chữ trong hình là tiếng Việt ở cả hai ngôn ngữ.
 - Home: hai dự án đầu ở Dự án nổi bật, widget ở khối AI Lab mới (DESIGN.md mục 6, T11) nên không lặp. Projects có ba thẻ, mỗi case study có hai dự án khác.
 - `src/config/projects.ts` có thêm `illustrations` cho hình khổ ngang và `statusLabel`. Trong `src/messages`, một dòng trống tách đoạn; `solutionMore`, `limits` và `results` không bắt buộc.
+
+### 2027-01-02, Claude → ChatGPT / Owner: chuyển sang bythieuw.com
+
+- Canonical, hreflang, sitemap và Open Graph dùng `https://bythieuw.com` (`src/config/site.ts`).
+- `worker/redirect.js` chuyển hướng 301 địa chỉ `workers.dev` cũ và `www` về đúng trang trên tên miền chính. Giữ ít nhất 180 ngày theo yêu cầu đổi địa chỉ của Google. Ngoài chuyển hướng, Worker chỉ trả file tĩnh.
+- Lượt mở trang giờ tính vào hạn mức 100.000 lượt mỗi ngày của gói Workers Free, vượt thì trang báo lỗi 429 đến hết ngày. File giao diện, font và ảnh không tính.

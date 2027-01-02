@@ -4,7 +4,7 @@
 
 Website thương hiệu cá nhân kết hợp AI Lab: biến AI thành giải pháp thực tế cho công việc và kinh doanh.
 
-**Trạng thái:** V1 đã công bố tại https://bythieuw.vthieu2204.workers.dev. Case study đã công khai: Buffet Xiên Anh Béo.
+**Trạng thái:** V1 đã công bố tại https://bythieuw.com. Case study đã công khai: Buffet Xiên Anh Béo.
 
 ## Tài liệu
 
