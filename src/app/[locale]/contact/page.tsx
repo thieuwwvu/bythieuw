@@ -24,7 +24,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
     <>
       <PageHero title={t("title")} lead={t("lead")} />
 
-      <div className="container-page grid gap-6 pb-(--section) sm:grid-cols-2">
+      <div className="container-page grid gap-6 pb-16 sm:grid-cols-2">
         <article className={cardClass}>
           <Mail aria-hidden="true" size={24} strokeWidth={1.8} className="text-accent" />
           <h2 className="text-h3 font-semibold">Email</h2>
@@ -56,7 +56,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
         </article>
       </div>
 
-      <section className="border-t border-border pt-15 pb-20">
+      <section className="border-t border-border pt-16 pb-20">
         <div className="container-page">
           <h2 className="text-h2 font-semibold">{t("topics.title")}</h2>
           <ul className="mt-6 grid list-disc gap-2.5 pl-5.5 text-secondary">

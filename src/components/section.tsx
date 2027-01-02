@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { keepPhrases } from "@/lib/keep-phrases";
 
 /** Một khối nội dung của trang: tiêu đề h2, câu dẫn nếu có, rồi đến nội dung. */
 export function Section({
@@ -13,7 +14,7 @@ export function Section({
   return (
     <section className="border-b border-border py-(--section)">
       <div className="container-page">
-        <h2 className="text-h2 font-semibold">{title}</h2>
+        <h2 className="text-h2 font-semibold">{keepPhrases(title)}</h2>
         {lead && <p className="mt-3 max-w-[680px] text-secondary">{lead}</p>}
         <div className="mt-6 md:mt-8">{children}</div>
       </div>

@@ -27,7 +27,8 @@ export default async function ProjectsPage({ params }: PageProps<"/[locale]/proj
     <>
       <PageHero title={t("projects.title")} lead={t("projects.lead")} />
 
-      <section className="container-page pt-4 pb-(--section)">
+      {/* Cộng với khoảng đệm của ContactCta bằng một nhịp section. */}
+      <section className="container-page pt-4 pb-2 lg:pb-8">
         <h2 className="sr-only">{t("projects.list")}</h2>
         {filterable ? (
           <ProjectFilter
