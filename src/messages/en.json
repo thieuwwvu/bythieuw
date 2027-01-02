@@ -25,9 +25,79 @@
     "connect": "Connect"
   },
   "cta": {
-    "exploreServices": "Explore solutions"
+    "exploreServices": "Explore solutions",
+    "viewDetails": "View details"
   },
   "notFound": {
     "title": "Page not found"
+  },
+  "home": {
+    "lead": "Bring AI into everyday work for small businesses — from content and operations to recurring workflows.",
+    "flow": {
+      "problem": "Problem",
+      "process": "Process",
+      "solution": "Solution"
+    },
+    "problems": {
+      "title": "Work that could work better",
+      "items": {
+        "content": {
+          "title": "Time-consuming content",
+          "body": "Planning, creating content and tracking feedback."
+        },
+        "operations": {
+          "title": "Manual operations",
+          "body": "Managing information and tasks across tools."
+        },
+        "repetition": {
+          "title": "Recurring workflows",
+          "body": "Searching, summarizing, checking and preparing documents."
+        }
+      }
+    },
+    "services": {
+      "title": "Solutions",
+      "lead": "Start with a specific problem and choose technology that fits the way you work.",
+      "items": {
+        "content": {
+          "title": "AI Content & Marketing Automation",
+          "body": "Automate steps in content creation, publishing and performance tracking."
+        },
+        "management": {
+          "title": "Business Management Tools",
+          "body": "Digital tools to manage, track and organize business operations."
+        },
+        "workflow": {
+          "title": "AI Workflow Automation",
+          "body": "Connect workflow steps and support information processing."
+        }
+      }
+    },
+    "process": {
+      "title": "How we work",
+      "items": {
+        "intake": {
+          "title": "Understand your needs",
+          "body": "Understand your current process and the outcomes you want."
+        },
+        "proposal": {
+          "title": "Assess and propose",
+          "body": "Identify automation opportunities and a suitable approach."
+        },
+        "delivery": {
+          "title": "Build and test",
+          "body": "Build, test and refine within the agreed scope."
+        }
+      }
+    },
+    "about": {
+      "title": "A practical approach to AI.",
+      "body": "bythieuw is a space for building, exploring and applying AI to real-world work.",
+      "link": "Learn about bythieuw"
+    },
+    "contact": {
+      "title": "Let’s find a solution for your work.",
+      "body": "Share your needs and explore an approach suited to your project."
+    }
   }
 }

@@ -48,8 +48,8 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 | M-01 | Khung website: static export, VI/EN, theme, header, footer, ba trang 404, favicon (R18), CI | Claude | Done | Lint, TypeScript, build đạt; chạy đúng trên bản mô phỏng Cloudflare; chỉ chứa chữ đã có trong tài liệu được duyệt |
 | M-02 | Kết nối Cloudflare Workers với GitHub | Project Owner | Done | Làm theo Phần C của SETUP.md, có địa chỉ `workers.dev` |
 | M-03 | Kiểm tra bản chạy thật: từng URL, HTTP 404, noindex, Preview, rollback, Lighthouse | Claude | In Progress | Kết quả ghi vào Handover Notes, địa chỉ thật được điền vào `src/config/site.ts` |
-| M-04 | Duyệt câu chữ tiếng Việt theo từng trang, bắt đầu từ Home | Project Owner | Ready | Mỗi trang được duyệt trước khi đưa vào repository |
-| M-05 | Dựng năm trang chính theo DESIGN.md | Claude | Blocked | Chờ M-04, làm lần lượt từng trang |
+| M-04 | Duyệt câu chữ tiếng Việt theo từng trang, bắt đầu từ Home | Project Owner | In Progress | Mỗi trang được duyệt trước khi đưa vào repository. Home tiếng Việt: đã duyệt 2027-01-02 |
+| M-05 | Dựng năm trang chính theo DESIGN.md | Claude | In Progress | Làm lần lượt từng trang sau khi chữ được duyệt (M-04). Home: In Review |
 
 ## Handover Notes
 
@@ -127,3 +127,11 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 - Quyết định kỹ thuật: TypeScript 6.0 và ESLint 9, vì bộ kiểm tra của Next.js chưa hỗ trợ TypeScript 7 và ESLint 10. 404 chung dùng tính năng `globalNotFound`, Next.js còn ghi là experimental. Chưa thêm route case study (R1).
 - Mọi trang đang là noindex. Khi công bố V1, đổi `indexable` trong `src/config/site.ts`.
 - Chưa kiểm tra: Cloudflare thật, Safari, Firefox, điện thoại thật, trình đọc màn hình.
+
+### 2027-01-02, Claude → ChatGPT / Owner: kiểm tra Cloudflare và trang Home (M-03, M-05)
+
+- Website chạy trên Cloudflare, tự deploy khi merge, mỗi PR có link xem thử. PageSpeed Insights mobile của `/vi` bản khung: Performance, Accessibility, Best Practices đều 100. SEO 66, lỗi duy nhất là trang đang cố ý chặn lập chỉ mục (P05).
+- Home gồm Hero, vấn đề, ba nhóm giải pháp, quy trình ba bước, giới thiệu và CTA. Dự án nổi bật và AI Lab preview chưa có vì chưa có dự án được duyệt (D15).
+- Câu chữ tiếng Việt lấy nguyên văn từ prototype V0.8, Owner đã duyệt. Bản tiếng Anh cũng từ prototype, **chờ Owner duyệt trước khi launch**.
+- Link "Xem chi tiết" trỏ đến `/services#content`, `#management`, `#workflow`. Ba mục này có khi dựng trang Services.
+- M-03 còn lại: thử rollback, kiểm tra Safari, Firefox và điện thoại thật.
