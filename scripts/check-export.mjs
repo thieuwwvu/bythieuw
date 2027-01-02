@@ -13,6 +13,17 @@ const read = (file) => {
 };
 const tag = (html, pattern) => html.match(pattern)?.[1] ?? "";
 
+/** Mỗi trang phải có ảnh xem trước riêng khi chia sẻ link, PNG 1200x630. */
+const checkShareImage = (html, path) => {
+  const url = tag(html, /<meta property="og:image" content="([^"]+)"/);
+  const file = url && `out${new URL(url).pathname}`;
+  if (!file || !existsSync(file)) return check(false, `${path}: thiếu ảnh xem trước khi chia sẻ link`);
+  const png = readFileSync(file);
+  check(png.toString("latin1", 1, 4) === "PNG" && png.readUInt32BE(16) === 1200 && png.readUInt32BE(20) === 630, `${path}: ảnh xem trước phải là PNG 1200x630`);
+  return file;
+};
+const shareImages = new Set();
+
 const indexable = /indexable: true/.test(readFileSync("src/config/site.ts", "utf8"));
 const sitemap = read("sitemap.xml");
 
@@ -37,6 +48,9 @@ for (const locale of locales) {
     for (const lang of [...locales, "x-default"])
       check(html.includes(`hrefLang="${lang}" href=`), `${path}: thiếu hreflang ${lang}`);
     check(/name="robots" content="noindex/.test(html) !== indexable, `${path}: sai noindex`);
+    const image = checkShareImage(html, path);
+    check(!shareImages.has(image), `${path}: trùng ảnh xem trước với trang khác`);
+    shareImages.add(image);
     check(sitemap.includes(`${path}</loc>`) === indexable, `${path}: sai sitemap`);
   }
 }
@@ -44,7 +58,7 @@ for (const locale of locales) {
 for (const file of ["404.html", "vi/404.html", "en/404.html"])
   check(/name="robots" content="noindex/.test(read(file)), `${file}: phải là noindex`);
 check(!sitemap.includes("404"), "sitemap không được chứa trang 404");
-read("index.html");
+checkShareImage(read("index.html"), "/");
 read("robots.txt");
 
 if (errors.length) {

@@ -217,3 +217,12 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 - Owner chọn Cloudflare Web Analytics. Công cụ đã có số liệu của `bythieuw.com` trên dashboard, không cần thêm mã vào website.
 - Giới hạn: không đếm được lượt bấm email và Facebook. Dữ liệu cũ hơn 7 ngày chỉ giữ khoảng 10% mẫu. Nếu sau này cần đếm lượt bấm, xem lại Umami Cloud hoặc GoatCounter.
 - Case study website bythieuw: sửa câu ở phần kết quả, VI và EN, Owner đã duyệt.
+
+### 2027-01-02, Claude → ChatGPT / Owner: ảnh xem trước khi dán link
+
+- Owner yêu cầu: mỗi trang có ảnh xem trước riêng khi dán link lên Facebook, Zalo..., và là mặc định cho mọi trang, dự án về sau.
+- `src/app/og/[locale]/[file]/route.tsx` tạo ảnh PNG 1200x630 lúc build, VI và EN, chỉ từ câu chữ và ảnh đã duyệt. Dự án mới có ảnh ngay khi thêm vào `src/config/projects.ts`. `check:export` báo lỗi nếu trang nào thiếu ảnh.
+- Dự án có ảnh chụp điện thoại thì dùng ảnh bìa đầu tiên. Dự án chỉ có hình minh họa (`illustrations`) thì ảnh chỉ có chữ.
+- Địa chỉ gốc `bythieuw.com` chỉ chuyển trang bằng script nên trước đây không có thẻ xem trước. Giờ dùng tiêu đề, mô tả và ảnh của trang chủ tiếng Việt.
+- Không thêm thư viện: dùng `next/og` và `sharp` đi kèm Next.js. `src/assets/og` là bản ttf của Be Vietnam Pro, vì bộ tạo ảnh không đọc được woff2.
+- Chưa thử: thẻ hiện thật trên Facebook và Zalo, chỉ kiểm tra được sau khi lên website.
