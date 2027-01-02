@@ -41,6 +41,7 @@ export async function generateMetadata(props: Props) {
     title: `${text("title")} — ${site.name}`,
     description: text("summary"),
     href: (target) => projectHref(target, project.slug),
+    image: project.slug,
   });
 }
 

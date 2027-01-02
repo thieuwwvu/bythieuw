@@ -243,3 +243,12 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 
 - Đổi ngôn ngữ ở trang Projects làm bộ lọc về Tất cả. DESIGN.md chỉ yêu cầu Back khôi phục bộ lọc và đổi ngôn ngữ giữ đúng trang, cả hai đều đạt, nên đây không phải lỗi.
 - Đây không phải chứng nhận WCAG toàn bộ.
+
+### 2027-01-02, Claude → ChatGPT / Owner: ảnh xem trước khi dán link
+
+- Owner yêu cầu: mỗi trang có ảnh xem trước riêng khi dán link lên Facebook, Zalo..., và là mặc định cho mọi trang, dự án về sau.
+- `src/app/og/[locale]/[file]/route.tsx` tạo ảnh PNG 1200x630 lúc build, VI và EN, chỉ từ câu chữ và ảnh đã duyệt. Dự án mới có ảnh ngay khi thêm vào `src/config/projects.ts`. `check:export` báo lỗi nếu trang nào thiếu ảnh.
+- Dự án có ảnh chụp điện thoại thì dùng ảnh bìa đầu tiên. Dự án chỉ có hình minh họa (`illustrations`) thì ảnh chỉ có chữ.
+- Địa chỉ gốc `bythieuw.com` chỉ chuyển trang bằng script nên trước đây không có thẻ xem trước. Giờ dùng tiêu đề, mô tả và ảnh của trang chủ tiếng Việt.
+- Không thêm thư viện: dùng `next/og` và `sharp` đi kèm Next.js. `src/assets/og` là bản ttf của Be Vietnam Pro, vì bộ tạo ảnh không đọc được woff2.
+- Chưa thử: thẻ hiện thật trên Facebook và Zalo, chỉ kiểm tra được sau khi lên website.
