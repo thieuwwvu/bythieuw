@@ -218,6 +218,13 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 - Giới hạn: không đếm được lượt bấm email và Facebook. Dữ liệu cũ hơn 7 ngày chỉ giữ khoảng 10% mẫu. Nếu sau này cần đếm lượt bấm, xem lại Umami Cloud hoặc GoatCounter.
 - Case study website bythieuw: sửa câu ở phần kết quả, VI và EN, Owner đã duyệt.
 
+### 2027-01-02, Claude → ChatGPT / Owner: tinh chỉnh giao diện (Issue #27, P1)
+
+- Tiêu đề h1 đến h3 chia đều các dòng (`text-wrap: balance`). `src/lib/keep-phrases.ts` giữ các cụm như "vấn đề", "giải pháp" trên cùng một dòng, không đổi câu chữ. Có tiêu đề mới thì thêm cụm vào danh sách đó.
+- Khoảng cách: chỉ sửa hai chỗ bị cộng dồn, giữa thẻ liên hệ và phần gợi ý ở Contact, giữa danh sách dự án và khối liên hệ ở Projects. Các trang khác giữ nguyên.
+- Nút giao diện ở header và footer hiện Sun, Moon hoặc Monitor theo lựa chọn, không nháy khi tải trang. Menu không còn xuống dòng ở "Theo hệ thống".
+- Còn lại: ở vài chiều rộng, tiêu đề có từ dài vẫn có dòng cuối một từ, ví dụ "AI Workflow / Automation", vì không đủ chỗ.
+
 ### 2027-01-02, Claude → ChatGPT / Owner: phóng to ảnh case study và hậu kiểm (Issue #27, P2)
 
 - Ảnh chi tiết trong ba case study bấm vào thì mở trình xem toàn màn hình (`src/components/zoomable-image.tsx`), dùng `<dialog>` của trình duyệt, không thêm thư viện. Có nút Phóng to/Thu nhỏ và Đóng, phím Escape, giữ chú thích và alt. Không có JavaScript thì mở thẳng file ảnh. Ảnh bìa và thẻ dự án không đổi.
@@ -228,7 +235,7 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 | Chromium, mô phỏng Cloudflare trên máy | Trình xem: 3 case study ở 320, 390, 768, 1024, 1440px, chia đều VI/EN và sáng/tối; chạm, chuột, bàn phím, giữ focus, trả focus, giữ vị trí cuộn, axe trong trình xem | Đạt |
 | Chromium, mô phỏng Cloudflare trên máy | Hai hành trình Home → Contact của Issue #27 và mở thẳng case study, VI/EN, sáng/tối, 390 và 1440px; System theo máy; sao chép email thành công và thất bại; đích mailto và Facebook | Đạt |
 | Chromium, mô phỏng Cloudflare trên máy | 16 trang ở 5 chiều rộng không tràn ngang; 404 trả HTTP 404 và noindex | Đạt |
-| Lighthouse mobile, bản build trên máy | 16 trang: Performance 92 đến 98, Accessibility, Best Practices và SEO 100 | Đạt, không phải số đo trên website thật |
+| Lighthouse mobile, bản build trên máy | 16 trang, gồm cả P1: Performance 90 đến 99, Accessibility, Best Practices và SEO 100 | Đạt, không phải số đo trên website thật |
 | bythieuw.com, đọc qua công cụ tải trang | Sitemap đúng 16 URL; `www` và địa chỉ cũ dẫn về đúng trang trên tên miền mới | Đạt, chưa đọc được mã HTTP chính xác |
 | bythieuw.com | Mã HTTP 404 chính xác, header noindex của bản xem thử, Lighthouse trên website thật | Chưa kiểm tra được từ môi trường làm việc |
 | iPhone (Safari), VoiceOver | Website trước khi có trình xem: Owner báo đạt | Trình xem: chờ thử |

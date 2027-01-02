@@ -61,6 +61,8 @@
   h3 {
     letter-spacing: -0.035em;
     overflow-wrap: break-word;
+    /* Chia đều các dòng để không có một từ ngắn đứng riêng ở dòng cuối. */
+    text-wrap: balance;
   }
   button,
   summary {
@@ -96,6 +98,16 @@ html:has(dialog[open]) {
 [data-filter="business"] [data-group]:not([data-group="Business"]),
 [data-filter="ai-lab"] [data-group]:not([data-group="AI Lab"]) {
   display: none;
+}
+
+/* Nút giao diện hiện biểu tượng của lựa chọn đang dùng. Chọn bằng CSS vì data-theme có trước khi trang được vẽ, nên không nháy. */
+.theme-icon {
+  display: none;
+}
+[data-theme="light"] .theme-icon-light,
+[data-theme="dark"] .theme-icon-dark,
+html:not([data-theme]) .theme-icon-system {
+  display: block;
 }
 
 /* Đổi giao diện cần JavaScript, nên ẩn nút khi JavaScript tắt. */
