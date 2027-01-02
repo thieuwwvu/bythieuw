@@ -203,6 +203,7 @@
   "about": {
     "title": "Building from real-world problems.",
     "lead": "bythieuw is a personal brand combining an AI Lab with practical AI applications for work and business. The focus is on solutions that can be tested and improved, rather than on technology alone.",
+    "portraitAlt": "Me standing in front of the Phan Vinh Lighthouse.",
     "story": {
       "title": "My story",
       "body": {
@@ -361,11 +362,10 @@
       "limitsLead": "What still needs work:",
       "limits": {
         "handoff": "The two AIs don’t talk to each other directly, so I sometimes still have to pass files and messages between them.",
-        "devices": "It hasn’t been tested on Android phones, Firefox or desktop Safari.",
-        "about": "The About page doesn’t tell my story yet."
+        "devices": "It hasn’t been tested on Android phones, Firefox or desktop Safari."
       },
       "results": "Visitor analytics are not yet enabled, so I have no audience or conversion metrics to report.",
-      "next": "Complete cross-browser and device testing, add my personal story to the About page, and publish more case studies.",
+      "next": "Complete cross-browser and device testing, and publish more case studies.",
       "images": {
         "home": {
           "caption": "Home",

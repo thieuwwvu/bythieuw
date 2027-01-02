@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { ButtonLink } from "@/components/button-link";
 import { ContactCta } from "@/components/contact-cta";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/about">)
 }
 
 /**
- * Công cụ và ảnh chân dung chưa được duyệt nên chưa hiện (D20). Phần Hợp tác là "Tôi muốn giúp những ai?".
+ * Công cụ chưa có nội dung được duyệt nên chưa hiện (D20). Phần Hợp tác là "Tôi muốn giúp những ai?".
  * Nút chính dẫn đến Projects vì đã có dự án công khai (D19).
  */
 export default async function AboutPage({ params }: PageProps<"/[locale]/about">) {
@@ -31,19 +32,29 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
   return (
     <>
       <section className="border-b border-border py-13 sm:py-16 lg:py-23">
-        <div className="container-page">
-          <h1 className="max-w-[850px] text-display font-bold">{t("about.title")}</h1>
-          <p className="mt-6 max-w-[760px] text-lead text-secondary">{t("about.lead")}</p>
-          <div className="mt-6 flex flex-wrap gap-3 md:mt-8">
-            <ButtonLink href={pageHref(locale, "projects")} size="lg">
-              {t("cta.viewProjects")}
-              <ArrowRight aria-hidden="true" size={20} />
-            </ButtonLink>
-            <ButtonLink href={pageHref(locale, "contact")} variant="secondary" size="lg">
-              {t("nav.contact")}
-              <ArrowRight aria-hidden="true" size={20} />
-            </ButtonLink>
+        <div className="container-page grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,300px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] lg:gap-16">
+          <div>
+            <h1 className="max-w-[850px] text-display font-bold">{t("about.title")}</h1>
+            <p className="mt-6 max-w-[760px] text-lead text-secondary">{t("about.lead")}</p>
+            <div className="mt-6 flex flex-wrap gap-3 md:mt-8">
+              <ButtonLink href={pageHref(locale, "projects")} size="lg">
+                {t("cta.viewProjects")}
+                <ArrowRight aria-hidden="true" size={20} />
+              </ButtonLink>
+              <ButtonLink href={pageHref(locale, "contact")} variant="secondary" size="lg">
+                {t("nav.contact")}
+                <ArrowRight aria-hidden="true" size={20} />
+              </ButtonLink>
+            </div>
           </div>
+          <Image
+            src="/about/portrait.webp"
+            alt={t("about.portraitAlt")}
+            width={900}
+            height={1200}
+            loading="eager"
+            className="w-full max-w-[420px] rounded-card border border-border"
+          />
         </div>
       </section>
 

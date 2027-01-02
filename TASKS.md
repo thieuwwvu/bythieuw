@@ -195,4 +195,6 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 
 - Thêm hai phần "Câu chuyện của tôi" và "Tôi muốn giúp những ai?", VI và EN, giữ nguyên câu chữ Owner đã duyệt. Các phần cũ của trang không đổi.
 - Thứ tự theo DESIGN.md mục 3: mở đầu, câu chuyện, trọng tâm, cách tiếp cận, những người muốn giúp, CTA.
-- Phần Công cụ vẫn ẩn vì chưa có nội dung được duyệt (D20). Ảnh cá nhân chờ Owner duyệt bố cục, chưa có trong repository.
+- Phần Công cụ vẫn ẩn vì chưa có nội dung được duyệt (D20).
+- Ảnh cá nhân 3:4 ở phần mở đầu (N4), Owner đã duyệt bố cục và mô tả ảnh: bên phải chữ từ 768px, dưới hai nút trên điện thoại. File `public/about/portrait.webp`, 900x1200, không có metadata.
+- Case study website bythieuw: bỏ giới hạn "chưa có câu chuyện" và sửa câu về việc tiếp theo.

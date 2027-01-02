@@ -203,6 +203,7 @@
   "about": {
     "title": "Xây dựng từ những vấn đề thực tế.",
     "lead": "bythieuw là thương hiệu cá nhân kết hợp AI Lab và ứng dụng AI vào công việc, kinh doanh. Trọng tâm là giải pháp có thể thử nghiệm và cải tiến, thay vì chỉ nói về công nghệ.",
+    "portraitAlt": "Tôi đứng trước Đèn biển Phan Vinh.",
     "story": {
       "title": "Câu chuyện của tôi",
       "body": {
@@ -361,11 +362,10 @@
       "limitsLead": "Những điểm chưa ổn:",
       "limits": {
         "handoff": "Hai AI chưa trao đổi trực tiếp, có lúc tôi vẫn phải tự chuyển file và tin nhắn.",
-        "devices": "Chưa thử trên điện thoại Android, Firefox và Safari trên máy tính.",
-        "about": "Trang Giới thiệu chưa có câu chuyện của tôi."
+        "devices": "Chưa thử trên điện thoại Android, Firefox và Safari trên máy tính."
       },
       "results": "Website chưa bật công cụ đo lượt truy cập nên tôi chưa có số liệu về người xem hay khách liên hệ.",
-      "next": "Thử trên các trình duyệt và thiết bị còn thiếu, thêm câu chuyện của tôi vào trang Giới thiệu và đăng thêm bài dự án.",
+      "next": "Thử trên các trình duyệt và thiết bị còn thiếu và đăng thêm bài dự án.",
       "images": {
         "home": {
           "caption": "Trang chủ",
