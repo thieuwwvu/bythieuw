@@ -1,6 +1,6 @@
 # Tiến độ và bàn giao
 
-Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.8 — Owner đã duyệt cuối V0.8, chờ Owner merge PR #5 để đóng Phase 2. Phase 1 đã hoàn thành**.
+Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Development. Phase 1 và Phase 2 đã hoàn thành** (PR #5 đã merge).
 
 **Task Status:** Backlog, Ready, In Progress, In Review, Blocked, Done. Mỗi việc có một Task Owner duy nhất.
 
@@ -39,7 +39,17 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.8 — Owner đã 
 | 2.5 | Design System V1.0 chi tiết | Owner đã duyệt, ghi DESIGN.md |
 | 2.6 | High-fidelity UI | Done — Owner đã duyệt cuối V0.8 |
 | 2.7 | Claude Technical Review | Done — PR #7 đã merge; T1–T21 và D18–D20 đạt |
-| 2.8 | Final Approval | Owner đã duyệt; chờ Owner merge PR #5 để đóng Phase 2.8 |
+| 2.8 | Final Approval | Done — Owner đã duyệt và merge PR #5 |
+
+## Phase 3
+
+| Task ID | Việc | Task Owner | Task Status | Acceptance Criteria |
+|---|---|---|---|---|
+| M-01 | Khung website: static export, VI/EN, theme, header, footer, ba trang 404, favicon (R18), CI | Claude | In Review | Lint, TypeScript, build đạt; chạy đúng trên bản mô phỏng Cloudflare; chỉ chứa chữ đã có trong tài liệu được duyệt |
+| M-02 | Kết nối Cloudflare Workers với GitHub | Project Owner | Ready | Làm theo Phần C của SETUP.md, có địa chỉ `workers.dev` |
+| M-03 | Kiểm tra bản chạy thật: từng URL, HTTP 404, noindex, Preview, rollback, Lighthouse | Claude | Blocked | Chờ M-02. Kết quả ghi vào Handover Notes, địa chỉ thật được điền vào `src/config/site.ts` |
+| M-04 | Duyệt câu chữ tiếng Việt theo từng trang, bắt đầu từ Home | Project Owner | Ready | Mỗi trang được duyệt trước khi đưa vào repository |
+| M-05 | Dựng năm trang chính theo DESIGN.md | Claude | Blocked | Chờ M-04, làm lần lượt từng trang |
 
 ## Handover Notes
 
@@ -109,3 +119,11 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.8 — Owner đã 
 - Owner đã duyệt cuối giao diện V0.8. PR #7 đã merge vào main, nhánh `design/phase-2-6` đã đồng bộ. Claude retest 2.880 phép đo bố cục trên Chromium, không tràn ngang; T1–T21 và D18–D20 đều đạt, không còn blocker thiết kế. D-02, D-04, D-05 Done; DS-06, DS-07, DS-08 cập nhật trong DESIGN.md và PROJECT.md. PR #5 chuyển Ready for review; chỉ Owner merge để đóng Phase 2.8.
 - N1 đã bổ sung đặc tả: các khối đúng ba mục dùng 3 cột từ 768px, 1 cột dưới 768px; các mốc lưới khác giữ nguyên. Claude áp dụng N1, N2 (đóng menu khi focus rời), N3 (căn giữa dọc copyright) khi code; N4 khi Owner cung cấp ảnh; N5 chỉ là khung xem prototype. R18 favicon 16px làm đầu Phase 3.
 - Sau khi Owner merge PR #5, Claude có thể khởi tạo khung kỹ thuật và chạy thử Cloudflare không chứa nội dung. Owner duyệt câu chữ VI theo từng trang trước khi triển khai nội dung; bản dịch EN, ảnh và case study phải được duyệt trước launch. Giữ checklist runtime Phase 3 trong DESIGN_REVIEW.md. Chưa viết code production, chưa deploy, không commit prototype hoặc nội dung chưa duyệt.
+
+### 2027-01-02, Claude → ChatGPT / Owner: khung website (M-01)
+
+- Có đủ mười địa chỉ VI/EN, trang `/`, ba trang 404, menu, footer, đổi ngôn ngữ, giao diện Sáng/Tối/Theo hệ thống, N2, N3 và favicon 16px riêng (R18). Năm trang mới chỉ có tiêu đề. Home có thêm thông điệp, slogan và CTA đã duyệt.
+- Nhãn menu, footer và nút lấy từ prototype V0.8 mà Owner đã duyệt. Các đoạn mô tả trong prototype chưa được đưa vào, chờ M-04.
+- Quyết định kỹ thuật: TypeScript 6.0 và ESLint 9, vì bộ kiểm tra của Next.js chưa hỗ trợ TypeScript 7 và ESLint 10. 404 chung dùng tính năng `globalNotFound`, Next.js còn ghi là experimental. Chưa thêm route case study (R1).
+- Mọi trang đang là noindex. Khi công bố V1, đổi `indexable` trong `src/config/site.ts`.
+- Chưa kiểm tra: Cloudflare thật, Safari, Firefox, điện thoại thật, trình đọc màn hình.

@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Phải trùng tên Worker trên Cloudflare dashboard.
+  "name": "bythieuw",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./out",
+    // Trả HTTP 404 thật, dùng 404.html gần nhất: /vi/404.html, /en/404.html hoặc /404.html.
+    "not_found_handling": "404-page"
+  }
+}

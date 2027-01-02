@@ -1,0 +1,49 @@
+import type { Metadata, Viewport } from "next";
+import { getTranslations } from "next-intl/server";
+import { site } from "@/config/site";
+import { defaultLocale, locales, pageHref, type Locale, type PageKey } from "@/i18n/routing";
+
+const robots = { index: site.indexable, follow: site.indexable };
+
+export const baseMetadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: site.name,
+  robots,
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/brand/icon.svg", type: "image/svg+xml", sizes: "any" },
+    ],
+    apple: "/brand/apple-touch-icon.png",
+  },
+};
+
+export const baseViewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#101112" },
+  ],
+};
+
+export async function pageMetadata(locale: Locale, page: PageKey): Promise<Metadata> {
+  const t = await getTranslations({ locale });
+  const title =
+    page === "home"
+      ? `${site.name} — ${t("brand.tagline")}`
+      : `${t(`nav.${page}`)} — ${site.name}`;
+  const description = t("brand.message");
+  const url = pageHref(locale, page);
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: url,
+      languages: {
+        ...Object.fromEntries(locales.map((l) => [l, pageHref(l, page)])),
+        "x-default": pageHref(defaultLocale, page),
+      },
+    },
+    openGraph: { title, description, url, siteName: site.name, locale: locale === "vi" ? "vi_VN" : "en_US", type: "website" },
+  };
+}
