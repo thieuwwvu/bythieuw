@@ -25,7 +25,7 @@ Chỉ chủ repository cần làm.
 
 ### Bước 4. Tạo tài khoản Cloudflare
 1. Đăng ký tại [dash.cloudflare.com](https://dash.cloudflare.com), xác nhận email và bật xác thực hai lớp.
-2. Giữ gói Free. Chưa cần kết nối repository, việc đó thuộc Phase 3.
+2. Giữ gói Free. Việc kết nối repository nằm ở Phần C.
 
 ## Phần B: Cài đặt trên máy (trước Phase 3)
 
@@ -58,7 +58,7 @@ node --version
 npm --version
 ```
 
-Mỗi lệnh phải in ra một số phiên bản. Node.js phải từ 20.9 trở lên.
+Mỗi lệnh phải in ra một số phiên bản. Node.js phải từ 22 trở lên.
 
 ### Bước 7. Khai báo tên cho Git
 Dùng địa chỉ noreply ở bước 1, để email thật không xuất hiện trong lịch sử công khai:
@@ -76,6 +76,25 @@ Mở mục Extensions (Ctrl+Shift+X, trên macOS là Cmd+Shift+X) và cài: **ES
 1. Trong VS Code, nhấn Ctrl+Shift+P (macOS: Cmd+Shift+P), chọn **Git: Clone**, rồi **Clone from GitHub**.
 2. Đăng nhập và chọn `bythieuw`.
 3. Lưu vào thư mục đơn giản như `C:\Projects` hoặc `~/Projects`. Tránh OneDrive, iCloud và đường dẫn có dấu.
+
+## Phần C: Kết nối Cloudflare (Phase 3)
+
+Làm được trên điện thoại. Chỉ làm **sau khi** Pull Request khung website đã merge.
+
+1. Đăng nhập [dash.cloudflare.com](https://dash.cloudflare.com), mở **Workers & Pages**.
+2. Chọn **Create application**, rồi chọn **GitHub** và đăng nhập. Khi được hỏi phạm vi, chỉ chọn repository `bythieuw`.
+3. Chọn repository `bythieuw` và điền:
+
+| Ô | Giá trị |
+|---|---|
+| Tên Worker | `bythieuw` (phải đúng tên này, nếu không build sẽ lỗi) |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+
+4. Giữ nguyên các ô khác, bấm **Save and Deploy**.
+5. Khi xong, Cloudflare hiện một địa chỉ có đuôi `workers.dev`. Gửi địa chỉ đó cho Claude.
+
+Gói Free là đủ. Không cần nhập thẻ và không gửi API token cho ai. Từ đó, mỗi lần merge vào `main` thì website tự cập nhật.
 
 ## Lỗi thường gặp
 

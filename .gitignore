@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.wrangler/
+next-env.d.ts
+*.tsbuildinfo
+
+# Không bao giờ commit thông tin bí mật
+.env*
+!.env.example
+.dev.vars*
+
+.DS_Store
+*.log

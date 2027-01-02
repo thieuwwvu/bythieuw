@@ -1,0 +1,33 @@
+{
+  "brand": {
+    "tagline": "AI Automation & Digital Solutions",
+    "slogan": "Build. Explore. Evolve.",
+    "message": "Biến AI thành giải pháp thực tế cho công việc và kinh doanh."
+  },
+  "nav": {
+    "label": "Điều hướng chính",
+    "menu": "Menu",
+    "skip": "Bỏ qua đến nội dung chính",
+    "home": "Trang chủ",
+    "services": "Giải pháp",
+    "projects": "Dự án",
+    "about": "Giới thiệu",
+    "contact": "Liên hệ"
+  },
+  "theme": {
+    "label": "Giao diện",
+    "light": "Sáng",
+    "dark": "Tối",
+    "system": "Theo hệ thống"
+  },
+  "footer": {
+    "explore": "Khám phá",
+    "connect": "Kết nối"
+  },
+  "cta": {
+    "exploreServices": "Khám phá giải pháp"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang"
+  }
+}

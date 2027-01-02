@@ -1,0 +1,33 @@
+{
+  "brand": {
+    "tagline": "AI Automation & Digital Solutions",
+    "slogan": "Build. Explore. Evolve.",
+    "message": "Turning AI into practical solutions for work and business."
+  },
+  "nav": {
+    "label": "Main navigation",
+    "menu": "Menu",
+    "skip": "Skip to content",
+    "home": "Home",
+    "services": "Services",
+    "projects": "Projects",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "footer": {
+    "explore": "Explore",
+    "connect": "Connect"
+  },
+  "cta": {
+    "exploreServices": "Explore solutions"
+  },
+  "notFound": {
+    "title": "Page not found"
+  }
+}

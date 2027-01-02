@@ -1,0 +1,72 @@
+/* Semantic tokens theo DESIGN.md mục 5. Component chỉ dùng token, không ghi mã màu. */
+:root {
+  color-scheme: light;
+  --background: #fafafa;
+  --surface: #ffffff;
+  --surface-muted: #f4f4f5;
+  --text-primary: #101112;
+  --text-secondary: #52525b;
+  --border: #e4e4e7;
+  --border-interactive: #71717a;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-foreground: #ffffff;
+  --success: #15803d;
+  --warning: #92400e;
+  --error: #b91c1c;
+
+  --header-height: 64px;
+  --side: 20px;
+  --section: 64px;
+  --gutter: 16px;
+}
+
+/* Hai khối dưới phải giống nhau: theo hệ điều hành, và khi người dùng tự chọn Tối. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --background: #101112;
+    --surface: #18191b;
+    --surface-muted: #222326;
+    --text-primary: #fafafa;
+    --text-secondary: #a1a1aa;
+    --border: #303136;
+    --accent: #60a5fa;
+    --accent-hover: #93c5fd;
+    --accent-foreground: #101112;
+    --success: #86efac;
+    --warning: #fcd34d;
+    --error: #fca5a5;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #101112;
+  --surface: #18191b;
+  --surface-muted: #222326;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --border: #303136;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-foreground: #101112;
+  --success: #86efac;
+  --warning: #fcd34d;
+  --error: #fca5a5;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --side: 32px;
+    --section: 80px;
+    --gutter: 20px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --header-height: 72px;
+    --side: 48px;
+    --section: 112px;
+    --gutter: 24px;
+  }
+}
