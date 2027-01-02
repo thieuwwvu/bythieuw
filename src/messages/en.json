@@ -277,7 +277,12 @@
     "illustrations": "Illustrations",
     "current": "Where it stands",
     "next": "Next steps",
-    "related": "Other projects"
+    "related": "Other projects",
+    "viewer": {
+      "close": "Close",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out"
+    }
   },
   "cases": {
     "buffet-xien-anh-beo": {
