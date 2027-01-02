@@ -178,5 +178,22 @@
         }
       }
     }
+  },
+  "contact": {
+    "title": "Let’s talk about your project.",
+    "lead": "Share the problem you want to solve. We can start with your goals, scope and a suitable way to collaborate.",
+    "sendEmail": "Send email",
+    "copyEmail": "Copy email",
+    "copied": "Copied",
+    "copyFailed": "Select the email address and copy it manually.",
+    "facebook": "Direct contact channel.",
+    "topics": {
+      "title": "What to share",
+      "items": {
+        "problem": "The task or problem to solve",
+        "outcome": "Your desired outcome",
+        "scope": "Expected scope and timing"
+      }
+    }
   }
 }

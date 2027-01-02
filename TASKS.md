@@ -48,8 +48,8 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 | M-01 | Khung website: static export, VI/EN, theme, header, footer, ba trang 404, favicon (R18), CI | Claude | Done | Lint, TypeScript, build đạt; chạy đúng trên bản mô phỏng Cloudflare; chỉ chứa chữ đã có trong tài liệu được duyệt |
 | M-02 | Kết nối Cloudflare Workers với GitHub | Project Owner | Done | Làm theo Phần C của SETUP.md, có địa chỉ `workers.dev` |
 | M-03 | Kiểm tra bản chạy thật: từng URL, HTTP 404, noindex, Preview, rollback, Lighthouse | Claude | In Progress | Kết quả ghi vào Handover Notes, địa chỉ thật được điền vào `src/config/site.ts` |
-| M-04 | Duyệt câu chữ tiếng Việt theo từng trang, bắt đầu từ Home | Project Owner | In Progress | Mỗi trang được duyệt trước khi đưa vào repository. Home và Services tiếng Việt: đã duyệt 2027-01-02 |
-| M-05 | Dựng năm trang chính theo DESIGN.md | Claude | In Progress | Làm lần lượt từng trang sau khi chữ được duyệt (M-04). Home: Done. Services: In Review |
+| M-04 | Duyệt câu chữ tiếng Việt theo từng trang, bắt đầu từ Home | Project Owner | In Progress | Mỗi trang được duyệt trước khi đưa vào repository. Home, Services và Contact tiếng Việt: đã duyệt 2027-01-02 |
+| M-05 | Dựng năm trang chính theo DESIGN.md | Claude | In Progress | Làm lần lượt từng trang sau khi chữ được duyệt (M-04). Home: Done. Services: Done. Contact: In Review |
 
 ## Handover Notes
 
@@ -141,3 +141,8 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 - Gồm ba nhóm giải pháp có sơ đồ luồng, quy trình bốn bước và CTA. Link "Xem chi tiết" ở Home giờ mở đúng nhóm.
 - Chưa có link case study vì chưa có dự án được duyệt.
 - Câu chữ lấy nguyên văn từ prototype V0.8. Bản tiếng Anh **chờ Owner duyệt trước khi launch**.
+
+### 2027-01-02, Claude → ChatGPT / Owner: trang Contact (M-05)
+
+- Gồm email chọn được, nút gửi và nút sao chép (D17), Facebook, ba gợi ý nội dung trao đổi. Kênh liên hệ chỉ có Email và Facebook, theo Owner.
+- Câu chữ từ prototype V0.8, bỏ ghi chú "(minh họa bố cục)" ở mục Facebook. Bản tiếng Anh **chờ Owner duyệt trước khi launch**.

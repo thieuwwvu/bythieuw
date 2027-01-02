@@ -12,21 +12,29 @@ const sizes = {
   lg: "min-h-13 px-4 text-body sm:px-6",
 };
 
+type Variant = keyof typeof variants;
+type Size = keyof typeof sizes;
+
+/** Kiểu dáng nút, dùng chung cho link và <button>. */
+export function buttonClass(variant: Variant = "primary", size: Size = "md", className = "") {
+  return `${base} ${variants[variant]} ${sizes[size]} ${className}`;
+}
+
 export function ButtonLink({
   href,
-  variant = "primary",
-  size = "md",
-  className = "",
+  variant,
+  size,
+  className,
   children,
 }: {
   href: string;
-  variant?: keyof typeof variants;
-  size?: keyof typeof sizes;
+  variant?: Variant;
+  size?: Size;
   className?: string;
   children: ReactNode;
 }) {
   return (
-    <Link href={href} className={`${base} ${variants[variant]} ${sizes[size]} ${className}`}>
+    <Link href={href} className={buttonClass(variant, size, className)}>
       {children}
     </Link>
   );

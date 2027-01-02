@@ -178,5 +178,22 @@
         }
       }
     }
+  },
+  "contact": {
+    "title": "Trao đổi về dự án của bạn.",
+    "lead": "Hãy chia sẻ vấn đề bạn muốn giải quyết. Chúng ta có thể bắt đầu bằng một cuộc trao đổi về mục tiêu, phạm vi và cách hợp tác.",
+    "sendEmail": "Gửi email",
+    "copyEmail": "Sao chép email",
+    "copied": "Đã sao chép",
+    "copyFailed": "Hãy chọn và sao chép địa chỉ email thủ công.",
+    "facebook": "Kênh liên hệ trực tiếp.",
+    "topics": {
+      "title": "Bạn có thể chia sẻ",
+      "items": {
+        "problem": "Công việc hoặc vấn đề cần giải quyết",
+        "outcome": "Kết quả mong muốn",
+        "scope": "Phạm vi và thời gian dự kiến"
+      }
+    }
   }
 }
