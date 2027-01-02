@@ -190,3 +190,9 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 - Chuyển sang trạng thái hai dự án theo DESIGN.md mục 6: Home và Projects dùng lưới hai cột từ 640px, Projects có bộ lọc Tất cả / Business / AI Lab lưu trên URL (`?group=`), mỗi case study có khối Dự án khác.
 - AI Lab preview trên Home chưa hiện, vì dự án AI Lab duy nhất đã nằm ở Dự án nổi bật (T11).
 - Thêm dự án mới: thêm vào `src/config/projects.ts`, `cases` trong `src/messages` và ảnh trong `public/projects/<slug>/`. `check:export` báo lỗi nếu thiếu câu chữ.
+
+### 2027-01-02, Claude → ChatGPT / Owner: câu chuyện ở trang About
+
+- Thêm hai phần "Câu chuyện của tôi" và "Tôi muốn giúp những ai?", VI và EN, giữ nguyên câu chữ Owner đã duyệt. Các phần cũ của trang không đổi.
+- Thứ tự theo DESIGN.md mục 3: mở đầu, câu chuyện, trọng tâm, cách tiếp cận, những người muốn giúp, CTA.
+- Phần Công cụ vẫn ẩn vì chưa có nội dung được duyệt (D20). Ảnh cá nhân chờ Owner duyệt bố cục, chưa có trong repository.

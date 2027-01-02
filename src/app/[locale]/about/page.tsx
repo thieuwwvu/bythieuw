@@ -6,6 +6,7 @@ import { Section, ThreeColumns } from "@/components/section";
 import { pageHref, type Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/metadata";
 
+const story = ["start", "curiosity", "now", "next"] as const;
 const focus = ["work", "business", "research"] as const;
 /** Ba từ trong slogan, giữ nguyên ở cả hai ngôn ngữ. */
 const method = [
@@ -13,13 +14,14 @@ const method = [
   { key: "explore", name: "Explore" },
   { key: "evolve", name: "Evolve" },
 ] as const;
+const audience = ["efficiency", "business", "explorers"] as const;
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/about">) {
   return pageMetadata((await params).locale as Locale, "about");
 }
 
 /**
- * Câu chuyện, Công cụ, Hợp tác và ảnh chân dung chưa có nội dung được duyệt nên chưa hiện (D20).
+ * Công cụ và ảnh chân dung chưa được duyệt nên chưa hiện (D20). Phần Hợp tác là "Tôi muốn giúp những ai?".
  * Nút chính dẫn đến Projects vì đã có dự án công khai (D19).
  */
 export default async function AboutPage({ params }: PageProps<"/[locale]/about">) {
@@ -47,6 +49,17 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
 
       <section className="border-b border-border py-(--section)">
         <div className="container-page grid gap-6 sm:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] sm:gap-8 lg:gap-16">
+          <h2 className="text-h2 font-semibold">{t("about.story.title")}</h2>
+          <div className="max-w-[720px] space-y-5">
+            {story.map((key) => (
+              <p key={key}>{t(`about.story.body.${key}`)}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-border py-(--section)">
+        <div className="container-page grid gap-6 sm:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] sm:gap-8 lg:gap-16">
           <h2 className="text-h2 font-semibold">{t("about.focus.title")}</h2>
           <div>
             {focus.map((key) => (
@@ -68,6 +81,17 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
                 <span className="text-accent">.</span>
               </h3>
               <p className="mt-3 text-secondary">{t(`about.method.items.${key}`)}</p>
+            </article>
+          ))}
+        </ThreeColumns>
+      </Section>
+
+      <Section title={t("about.audience.title")}>
+        <ThreeColumns>
+          {audience.map((key) => (
+            <article key={key} className="border-t border-border pt-6">
+              <h3 className="text-h3 font-semibold">{t(`about.audience.items.${key}.title`)}</h3>
+              <p className="mt-3 text-secondary">{t(`about.audience.items.${key}.body`)}</p>
             </article>
           ))}
         </ThreeColumns>
