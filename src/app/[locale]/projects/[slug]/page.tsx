@@ -11,6 +11,7 @@ import { Section } from "@/components/section";
 import { projectImage, projectImageSize, projects } from "@/config/projects";
 import { site } from "@/config/site";
 import { pageHref, projectHref, type Locale } from "@/i18n/routing";
+import { keepPhrases } from "@/lib/keep-phrases";
 import { buildMetadata } from "@/lib/metadata";
 
 type Props = PageProps<"/[locale]/projects/[slug]">;
@@ -75,6 +76,51 @@ function Metrics({ keys, text }: { keys: readonly string[]; text: (key: string) 
   );
 }
 
+/** Bảng chữ. Dưới 640px mỗi hàng xếp dọc và tự hiện tên cột, nên cần ghi rõ role cho trình đọc màn hình. */
+function TextTable({
+  name,
+  columns,
+  rows,
+  text,
+}: {
+  name: string;
+  columns: readonly string[];
+  rows: readonly string[];
+  text: (key: string) => string;
+}) {
+  const [first, ...rest] = columns;
+  return (
+    <table role="table" className="my-2 block w-full border-b border-border text-left sm:table">
+      <thead role="rowgroup" className="hidden text-caption sm:table-header-group">
+        <tr role="row">
+          {columns.map((column) => (
+            <th key={column} role="columnheader" scope="col" className="border-t border-border py-3 pr-4 font-semibold">
+              {text(`tables.${name}.columns.${column}`)}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody role="rowgroup" className="block sm:table-row-group">
+        {rows.map((row) => (
+          <tr key={row} role="row" className="grid gap-2 border-t border-border py-4 sm:table-row sm:py-0">
+            <th role="rowheader" scope="row" className="font-semibold text-primary sm:py-3 sm:pr-4 sm:align-top">
+              {text(`tables.${name}.rows.${row}.${first}`)}
+            </th>
+            {rest.map((column) => (
+              <td key={column} role="cell" className="sm:py-3 sm:pr-4 sm:align-top">
+                <span className="block text-caption font-semibold sm:hidden">
+                  {text(`tables.${name}.columns.${column}`)}
+                </span>
+                {text(`tables.${name}.rows.${row}.${column}`)}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 const textLink = "text-accent underline underline-offset-4 hover:text-accent-hover";
 
 export default async function CaseStudyPage(props: Props) {
@@ -94,29 +140,33 @@ export default async function CaseStudyPage(props: Props) {
     caption: text(`images.${name}.caption`),
     ...projectImageSize(project, name),
   }));
-  /** Tách đoạn theo dòng trống. Chỉ solutionMore và results được phép thiếu. Đoạn [tên] là ảnh hoặc bảng. */
-  const optional = ["solutionMore", "results"];
+  /** Tách đoạn theo dòng trống. Chỉ các khóa trong optional được phép thiếu. Đoạn [tên] là ảnh hoặc bảng. */
+  const optional = ["intro", "solutionMore", "results"];
   const paragraphs = (key: string) =>
     optional.includes(key) && !has(key)
       ? null
       : text(key).split("\n\n").map((body) => {
           const name = article && /^\[(\w+)\]$/.exec(body)?.[1];
           if (!name) return <p key={body}>{body}</p>;
-          if (name === "metrics") return <Metrics key={body} keys={article.metrics} text={text} />;
+          if (name === "metrics" && article.metrics)
+            return <Metrics key={body} keys={article.metrics} text={text} />;
+          const table = article.tables?.[name];
+          if (table) return <TextTable key={body} name={name} {...table} text={text} />;
           return (
             <ImageGallery
               key={body}
               images={images}
               only={projectImage(project, name)}
               labels={viewerLabels}
-              className="my-2"
+              // Ảnh nhỏ giữ gần cỡ thật để không bị mờ.
+              className={projectImageSize(project, name).width <= 720 ? "mx-auto my-2 w-full max-w-[420px]" : "my-2"}
             />
           );
         });
   const meta = [
     ["group", project.group],
     ["classification", project.classification],
-    ["status", project.statusLabel ?? project.status],
+    ["status", has("status") ? text("status") : (project.statusLabel ?? project.status)],
     ["builtWith", project.builtWith],
   ] as const;
 
@@ -130,13 +180,13 @@ export default async function CaseStudyPage(props: Props) {
           <ArrowLeft aria-hidden="true" size={18} />
           {t("case.back")}
         </Link>
-        <h1 className="mt-5 max-w-[920px] text-display font-bold">{text("title")}</h1>
+        <h1 className="mt-5 max-w-[920px] text-display font-bold">{keepPhrases(text("title"))}</h1>
         <p className="mt-5 max-w-[760px] text-lead text-secondary">{text("summary")}</p>
         <dl className="mt-7.5 grid grid-cols-2 gap-4.5 border-y border-border py-5 md:grid-cols-4">
           {meta.map(([key, value]) => (
             <div key={key} className="min-w-0">
               <dt className="text-caption text-secondary">{t(`case.${key}`)}</dt>
-              <dd lang="en" className="mt-2 font-semibold">
+              <dd lang={key === "status" && has("status") ? locale : "en"} className="mt-2 font-semibold">
                 {value}
               </dd>
             </div>
@@ -150,7 +200,7 @@ export default async function CaseStudyPage(props: Props) {
       </section>
 
       <article className="container-page border-b border-border pt-7 pb-7 md:pt-12 md:pb-16">
-        {article && (
+        {article && has("intro") && (
           <div className="mx-auto grid max-w-[760px] gap-4 pb-9 text-secondary md:pb-12">{paragraphs("intro")}</div>
         )}
         <Block title={t("case.problem")}>
@@ -163,7 +213,7 @@ export default async function CaseStudyPage(props: Props) {
           <Block title={text("solutionTitle")}>
             {article.stages.map((key) => (
               <section key={key} className="grid gap-4 pt-4">
-                <h3 className="text-h3 font-semibold text-primary">{text(`stages.${key}.title`)}</h3>
+                <h3 className="text-h3 font-semibold text-primary">{keepPhrases(text(`stages.${key}.title`))}</h3>
                 {paragraphs(`stages.${key}.body`)}
               </section>
             ))}
@@ -197,6 +247,8 @@ export default async function CaseStudyPage(props: Props) {
           </>
         )}
 
+        {article?.testing && <Block title={text("testing.title")}>{paragraphs("testing.body")}</Block>}
+
         <Block title={article ? text("currentTitle") : t("case.current")}>
           {paragraphs("current")}
           {project.limits.length > 0 && (
@@ -211,15 +263,27 @@ export default async function CaseStudyPage(props: Props) {
           )}
           {paragraphs("results")}
         </Block>
+        {article?.lessons && (
+          <Block title={text("lessons.title")}>
+            <ul className="grid list-disc gap-2 pl-5 marker:text-accent">
+              {article.lessons.map((key) => (
+                <li key={key}>
+                  <strong className="font-semibold text-primary">{text(`lessons.items.${key}.title`)}</strong>{" "}
+                  {text(`lessons.items.${key}.body`)}
+                </li>
+              ))}
+            </ul>
+          </Block>
+        )}
         <Block title={t("case.next")}>
           {paragraphs("next")}
-          {article && (
+          {article?.link && (
             <p>
               <a href={article.link} className={`inline-flex min-h-11 items-center ${textLink}`}>{text("link")}</a>
             </p>
           )}
         </Block>
-        {article && (
+        {article?.references && (
           <Block title={text("referencesTitle")}>
             <p>{text("referencesNote")}</p>
             <ul className="grid list-disc gap-2 pl-5 marker:text-accent">

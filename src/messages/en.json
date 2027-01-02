@@ -577,6 +577,144 @@
           "alt": "Drawing of three small widgets showing the word quotation, each on a background of a different colour."
         }
       }
+    },
+    "habit-tracking-app": {
+      "title": "From idea to prototype: a habit-tracking app",
+      "summary": "How I built Thói quen mỗi ngày (Daily Habits) with Claude, from a simple checklist to a prototype running on an Android phone.",
+      "status": "Testing — running on a real device",
+      "problem": "I wanted a habit tracker that I would open every day myself. When I asked for ideas, Claude suggested five and recommended an expense tracker. I chose habit tracking because I knew I would use it.\n\nThe app had to answer two questions: what have I done today, and am I doing better or worse than before?",
+      "approach": "I described what I wanted, looked at a working version, then gave more feedback. The app was built almost entirely through conversations with Claude. I rarely knew the names of interface components, so I usually described how I wanted the app to feel.\n\nThe first version was ready in about 12 minutes. Before I opened it for the first time, two separate AI sessions had reviewed the calculations and the interface and found 25 things to fix.",
+      "solutionTitle": "Solution",
+      "stages": {
+        "interface": {
+          "title": "1. Interface: from task list to feed",
+          "body": "The first version had three pages: today's tasks, weight and a weekly summary. It worked, but it felt dry. I wanted opening the app to feel as familiar as scrolling through a social network.\n\nAbout 20 minutes after that request, the app had a feed, a ring for each day, posts and a profile page.\n\n[versions]"
+        },
+        "checklist": {
+          "title": "2. Checklist: quick to read, no pressure to do everything daily",
+          "body": "The checklist sits in the feed. Each task has a check button and a streak count. The rings above show how much was completed each day.\n\nSome habits don't need to happen every day. “Strength training”, for example, has a goal of three sessions a week, so the app shows “1/3 this week, resting today is fine”."
+        },
+        "journal": {
+          "title": "3. Journal: each day is a post",
+          "body": "Everything logged in a day is gathered into one post in the feed: completed tasks, weight, mood, a few extra lines and photos. Posted photos form a grid on the profile page, next to the milestones.\n\n[journal]"
+        },
+        "progress": {
+          "title": "4. Progress: conclusion first, numbers second",
+          "body": "The Progress page opens with a line such as “You're getting better”, followed by the numbers behind the comparison. The Summary page looks back by week or month. Users can see how they are doing without having to interpret a chart.\n\n[progress]"
+        },
+        "personal": {
+          "title": "5. Personalization: colors and tone of voice",
+          "body": "The app has seven ready-made themes, plus controls for colors and text size. More than 900 compliments and tips are written the way a friend would say them. Users can also choose which of four Vietnamese pronoun pairs the app uses, each with a different level of familiarity.\n\n[themes]"
+        },
+        "phone": {
+          "title": "6. From web page to phone",
+          "body": "I wanted reminders to appear directly on the lock screen, which my web version could not do by itself. Claude turned the web version into an Android app and kept the interface unchanged. Each evening, the app is set to send one reminder between 8 and 9 p.m.\n\n[notification]"
+        }
+      },
+      "testing": {
+        "title": "Testing: three different sources of evidence",
+        "body": "[evidence]\n\nAfter the first review, I had AI repeat seven rounds of testing, feedback and fixes. By the AI's own count, the first six rounds fixed 81 issues. Four worth remembering:\n\n[bugs]\n\nTesting on the emulator also showed that notifications could arrive after 9 p.m. This was fixed in version 1.0.1."
+      },
+      "tables": {
+        "evidence": {
+          "columns": {
+            "source": "Source",
+            "done": "What was done",
+            "shows": "What it shows"
+          },
+          "rows": {
+            "ai": {
+              "source": "AI review",
+              "done": "An AI session played a user over about 9 simulated weeks, scored the app 7/10 and listed 9 issues",
+              "shows": "Hints about what to fix. This is not a score from real users"
+            },
+            "emulator": {
+              "source": "Android emulator",
+              "done": "AI opened the app, checked off tasks, posted a photo and received a notification",
+              "shows": "These features work in an emulated environment"
+            },
+            "phone": {
+              "source": "Real phone",
+              "done": "I installed the app on a secondary Android phone and tried checking off tasks, posting photos and receiving the evening notification",
+              "shows": "These features work well on that device. This is not enough to draw conclusions about other phones or long-term results"
+            }
+          }
+        },
+        "bugs": {
+          "columns": {
+            "issue": "Issue",
+            "fix": "Fix"
+          },
+          "rows": {
+            "marks": {
+              "issue": "With one of the pronoun pairs selected, check marks were not saved",
+              "fix": "Fixed saving and added a test"
+            },
+            "verdict": {
+              "issue": "The better-or-worse conclusion kept flipping back and forth",
+              "fix": "It now changes only when the difference is clear and lasts two days in a row"
+            },
+            "photo": {
+              "issue": "A slow connection could lose a photo while it was being posted",
+              "fix": "The draft is kept and can be posted again without duplicates"
+            },
+            "praise": {
+              "issue": "The app praised weight loss even when the user was feeling sad",
+              "fix": "It now asks how they are doing instead"
+            }
+          }
+        }
+      },
+      "currentTitle": "Current status",
+      "current": "The prototype has a web version and an Android version. The Android version is installed on my secondary phone, and the features I tried there work well. The iPhone version has not been tested on a real device. The app is not available in any store, and its source code and installation file are not public.\n\nI have not used it long enough to say whether it helps build better habits.",
+      "lessons": {
+        "title": "What I learned",
+        "items": {
+          "purpose": {
+            "title": "State the purpose from the start.",
+            "body": "When I asked for lock-screen reminders, AI set them up through Google Calendar. I needed notifications from the app itself, so that part had to be redone."
+          },
+          "feeling": {
+            "title": "Describing a feeling is still a design requirement.",
+            "body": "Wanting to “know whether I'm getting better or worse” shaped the whole Progress page."
+          },
+          "praise": {
+            "title": "Compliments need testing too.",
+            "body": "A line that is right about the numbers can still come at the wrong time for someone who is sad."
+          },
+          "retest": {
+            "title": "Test again after adding features.",
+            "body": "Once photo posting was in, I ran more rounds of testing."
+          },
+          "limits": {
+            "title": "Running several AI sessions in parallel uses up limits quickly.",
+            "body": "Work once had to stop for almost two hours, so it helps to save a working version after every round."
+          }
+        }
+      },
+      "next": "I will keep using the app on a real phone, watching whether reminders arrive on time, whether data is kept intact and which parts I actually use every day. Those notes will decide which features stay and get refined.",
+      "images": {
+        "versions": {
+          "caption": "Left: the first version. Right: the current version. Sample data.",
+          "alt": "The first version with a calendar and task list, next to the current version with a feed and daily rings"
+        },
+        "journal": {
+          "caption": "The journal and profile page. The name, numbers and pictures in the app are all samples.",
+          "alt": "A journal post with a photo in the feed, and the profile page with milestones and a photo grid"
+        },
+        "progress": {
+          "caption": "The Progress and Summary pages. Sample data.",
+          "alt": "The Progress page with the conclusion You're getting better, and the weekly Summary page"
+        },
+        "themes": {
+          "caption": "The same feed in three themes: Ocean, Green Garden and Purple Night. Sample data.",
+          "alt": "The Thói quen mỗi ngày feed in three themes: blue, green and dark purple"
+        },
+        "notification": {
+          "caption": "A notification sent by the app, captured on an Android emulator, not a real phone.",
+          "alt": "A notification from the app on the lock screen of an Android emulator"
+        }
+      }
     }
   }
 }

@@ -577,6 +577,144 @@
           "alt": "Hình vẽ ba widget cỡ nhỏ cùng hiện từ quotation, mỗi widget một ảnh nền khác màu."
         }
       }
+    },
+    "habit-tracking-app": {
+      "title": "Từ ý tưởng đến nguyên mẫu ứng dụng theo dõi thói quen",
+      "summary": "Quá trình tôi cùng Claude xây dựng Thói quen mỗi ngày, từ bản checklist đơn giản đến nguyên mẫu đã chạy trên điện thoại Android.",
+      "status": "Testing — đã chạy trên thiết bị thật",
+      "problem": "Tôi muốn có một ứng dụng theo dõi thói quen mà chính mình sẽ mở ra mỗi ngày. Khi tôi hỏi ý tưởng, Claude đưa ra năm hướng và khuyên làm ứng dụng quản lý chi tiêu. Tôi chọn theo dõi thói quen vì biết mình sẽ dùng.\n\nỨng dụng cần trả lời được hai câu hỏi: hôm nay tôi đã làm được gì, và so với trước đây tôi đang tốt lên hay xấu đi.",
+      "approach": "Tôi mô tả mong muốn, xem bản chạy được rồi góp ý tiếp. Ứng dụng được xây dựng gần như hoàn toàn qua trao đổi với Claude. Tôi ít khi gọi được tên từng thành phần giao diện, nên thường tả cảm giác mình muốn có khi dùng.\n\nBản đầu tiên có sau khoảng 12 phút. Trước khi tôi mở nó lần đầu, hai phiên AI riêng đã soát phần tính toán và phần giao diện, tìm ra 25 chỗ cần sửa.",
+      "solutionTitle": "Giải pháp",
+      "stages": {
+        "interface": {
+          "title": "1. Giao diện: từ bảng việc đến bảng tin",
+          "body": "Bản đầu có ba trang: việc hôm nay, cân nặng và tổng kết tuần. Nó dùng được nhưng khô khan. Tôi muốn mở ứng dụng lên có cảm giác quen thuộc như đang lướt mạng xã hội.\n\nKhoảng 20 phút sau yêu cầu đó, ứng dụng có bảng tin, vòng tròn cho từng ngày, bài đăng và trang cá nhân.\n\n[versions]"
+        },
+        "checklist": {
+          "title": "2. Checklist: xem nhanh, không ép làm đủ mỗi ngày",
+          "body": "Checklist nằm ngay trên bảng tin. Mỗi việc có nút đánh dấu và số ngày duy trì liên tục. Vòng tròn phía trên cho biết từng ngày đã hoàn thành bao nhiêu.\n\nCó thói quen không cần làm hằng ngày. Ví dụ, việc “Tập sức mạnh” đặt mục tiêu ba buổi một tuần, nên ứng dụng hiện “1/3 tuần này, hôm nay nghỉ cũng được”."
+        },
+        "journal": {
+          "title": "3. Nhật ký: mỗi ngày là một bài đăng",
+          "body": "Những gì ghi trong ngày được gom thành một bài trên bảng tin: việc đã xong, cân nặng, tâm trạng, vài dòng viết thêm và ảnh. Ảnh đã đăng được xếp thành lưới ở trang cá nhân, cạnh các cột mốc.\n\n[journal]"
+        },
+        "progress": {
+          "title": "4. Tiến bộ: kết luận trước, số liệu sau",
+          "body": "Trang Tiến bộ mở đầu bằng một câu như “Cậu đang tốt lên”, sau đó mới đến các con số dùng để so sánh. Trang Tổng kết cho xem lại theo tuần hoặc tháng. Người dùng nắm được tình hình mà không phải tự đọc biểu đồ.\n\n[progress]"
+        },
+        "personal": {
+          "title": "5. Cá nhân hóa: màu sắc và cách trò chuyện",
+          "body": "Ứng dụng có bảy giao diện chọn sẵn, kèm phần tự chỉnh màu và cỡ chữ. Hơn 900 lời khen và lời khuyên được viết như lời một người bạn. Người dùng chọn được cách xưng hô: cậu tớ, mày tao, bạn mình hoặc bồ tui.\n\n[themes]"
+        },
+        "phone": {
+          "title": "6. Từ trang web đến điện thoại",
+          "body": "Tôi muốn lời nhắc hiện ngay trên màn hình khóa, điều mà bản web của tôi chưa tự làm được. Claude chuyển bản web thành ứng dụng Android và giữ nguyên giao diện. Mỗi tối, ứng dụng được đặt để gửi một lời nhắc trong khoảng 20:00 đến 21:00.\n\n[notification]"
+        }
+      },
+      "testing": {
+        "title": "Kiểm thử: ba nguồn kết quả khác nhau",
+        "body": "[evidence]\n\nSau lần đánh giá đầu, tôi cho AI lặp lại bảy vòng kiểm thử, nhận xét và sửa. Theo ghi nhận của AI, riêng sáu vòng đầu đã sửa 81 lỗi. Bốn lỗi đáng nhớ:\n\n[bugs]\n\nThử trên máy ảo còn cho thấy thông báo có thể đến sau 21:00. Lỗi này được sửa trong bản 1.0.1."
+      },
+      "tables": {
+        "evidence": {
+          "columns": {
+            "source": "Nguồn",
+            "done": "Đã làm gì",
+            "shows": "Cho biết điều gì"
+          },
+          "rows": {
+            "ai": {
+              "source": "AI đánh giá",
+              "done": "Một phiên AI đóng vai người dùng trong khoảng 9 tuần giả lập, chấm 7/10 và nêu 9 lỗi",
+              "shows": "Gợi ý chỗ cần sửa. Đây không phải điểm của người dùng thật"
+            },
+            "emulator": {
+              "source": "Máy Android ảo",
+              "done": "AI mở ứng dụng, đánh dấu việc, đăng ảnh và nhận thông báo",
+              "shows": "Các chức năng này chạy được trong môi trường giả lập"
+            },
+            "phone": {
+              "source": "Điện thoại thật",
+              "done": "Tôi cài ứng dụng trên một điện thoại Android phụ, thử đánh dấu việc, đăng ảnh và nhận thông báo buổi tối",
+              "shows": "Các chức năng này dùng tốt trên thiết bị đó. Chưa đủ để kết luận cho các máy khác hay về hiệu quả lâu dài"
+            }
+          }
+        },
+        "bugs": {
+          "columns": {
+            "issue": "Lỗi",
+            "fix": "Cách sửa"
+          },
+          "rows": {
+            "marks": {
+              "issue": "Chọn xưng hô “bồ, tui” thì dấu tích không được lưu",
+              "fix": "Sửa phần lưu và thêm bài kiểm thử"
+            },
+            "verdict": {
+              "issue": "Kết luận tốt lên hay xấu đi đổi qua đổi lại liên tục",
+              "fix": "Chỉ đổi khi chênh lệch đủ rõ và kéo dài hai ngày liền"
+            },
+            "photo": {
+              "issue": "Mạng chậm có thể làm mất ảnh đang đăng",
+              "fix": "Giữ bản nháp, cho đăng lại mà không bị trùng"
+            },
+            "praise": {
+              "issue": "Ứng dụng khen giảm cân cả khi người dùng đang buồn",
+              "fix": "Chuyển sang hỏi thăm"
+            }
+          }
+        }
+      },
+      "currentTitle": "Hiện trạng",
+      "current": "Nguyên mẫu đã có bản web và bản Android. Bản Android đã được cài trên một điện thoại phụ của tôi, các chức năng đã thử đều dùng tốt. Bản iPhone chưa được thử trên máy thật. Ứng dụng chưa phát hành trên cửa hàng nào, mã nguồn và file cài đặt không được công khai.\n\nTôi chưa có đủ thời gian sử dụng để nói ứng dụng giúp duy trì thói quen tốt hơn hay không.",
+      "lessons": {
+        "title": "Những điều tôi học được",
+        "items": {
+          "purpose": {
+            "title": "Nói rõ mục đích từ đầu.",
+            "body": "Khi tôi yêu cầu nhắc nhở trên màn hình khóa, AI lại đặt lời nhắc qua Google Lịch. Điều tôi cần là thông báo của chính ứng dụng, nên phần đó phải làm lại."
+          },
+          "feeling": {
+            "title": "Tả cảm giác vẫn là một yêu cầu thiết kế.",
+            "body": "Mong muốn “biết mình đang tốt lên hay xấu đi” đã định hình cả trang Tiến bộ."
+          },
+          "praise": {
+            "title": "Lời khen cũng cần kiểm thử.",
+            "body": "Một câu đúng về số liệu vẫn có thể sai thời điểm với người đang buồn."
+          },
+          "retest": {
+            "title": "Thêm tính năng thì kiểm thử lại.",
+            "body": "Sau khi có phần đăng ảnh, tôi cho chạy tiếp các vòng kiểm thử."
+          },
+          "limits": {
+            "title": "Nhiều phiên AI chạy song song tốn lượt sử dụng.",
+            "body": "Có lúc công việc phải dừng gần hai tiếng, nên cần lưu lại một bản chạy được sau mỗi vòng."
+          }
+        }
+      },
+      "next": "Tôi sẽ tiếp tục dùng ứng dụng trên điện thoại thật, chú ý xem lời nhắc có đến đúng giờ, dữ liệu có được giữ đầy đủ và phần nào tôi thực sự dùng hằng ngày. Những ghi nhận đó sẽ quyết định tính năng nào được giữ lại và hoàn thiện.",
+      "images": {
+        "versions": {
+          "caption": "Trái: bản đầu tiên. Phải: bản hiện tại. Số liệu mẫu.",
+          "alt": "Bản đầu tiên với lịch và danh sách việc, đặt cạnh bản hiện tại có bảng tin và vòng tròn từng ngày"
+        },
+        "journal": {
+          "caption": "Nhật ký và trang cá nhân. Tên, số liệu và hình trong ứng dụng đều là mẫu.",
+          "alt": "Bài nhật ký có ảnh trên bảng tin và trang cá nhân với cột mốc, lưới ảnh"
+        },
+        "progress": {
+          "caption": "Trang Tiến bộ và trang Tổng kết. Số liệu mẫu.",
+          "alt": "Trang Tiến bộ với kết luận Cậu đang tốt lên và trang Tổng kết theo tuần"
+        },
+        "themes": {
+          "caption": "Cùng một bảng tin ở ba giao diện Đại dương, Vườn xanh và Đêm tím. Số liệu mẫu.",
+          "alt": "Bảng tin của ứng dụng Thói quen mỗi ngày ở ba giao diện màu xanh dương, xanh lá và tím tối"
+        },
+        "notification": {
+          "caption": "Thông báo do ứng dụng gửi, chụp trên máy Android ảo, không phải điện thoại thật.",
+          "alt": "Thông báo của ứng dụng trên màn hình khóa của máy Android ảo"
+        }
+      }
     }
   }
 }
