@@ -25,9 +25,79 @@
     "connect": "Kết nối"
   },
   "cta": {
-    "exploreServices": "Khám phá giải pháp"
+    "exploreServices": "Khám phá giải pháp",
+    "viewDetails": "Xem chi tiết"
   },
   "notFound": {
     "title": "Không tìm thấy trang"
+  },
+  "home": {
+    "lead": "Ứng dụng AI vào những công việc hằng ngày của hộ kinh doanh và doanh nghiệp nhỏ — từ nội dung, vận hành đến quy trình làm việc.",
+    "flow": {
+      "problem": "Vấn đề",
+      "process": "Quy trình",
+      "solution": "Giải pháp"
+    },
+    "problems": {
+      "title": "Những công việc có thể làm tốt hơn",
+      "items": {
+        "content": {
+          "title": "Nội dung mất nhiều thời gian",
+          "body": "Lên ý tưởng, tạo nội dung và theo dõi phản hồi."
+        },
+        "operations": {
+          "title": "Vận hành còn thủ công",
+          "body": "Quản lý thông tin và công việc trên nhiều công cụ."
+        },
+        "repetition": {
+          "title": "Quy trình lặp lại",
+          "body": "Tìm kiếm, tổng hợp, kiểm tra và chuẩn bị tài liệu."
+        }
+      }
+    },
+    "services": {
+      "title": "Giải pháp",
+      "lead": "Bắt đầu từ vấn đề cụ thể, lựa chọn công nghệ phù hợp với cách bạn làm việc.",
+      "items": {
+        "content": {
+          "title": "AI Content & Marketing Automation",
+          "body": "Tự động hóa các bước tạo nội dung, đăng tải và theo dõi hiệu quả."
+        },
+        "management": {
+          "title": "Business Management Tools",
+          "body": "Công cụ số hỗ trợ quản lý, theo dõi và tổ chức công việc kinh doanh."
+        },
+        "workflow": {
+          "title": "AI Workflow Automation",
+          "body": "Kết nối các bước công việc, hỗ trợ tổng hợp và xử lý thông tin."
+        }
+      }
+    },
+    "process": {
+      "title": "Cách hợp tác",
+      "items": {
+        "intake": {
+          "title": "Tiếp nhận nhu cầu",
+          "body": "Hiểu công việc hiện tại và kết quả bạn mong muốn."
+        },
+        "proposal": {
+          "title": "Đánh giá và đề xuất",
+          "body": "Xác định cơ hội tự động hóa, lựa chọn cách tiếp cận phù hợp."
+        },
+        "delivery": {
+          "title": "Thực hiện và kiểm thử",
+          "body": "Xây dựng, thử nghiệm và điều chỉnh theo phạm vi đã thống nhất."
+        }
+      }
+    },
+    "about": {
+      "title": "Một cách tiếp cận thực tế với AI.",
+      "body": "bythieuw là không gian phát triển, thử nghiệm và ứng dụng AI vào những bài toán công việc thực tế.",
+      "link": "Tìm hiểu về bythieuw"
+    },
+    "contact": {
+      "title": "Cùng tìm lời giải cho công việc của bạn.",
+      "body": "Chia sẻ nhu cầu và cùng đánh giá giải pháp phù hợp với từng dự án."
+    }
   }
 }
