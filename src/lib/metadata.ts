@@ -9,6 +9,7 @@ export const baseMetadata: Metadata = {
   metadataBase: new URL(site.url),
   title: site.name,
   robots,
+  verification: { google: site.googleVerification },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },

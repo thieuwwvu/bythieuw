@@ -6,6 +6,8 @@ export const site = {
   url: "https://bythieuw.vthieu2204.workers.dev",
   /** Mở lập chỉ mục từ khi công bố V1 (P05). Đổi thành false để chặn lại. */
   indexable: true as boolean,
+  /** Mã xác minh Google Search Console. Công khai trong HTML, không phải bí mật. Xóa đi là mất xác minh. */
+  googleVerification: "6iZPcjrTm7Um5aBjZUqpiMNDLMIYsT8RW5pm_6VuNoY",
   email: "vuthieu2204@gmail.com",
   facebook: "https://www.facebook.com/thieuwwvu/",
   github: "https://github.com/thieuwwvu/bythieuw",
