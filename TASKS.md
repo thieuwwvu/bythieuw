@@ -45,9 +45,9 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 
 | Task ID | Việc | Task Owner | Task Status | Acceptance Criteria |
 |---|---|---|---|---|
-| M-01 | Khung website: static export, VI/EN, theme, header, footer, ba trang 404, favicon (R18), CI | Claude | In Review | Lint, TypeScript, build đạt; chạy đúng trên bản mô phỏng Cloudflare; chỉ chứa chữ đã có trong tài liệu được duyệt |
-| M-02 | Kết nối Cloudflare Workers với GitHub | Project Owner | Ready | Làm theo Phần C của SETUP.md, có địa chỉ `workers.dev` |
-| M-03 | Kiểm tra bản chạy thật: từng URL, HTTP 404, noindex, Preview, rollback, Lighthouse | Claude | Blocked | Chờ M-02. Kết quả ghi vào Handover Notes, địa chỉ thật được điền vào `src/config/site.ts` |
+| M-01 | Khung website: static export, VI/EN, theme, header, footer, ba trang 404, favicon (R18), CI | Claude | Done | Lint, TypeScript, build đạt; chạy đúng trên bản mô phỏng Cloudflare; chỉ chứa chữ đã có trong tài liệu được duyệt |
+| M-02 | Kết nối Cloudflare Workers với GitHub | Project Owner | Done | Làm theo Phần C của SETUP.md, có địa chỉ `workers.dev` |
+| M-03 | Kiểm tra bản chạy thật: từng URL, HTTP 404, noindex, Preview, rollback, Lighthouse | Claude | In Progress | Kết quả ghi vào Handover Notes, địa chỉ thật được điền vào `src/config/site.ts` |
 | M-04 | Duyệt câu chữ tiếng Việt theo từng trang, bắt đầu từ Home | Project Owner | Ready | Mỗi trang được duyệt trước khi đưa vào repository |
 | M-05 | Dựng năm trang chính theo DESIGN.md | Claude | Blocked | Chờ M-04, làm lần lượt từng trang |
 
