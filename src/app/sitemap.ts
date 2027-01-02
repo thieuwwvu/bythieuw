@@ -1,13 +1,15 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/config/site";
+import { posts } from "@/config/posts";
 import { projects } from "@/config/projects";
-import { locales, pageHref, pageKeys, projectHref, type Locale } from "@/i18n/routing";
+import { locales, pageHref, pageKeys, postHref, projectHref, type Locale } from "@/i18n/routing";
 
 export const dynamic = "force-static";
 
 const paths: ((locale: Locale) => string)[] = [
   ...pageKeys.map((page) => (locale: Locale) => pageHref(locale, page)),
   ...projects.map(({ slug }) => (locale: Locale) => projectHref(locale, slug)),
+  ...posts.map(({ slug }) => (locale: Locale) => postHref(locale, slug)),
 ];
 
 /** Để trống khi website đang chặn lập chỉ mục. */

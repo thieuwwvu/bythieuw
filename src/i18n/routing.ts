@@ -7,6 +7,7 @@ export const pages = {
   home: "",
   services: "/services",
   projects: "/projects",
+  journal: "/journal",
   about: "/about",
   contact: "/contact",
 } as const;
@@ -21,6 +22,8 @@ export const pageHref = (locale: Locale, page: PageKey) => `/${locale}${pages[pa
 
 export const projectHref = (locale: Locale, slug: string) =>
   `${pageHref(locale, "projects")}/${slug}`;
+
+export const postHref = (locale: Locale, slug: string) => `${pageHref(locale, "journal")}/${slug}`;
 
 export const otherLocale = (locale: Locale): Locale => (locale === "vi" ? "en" : "vi");
 

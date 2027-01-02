@@ -89,6 +89,8 @@ Khối Services trên Home chỉ giới thiệu tổng quan và dẫn đến tra
 | Trang | Tiếng Việt | Tiếng Anh |
 |---|---|---|
 | Home | `/vi` | `/en` |
+| Journal (D22) | `/vi/journal` | `/en/journal` |
+| Bài viết (D22) | `/vi/journal/[slug]` | `/en/journal/[slug]` |
 | About | `/vi/about` | `/en/about` |
 | Services | `/vi/services` | `/en/services` |
 | Projects | `/vi/projects` | `/en/projects` |
@@ -343,6 +345,7 @@ Ngân sách ưu tiên miễn phí. Mọi khoản chi phải được Owner duy�
 | D19 | Khi chưa có dự án nào được duyệt, nút "Xem dự án" ở About và các trang 404 đổi thành "Khám phá giải pháp", dẫn đến Services. Menu vẫn giữ mục Dự án | Đã duyệt (2027-01-02) |
 | D20 | About được thiết kế đủ các phần theo DS-02. Phần nào chưa có nội dung được duyệt thì ẩn | Đã duyệt (2027-01-02) |
 | D21 | Dùng tên miền riêng `bythieuw.com`, mua tại Cloudflare | Đã duyệt (2027-01-02). Thay thế D10 |
+| D22 | Mở mục Journal (tiếng Việt: Chia sẻ), tách với Projects và Services: kinh nghiệm rút ra và cách người đọc áp dụng. Menu: Services → Projects → Journal → About → Contact | Đã duyệt (2027-01-02). Thay thế phần Journal của D04 |
 | P01 | Ba giá trị của Publication Status | Đã duyệt |
 | P02 | Classification và Project Status của từng dự án | Đã duyệt |
 | P03 | Definition of Done và Acceptance Criteria chi tiết | Đã duyệt |

@@ -276,3 +276,11 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 - Tiêu đề case study giữ các cụm từ như "theo dõi", "thói quen" trên cùng một dòng (`src/lib/keep-phrases.ts`).
 - Home: dự án nằm ở khối AI Lab. Sitemap có 20 URL.
 - Đã kiểm tra bằng Chromium ở 320, 390, 768 và 1440px. Chưa thử trang này trên điện thoại thật.
+
+### 2027-01-02, Claude → ChatGPT / Owner: mở mục Journal (D22)
+
+- Owner đã duyệt câu chữ VI, EN của trang và bài đầu tiên.
+- Journal trả lời "tôi đã học được gì và bạn áp dụng thế nào", tách với Dự án và Giải pháp. Menu, footer, sitemap, ảnh xem trước và `check:export` đều có mục mới.
+- Bài đầu tiên rút từ bản hướng dẫn gốc của Thói quen mỗi ngày, dùng lại ba ảnh và chú thích đã duyệt ở case study. Câu lệnh mẫu có nút sao chép.
+- Thêm bài mới: thêm vào đầu danh sách trong `src/config/posts.ts` và tạo `src/content/journal/<slug>.ts` có đủ VI, EN. TypeScript báo lỗi nếu thiếu một ngôn ngữ.
+- Không thêm thư viện. Đã kiểm tra bằng Chromium ở 320, 390, 768, 1024 và 1440px. Chưa thử trên điện thoại thật.
