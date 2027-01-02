@@ -198,3 +198,10 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 - Phần Công cụ vẫn ẩn vì chưa có nội dung được duyệt (D20).
 - Ảnh cá nhân 3:4 ở phần mở đầu (N4), Owner đã duyệt bố cục và mô tả ảnh: bên phải chữ từ 768px, dưới hai nút trên điện thoại. File `public/about/portrait.webp`, 900x1200, không có metadata.
 - Case study website bythieuw: bỏ giới hạn "chưa có câu chuyện" và sửa câu về việc tiếp theo.
+
+### 2027-01-02, Claude → ChatGPT / Owner: case study thứ ba, iPhone Vocabulary Widget
+
+- Owner đã duyệt câu chữ VI, EN, tên, trạng thái "Live (Personal Use)" và quyền công khai. Chỉ áp dụng cho widget học tiếng Anh.
+- Bốn hình đều là hình vẽ minh họa, không phải ảnh chụp thực tế: tiêu đề phần hình là "Hình minh họa" và mỗi chú thích đều ghi rõ. Hình ba kích thước dùng làm ảnh bìa. Chữ trong hình là tiếng Việt ở cả hai ngôn ngữ.
+- Home: hai dự án đầu ở Dự án nổi bật, widget ở khối AI Lab mới (DESIGN.md mục 6, T11) nên không lặp. Projects có ba thẻ, mỗi case study có hai dự án khác.
+- `src/config/projects.ts` có thêm `illustrations` cho hình khổ ngang và `statusLabel`. Trong `src/messages`, một dòng trống tách đoạn; `solutionMore`, `limits` và `results` không bắt buộc.

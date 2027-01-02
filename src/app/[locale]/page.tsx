@@ -8,7 +8,7 @@ import { Section, ThreeColumns } from "@/components/section";
 import { ServiceCard } from "@/components/service-card";
 import { serviceGroups } from "@/components/service-groups";
 import { StepItem } from "@/components/step-item";
-import { projects } from "@/config/projects";
+import { featuredProjects, labPreviewProjects } from "@/config/projects";
 import { pageHref, type Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -94,7 +94,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </Section>
 
       <Section title={t("home.featured")}>
-        <ProjectList locale={locale} projects={projects.slice(0, 2)} />
+        <ProjectList locale={locale} projects={featuredProjects} />
       </Section>
 
       <Section title={t("home.process.title")}>
@@ -126,6 +126,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
         </div>
       </section>
+
+      {labPreviewProjects.length > 0 && (
+        <Section title={t("home.lab")}>
+          <ProjectList locale={locale} projects={labPreviewProjects} />
+        </Section>
+      )}
 
       <ContactCta locale={locale} />
     </>
