@@ -217,3 +217,22 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 - Owner chọn Cloudflare Web Analytics. Công cụ đã có số liệu của `bythieuw.com` trên dashboard, không cần thêm mã vào website.
 - Giới hạn: không đếm được lượt bấm email và Facebook. Dữ liệu cũ hơn 7 ngày chỉ giữ khoảng 10% mẫu. Nếu sau này cần đếm lượt bấm, xem lại Umami Cloud hoặc GoatCounter.
 - Case study website bythieuw: sửa câu ở phần kết quả, VI và EN, Owner đã duyệt.
+
+### 2027-01-02, Claude → ChatGPT / Owner: phóng to ảnh case study và hậu kiểm (Issue #27, P2)
+
+- Ảnh chi tiết trong ba case study bấm vào thì mở trình xem toàn màn hình (`src/components/zoomable-image.tsx`), dùng `<dialog>` của trình duyệt, không thêm thư viện. Có nút Phóng to/Thu nhỏ và Đóng, phím Escape, giữ chú thích và alt. Không có JavaScript thì mở thẳng file ảnh. Ảnh bìa và thẻ dự án không đổi.
+- Trình xem dùng lại đúng file của ảnh nhỏ nên không tải thêm ảnh.
+
+| Thiết bị, trình duyệt | Phạm vi | Kết quả |
+|---|---|---|
+| Chromium, mô phỏng Cloudflare trên máy | Trình xem: 3 case study ở 320, 390, 768, 1024, 1440px, chia đều VI/EN và sáng/tối; chạm, chuột, bàn phím, giữ focus, trả focus, giữ vị trí cuộn, axe trong trình xem | Đạt |
+| Chromium, mô phỏng Cloudflare trên máy | Hai hành trình Home → Contact của Issue #27 và mở thẳng case study, VI/EN, sáng/tối, 390 và 1440px; System theo máy; sao chép email thành công và thất bại; đích mailto và Facebook | Đạt |
+| Chromium, mô phỏng Cloudflare trên máy | 16 trang ở 5 chiều rộng không tràn ngang; 404 trả HTTP 404 và noindex | Đạt |
+| Lighthouse mobile, bản build trên máy | 16 trang: Performance 92 đến 98, Accessibility, Best Practices và SEO 100 | Đạt, không phải số đo trên website thật |
+| bythieuw.com, đọc qua công cụ tải trang | Sitemap đúng 16 URL; `www` và địa chỉ cũ dẫn về đúng trang trên tên miền mới | Đạt, chưa đọc được mã HTTP chính xác |
+| bythieuw.com | Mã HTTP 404 chính xác, header noindex của bản xem thử, Lighthouse trên website thật | Chưa kiểm tra được từ môi trường làm việc |
+| iPhone (Safari), VoiceOver | Website trước khi có trình xem: Owner báo đạt | Trình xem: chờ thử |
+| Android Chrome, Firefox, Safari trên máy tính | | Chờ thử, chưa có thiết bị |
+
+- Đổi ngôn ngữ ở trang Projects làm bộ lọc về Tất cả. DESIGN.md chỉ yêu cầu Back khôi phục bộ lọc và đổi ngôn ngữ giữ đúng trang, cả hai đều đạt, nên đây không phải lỗi.
+- Đây không phải chứng nhận WCAG toàn bộ.

@@ -86,6 +86,12 @@
   margin-inline: auto;
 }
 
+/* Trang phía sau đứng yên khi đang xem ảnh lớn, và không xô ngang vì mất thanh cuộn. */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
 /* Bộ lọc dự án chỉ ẩn thẻ, không đổi bố cục lưới (T13). */
 [data-filter="business"] [data-group]:not([data-group="Business"]),
 [data-filter="ai-lab"] [data-group]:not([data-group="AI Lab"]) {

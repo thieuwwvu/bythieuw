@@ -277,7 +277,12 @@
     "illustrations": "Hình minh họa",
     "current": "Hiện trạng",
     "next": "Bước tiếp theo",
-    "related": "Dự án khác"
+    "related": "Dự án khác",
+    "viewer": {
+      "close": "Đóng",
+      "zoomIn": "Phóng to",
+      "zoomOut": "Thu nhỏ"
+    }
   },
   "cases": {
     "buffet-xien-anh-beo": {
