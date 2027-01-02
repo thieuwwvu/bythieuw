@@ -47,7 +47,7 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 |---|---|---|---|---|
 | M-01 | Khung website: static export, VI/EN, theme, header, footer, ba trang 404, favicon (R18), CI | Claude | Done | Lint, TypeScript, build đạt; chạy đúng trên bản mô phỏng Cloudflare; chỉ chứa chữ đã có trong tài liệu được duyệt |
 | M-02 | Kết nối Cloudflare Workers với GitHub | Project Owner | Done | Làm theo Phần C của SETUP.md, có địa chỉ `workers.dev` |
-| M-03 | Kiểm tra bản chạy thật: từng URL, HTTP 404, noindex, Preview, rollback, Lighthouse | Claude | In Progress | Kết quả ghi vào Handover Notes, địa chỉ thật được điền vào `src/config/site.ts` |
+| M-03 | Kiểm tra bản chạy thật: từng URL, HTTP 404, noindex, Preview, rollback, Lighthouse | Claude | Done | Kết quả ghi vào Handover Notes, địa chỉ thật được điền vào `src/config/site.ts` |
 | M-04 | Duyệt câu chữ tiếng Việt theo từng trang, bắt đầu từ Home | Project Owner | Done | Mỗi trang được duyệt trước khi đưa vào repository. Tiếng Việt: đã duyệt cả năm trang và trang 404 ngày 2027-01-02. Tiếng Anh: đã duyệt cùng ngày (PR #15) |
 | M-05 | Dựng năm trang chính theo DESIGN.md | Claude | Done | Làm lần lượt từng trang sau khi chữ được duyệt (M-04). Home: Done. Services: Done. Contact: Done. About: Done. Projects: Done |
 
@@ -173,5 +173,6 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 
 - Mở lập chỉ mục trong `src/config/site.ts`. Trang 404 và bản xem thử vẫn là noindex. Trang `/` có canonical về `/vi`. Muốn chặn lại thì đổi `indexable` về `false`.
 - Owner đã thử rollback trên Cloudflare và quay lại bản mới nhất, kết quả đạt.
+- Owner đã nghe thử bằng VoiceOver trên iPhone, kết quả đạt.
 - Chưa có case study vì chưa có dự án nào được duyệt công khai. Owner chọn làm Quán Xiên Bẩn trước, sau khi công bố.
 - Chưa thử: Android, Firefox, Safari trên máy tính. Làm sau khi công bố.
