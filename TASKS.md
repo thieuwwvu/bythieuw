@@ -48,8 +48,8 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 | M-01 | Khung website: static export, VI/EN, theme, header, footer, ba trang 404, favicon (R18), CI | Claude | Done | Lint, TypeScript, build đạt; chạy đúng trên bản mô phỏng Cloudflare; chỉ chứa chữ đã có trong tài liệu được duyệt |
 | M-02 | Kết nối Cloudflare Workers với GitHub | Project Owner | Done | Làm theo Phần C của SETUP.md, có địa chỉ `workers.dev` |
 | M-03 | Kiểm tra bản chạy thật: từng URL, HTTP 404, noindex, Preview, rollback, Lighthouse | Claude | In Progress | Kết quả ghi vào Handover Notes, địa chỉ thật được điền vào `src/config/site.ts` |
-| M-04 | Duyệt câu chữ tiếng Việt theo từng trang, bắt đầu từ Home | Project Owner | In Progress | Mỗi trang được duyệt trước khi đưa vào repository. Tiếng Việt: đã duyệt cả năm trang và trang 404 ngày 2027-01-02. Tiếng Anh: chờ duyệt |
-| M-05 | Dựng năm trang chính theo DESIGN.md | Claude | In Progress | Làm lần lượt từng trang sau khi chữ được duyệt (M-04). Home: Done. Services: Done. Contact: Done. About: Done. Projects: Done |
+| M-04 | Duyệt câu chữ tiếng Việt theo từng trang, bắt đầu từ Home | Project Owner | Done | Mỗi trang được duyệt trước khi đưa vào repository. Tiếng Việt: đã duyệt cả năm trang và trang 404 ngày 2027-01-02. Tiếng Anh: đã duyệt cùng ngày (PR #15) |
+| M-05 | Dựng năm trang chính theo DESIGN.md | Claude | Done | Làm lần lượt từng trang sau khi chữ được duyệt (M-04). Home: Done. Services: Done. Contact: Done. About: Done. Projects: Done |
 
 ## Handover Notes
 
@@ -161,7 +161,7 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 
 ### 2027-01-02, Claude → ChatGPT / Owner: xử lý review Issue #14, nhóm A
 
-- A1: đã đưa toàn bộ đề xuất tiếng Anh vào, bảng đối chiếu nằm trong mô tả PR. **Chờ Owner duyệt.** Ba đề xuất sửa tiếng Việt chưa áp dụng, chờ Owner quyết.
+- A1: đã đưa toàn bộ đề xuất tiếng Anh vào, bảng đối chiếu nằm trong mô tả PR. Owner đã duyệt toàn bộ tiếng Anh ngày 2027-01-02, và đồng ý sửa ba câu tiếng Việt theo Issue #14.
 - A2: description của mỗi trang, cả Open Graph, là câu dẫn của chính trang đó, nên tiếng Việt không có câu mới cần duyệt. `check:export` báo lỗi nếu hai trang cùng ngôn ngữ trùng description.
 - A3: tên ba nhóm ở Home, tagline, slogan, Build/Explore/Evolve và nút đổi ngôn ngữ có `lang` riêng. Chưa nghe thử bằng trình đọc màn hình.
 - A4, trên Chromium với bản build này: mười trang và ba trang 404 ở tám chiều rộng 320 đến 1440, sáng và tối, không tràn ngang, nút tối thiểu 44px, axe không báo lỗi; menu, bàn phím, theme, đổi ngôn ngữ, anchor, sao chép email, tắt JavaScript đều đạt. Owner đã mở trên iPhone và báo ổn. Chưa thử: Android thật, Firefox, Safari trên máy tính, trình đọc màn hình.
