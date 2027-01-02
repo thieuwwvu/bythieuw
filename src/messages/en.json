@@ -29,7 +29,8 @@
     "viewDetails": "View details"
   },
   "notFound": {
-    "title": "Page not found"
+    "title": "Page not found",
+    "body": "The page may have moved or may not be published. Return home or explore solutions."
   },
   "home": {
     "lead": "Bring AI into everyday work for small businesses — from content and operations to recurring workflows.",
@@ -223,6 +224,14 @@
         "explore": "Test and find a suitable approach.",
         "evolve": "Evaluate, learn and refine with each iteration."
       }
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "lead": "Project content is being prepared and will be introduced here soon.",
+    "empty": {
+      "title": "No projects published yet",
+      "body": "In the meantime, explore solutions or discuss your needs."
     }
   }
 }

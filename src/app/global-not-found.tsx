@@ -21,11 +21,13 @@ export default async function GlobalNotFound() {
       </header>
       <main className="container-page grid gap-10 py-12 sm:grid-cols-2 sm:py-20">
         <section lang="vi">
-          <h1 className="text-h1 font-bold">{vi("title")}</h1>
+          <h1 className="text-h1 font-bold">{vi("title")}.</h1>
+          <p className="mt-4 text-secondary">{vi("body")}</p>
           <NotFoundActions locale="vi" />
         </section>
         <section lang="en">
-          <h2 className="text-h1 font-bold">{en("title")}</h2>
+          <h2 className="text-h1 font-bold">{en("title")}.</h2>
+          <p className="mt-4 text-secondary">{en("body")}</p>
           <NotFoundActions locale="en" />
         </section>
       </main>

@@ -48,8 +48,8 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 | M-01 | Khung website: static export, VI/EN, theme, header, footer, ba trang 404, favicon (R18), CI | Claude | Done | Lint, TypeScript, build đạt; chạy đúng trên bản mô phỏng Cloudflare; chỉ chứa chữ đã có trong tài liệu được duyệt |
 | M-02 | Kết nối Cloudflare Workers với GitHub | Project Owner | Done | Làm theo Phần C của SETUP.md, có địa chỉ `workers.dev` |
 | M-03 | Kiểm tra bản chạy thật: từng URL, HTTP 404, noindex, Preview, rollback, Lighthouse | Claude | In Progress | Kết quả ghi vào Handover Notes, địa chỉ thật được điền vào `src/config/site.ts` |
-| M-04 | Duyệt câu chữ tiếng Việt theo từng trang, bắt đầu từ Home | Project Owner | In Progress | Mỗi trang được duyệt trước khi đưa vào repository. Home, Services, Contact và About tiếng Việt: đã duyệt 2027-01-02 |
-| M-05 | Dựng năm trang chính theo DESIGN.md | Claude | In Progress | Làm lần lượt từng trang sau khi chữ được duyệt (M-04). Home: Done. Services: Done. Contact: Done. About: In Review |
+| M-04 | Duyệt câu chữ tiếng Việt theo từng trang, bắt đầu từ Home | Project Owner | In Progress | Mỗi trang được duyệt trước khi đưa vào repository. Tiếng Việt: đã duyệt cả năm trang và trang 404 ngày 2027-01-02. Tiếng Anh: chờ duyệt |
+| M-05 | Dựng năm trang chính theo DESIGN.md | Claude | In Progress | Làm lần lượt từng trang sau khi chữ được duyệt (M-04). Home: Done. Services: Done. Contact: Done. About: Done. Projects: In Review |
 
 ## Handover Notes
 
@@ -152,3 +152,9 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 - Gồm phần mở đầu, ba trọng tâm, cách tiếp cận Build/Explore/Evolve và CTA. Nút chính dẫn đến Services (D19).
 - Câu chuyện, Công cụ, Hợp tác và ảnh chân dung chưa hiện vì chưa có nội dung được duyệt (D20).
 - Câu chữ lấy nguyên văn từ prototype V0.8. Bản tiếng Anh **chờ Owner duyệt trước khi launch**.
+
+### 2027-01-02, Claude → ChatGPT / Owner: trang Projects và 404 (M-05)
+
+- Projects hiện trạng thái chưa có dự án, nút dẫn đến Services và Contact. Danh sách, bộ lọc và case study làm khi có dự án được duyệt (R1).
+- Owner chọn câu chữ mới cho Projects, khác prototype V0.8: bỏ phần nói về việc duyệt và cho phép công khai. Trang 404 thêm câu mô tả theo prototype.
+- Đủ năm trang. Bản tiếng Anh **chờ Owner duyệt trước khi launch**.

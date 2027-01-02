@@ -21,7 +21,8 @@ export default async function LocaleNotFoundPage({ params }: PageProps<"/[locale
       <p aria-hidden="true" className="mb-6 font-mono text-display font-medium text-accent">
         404
       </p>
-      <h1 className="max-w-[760px] text-display font-bold">{t("title")}</h1>
+      <h1 className="max-w-[760px] text-display font-bold">{t("title")}.</h1>
+      <p className="mt-5 max-w-[620px] text-lead text-secondary">{t("body")}</p>
       <NotFoundActions locale={locale} />
     </section>
   );
