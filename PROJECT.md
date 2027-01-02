@@ -136,12 +136,15 @@ Một dự án có thể có nhiều Classification nếu đáp ứng đúng đ�
 | 3 | AI Procurement Assistant | AI-enabled Workflow | Building | Pending Approval | Business |
 | 4 | iPhone Vocabulary Widget (thuộc Personal AI Widgets) | AI-built | Live (Personal Use) | Approved for Publication | AI Lab |
 | 5 | Building bythieuw | AI-built | Live | Approved for Publication | AI Lab |
+| 6 | Thói quen mỗi ngày | AI-built | Testing | Approved for Publication | AI Lab |
 
 Owner cho phép công khai tên và logo Buffet Xiên Anh Béo (2027-01-02, trước đó tài liệu ghi là Quán Xiên Bẩn). Không công khai doanh thu, giá nhập hàng, số điện thoại và địa chỉ của quán. Ảnh Báo cáo dùng số liệu mẫu và có chú thích.
 
 Với AI Content Automation, Owner cho phép công khai tên kênh Hóa Ra Là Vậy, số liệu kèm phạm vi và ngày đo, và 9 ảnh đã xử lý (2027-01-02). Không công khai link Shopee, phần quản trị kênh, ảnh gốc và tên preset giọng đọc. Quyền công khai chỉ áp dụng cho nội dung case study về quy trình sản xuất video.
 
 Với Personal AI Widgets, Owner chỉ cho phép công khai widget học tiếng Anh và hình minh họa không chứa dữ liệu cá nhân nhạy cảm (2027-01-02). Mọi nội dung khác của dự án này vẫn là Pending Approval.
+
+Với Thói quen mỗi ngày, Owner cho phép công khai câu chữ VI, EN và 5 ảnh dùng số liệu mẫu (2027-01-02). Không công khai mã nguồn và file APK.
 
 **Quy định riêng cho AI Procurement Assistant:** chỉ giới thiệu qua ví dụ hoàn toàn giả lập.
 

@@ -267,3 +267,12 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 - Ảnh trong bài vẫn mở trình xem chung, vuốt qua được cả 9 ảnh. Ảnh chuyển sang WebP, không có metadata.
 - Home: dự án này đứng thứ hai nên hai dự án Business ở Dự án nổi bật, hai dự án AI Lab ở khối AI Lab, không lặp (T11). Services: nhóm nội dung và truyền thông có link đến case study.
 - Trạng thái là Testing. Chỉ đổi khi Owner quyết định.
+
+### 2027-01-02, Claude → ChatGPT / Owner: case study Thói quen mỗi ngày
+
+- Owner đã duyệt câu chữ VI, EN và 5 ảnh. Câu chữ giữ nguyên văn. Ảnh ba giao diện là ảnh bìa, và nằm cùng chú thích ở phần Cá nhân hóa thay vì lặp lại ngay dưới ảnh bìa.
+- Bài tách riêng ba nguồn kết quả: AI đánh giá, máy Android ảo và điện thoại thật của Owner. Trạng thái là Testing.
+- Dùng lại lựa chọn `article`, thêm bảng chữ nhiều cột, khối Kiểm thử và khối bài học. Trên điện thoại mỗi hàng của bảng xếp dọc. Link kênh, bảng số liệu và tài liệu tham khảo giờ là phần tùy chọn.
+- Tiêu đề case study giữ các cụm từ như "theo dõi", "thói quen" trên cùng một dòng (`src/lib/keep-phrases.ts`).
+- Home: dự án nằm ở khối AI Lab. Sitemap có 20 URL.
+- Đã kiểm tra bằng Chromium ở 320, 390, 768 và 1440px. Chưa thử trang này trên điện thoại thật.

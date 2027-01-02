@@ -24,13 +24,20 @@ type ProjectShape = {
   illustrations?: Readonly<Record<string, readonly [width: number, height: number]>>;
   /**
    * Bài viết dài: phần Giải pháp chia theo giai đoạn. Trong câu chữ, đoạn chỉ có [tên] là chỗ đặt
-   * ảnh cùng tên trong gallery, [metrics] là chỗ đặt bảng số liệu. Không có khối Hình ảnh riêng.
+   * ảnh hoặc bảng cùng tên, [metrics] là chỗ đặt bảng số liệu. Không có khối Hình ảnh riêng.
+   * Phần nào không khai báo thì không hiện.
    */
   article?: {
     stages: readonly string[];
-    metrics: readonly string[];
-    link: string;
-    references: Readonly<Record<string, string>>;
+    metrics?: readonly string[];
+    /** Bảng chữ nhiều cột. Trên điện thoại mỗi hàng xếp dọc. */
+    tables?: Readonly<Record<string, { columns: readonly string[]; rows: readonly string[] }>>;
+    /** Khối Kiểm thử, đặt sau Giải pháp. */
+    testing?: boolean;
+    /** Khối bài học, đặt sau Hiện trạng. */
+    lessons?: readonly string[];
+    link?: string;
+    references?: Readonly<Record<string, string>>;
   };
 };
 
@@ -108,6 +115,33 @@ const entries = [
       parts: [1600, 979],
       versions: [1600, 915],
       backgrounds: [1600, 544],
+    },
+  },
+  {
+    slug: "habit-tracking-app",
+    group: "AI Lab",
+    classification: "AI-built",
+    status: "Testing",
+    builtWith: "Claude",
+    features: [],
+    limits: [],
+    cover: ["themes"],
+    gallery: ["versions", "journal", "progress", "themes", "notification"],
+    illustrations: {
+      versions: [1338, 1378],
+      journal: [1338, 1378],
+      progress: [1338, 1378],
+      themes: [1600, 1114],
+      notification: [720, 760],
+    },
+    article: {
+      stages: ["interface", "checklist", "journal", "progress", "personal", "phone"],
+      tables: {
+        evidence: { columns: ["source", "done", "shows"], rows: ["ai", "emulator", "phone"] },
+        bugs: { columns: ["issue", "fix"], rows: ["marks", "verdict", "photo", "praise"] },
+      },
+      testing: true,
+      lessons: ["purpose", "feeling", "praise", "retest", "limits"],
     },
   },
 ] as const satisfies readonly ProjectShape[];
