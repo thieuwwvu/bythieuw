@@ -6,6 +6,8 @@ import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { ContactCta } from "@/components/contact-cta";
 import { ProjectCover } from "@/components/project-cover";
+import { ProjectList } from "@/components/project-list";
+import { Section } from "@/components/section";
 import { projectImage, projects } from "@/config/projects";
 import { site } from "@/config/site";
 import { pageHref, projectHref, type Locale } from "@/i18n/routing";
@@ -21,15 +23,17 @@ async function load({ params }: Props) {
   const locale = rawLocale as Locale;
   const project = projects.find((item) => item.slug === slug) ?? notFound();
   const t = await getTranslations({ locale });
-  return { locale, project, t };
+  /** Câu chữ của dự án. check:export báo lỗi nếu thiếu khóa nào. */
+  const text = (key: string) => t(`cases.${project.slug}.${key}` as `cases.${typeof project.slug}.title`);
+  return { locale, project, t, text };
 }
 
 export async function generateMetadata(props: Props) {
-  const { locale, project, t } = await load(props);
+  const { locale, project, text } = await load(props);
   return buildMetadata({
     locale,
-    title: `${t(`cases.${project.slug}.title`)} — ${site.name}`,
-    description: t(`cases.${project.slug}.summary`),
+    title: `${text("title")} — ${site.name}`,
+    description: text("summary"),
     href: (target) => projectHref(target, project.slug),
   });
 }
@@ -44,8 +48,8 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
 }
 
 export default async function CaseStudyPage(props: Props) {
-  const { locale, project, t } = await load(props);
-  const base = `cases.${project.slug}` as const;
+  const { locale, project, t, text } = await load(props);
+  const related = projects.filter(({ slug }) => slug !== project.slug);
   const meta = [
     ["group", project.group],
     ["classification", project.classification],
@@ -63,8 +67,8 @@ export default async function CaseStudyPage(props: Props) {
           <ArrowLeft aria-hidden="true" size={18} />
           {t("case.back")}
         </Link>
-        <h1 className="mt-5 max-w-[920px] text-display font-bold">{t(`${base}.title`)}</h1>
-        <p className="mt-5 max-w-[760px] text-lead text-secondary">{t(`${base}.summary`)}</p>
+        <h1 className="mt-5 max-w-[920px] text-display font-bold">{text("title")}</h1>
+        <p className="mt-5 max-w-[760px] text-lead text-secondary">{text("summary")}</p>
         <dl className="mt-7.5 grid grid-cols-2 gap-4.5 border-y border-border py-5 md:grid-cols-4">
           {meta.map(([key, value]) => (
             <div key={key} className="min-w-0">
@@ -84,18 +88,18 @@ export default async function CaseStudyPage(props: Props) {
 
       <article className="container-page border-b border-border pt-7 pb-7 md:pt-12 md:pb-16">
         <Block title={t("case.problem")}>
-          <p>{t(`${base}.problem`)}</p>
+          <p>{text("problem")}</p>
         </Block>
         <Block title={t("case.approach")}>
-          <p>{t(`${base}.approach`)}</p>
+          <p>{text("approach")}</p>
         </Block>
         <Block title={t("case.solution")}>
-          <p>{t(`${base}.solution`)}</p>
+          <p>{text("solution")}</p>
           <dl className="grid gap-x-(--gutter) sm:grid-cols-2">
             {project.features.map((key) => (
               <div key={key} className="border-t border-border py-4">
-                <dt className="font-semibold text-primary">{t(`${base}.features.${key}.title`)}</dt>
-                <dd className="mt-1">{t(`${base}.features.${key}.body`)}</dd>
+                <dt className="font-semibold text-primary">{text(`features.${key}.title`)}</dt>
+                <dd className="mt-1">{text(`features.${key}.body`)}</dd>
               </div>
             ))}
           </dl>
@@ -111,13 +115,13 @@ export default async function CaseStudyPage(props: Props) {
               >
                 <Image
                   src={projectImage(project, name)}
-                  alt={t(`${base}.images.${name}.alt`)}
+                  alt={text(`images.${name}.alt`)}
                   width={720}
                   height={1332}
                   className="h-auto w-full rounded-card border border-border"
                 />
                 <figcaption className="mt-2 text-caption text-secondary">
-                  {t(`${base}.images.${name}.caption`)}
+                  {text(`images.${name}.caption`)}
                 </figcaption>
               </figure>
             ))}
@@ -125,19 +129,25 @@ export default async function CaseStudyPage(props: Props) {
         </section>
 
         <Block title={t("case.current")}>
-          <p>{t(`${base}.current`)}</p>
-          <p>{t(`${base}.limitsLead`)}</p>
+          <p>{text("current")}</p>
+          <p>{text("limitsLead")}</p>
           <ul className="grid list-disc gap-2 pl-5 marker:text-accent">
             {project.limits.map((key) => (
-              <li key={key}>{t(`${base}.limits.${key}`)}</li>
+              <li key={key}>{text(`limits.${key}`)}</li>
             ))}
           </ul>
-          <p>{t(`${base}.results`)}</p>
+          <p>{text("results")}</p>
         </Block>
         <Block title={t("case.next")}>
-          <p>{t(`${base}.next`)}</p>
+          <p>{text("next")}</p>
         </Block>
       </article>
+
+      {related.length > 0 && (
+        <Section title={t("case.related")}>
+          <ProjectList locale={locale} projects={related} />
+        </Section>
+      )}
 
       <ContactCta locale={locale} />
     </>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { ButtonLink } from "@/components/button-link";
 import { ContactCta } from "@/components/contact-cta";
-import { ProjectCard } from "@/components/project-card";
+import { ProjectList } from "@/components/project-list";
 import { Section, ThreeColumns } from "@/components/section";
 import { ServiceCard } from "@/components/service-card";
 import { serviceGroups } from "@/components/service-groups";
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">) {
   return pageMetadata((await params).locale as Locale, "home");
 }
 
-/** Chưa có dự án nhóm AI Lab nào được duyệt nên chưa có AI Lab preview. */
+/** Nổi bật hiện tối đa hai dự án. AI Lab preview làm khi có dự án AI Lab nằm ngoài hai dự án này (T11). */
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = (await params).locale as Locale;
   const t = await getTranslations({ locale });
@@ -94,7 +94,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </Section>
 
       <Section title={t("home.featured")}>
-        <ProjectCard locale={locale} project={projects[0]} />
+        <ProjectList locale={locale} projects={projects.slice(0, 2)} />
       </Section>
 
       <Section title={t("home.process.title")}>

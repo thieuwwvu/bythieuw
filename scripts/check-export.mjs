@@ -23,6 +23,7 @@ for (const locale of locales) {
     const html = read(`${path.slice(1)}.html`);
     if (!html) continue;
     check(html.includes(`<html lang="${locale}"`), `${path}: sai lang`);
+    check(!/>(cases\.)[a-z-]+\.|="cases\./.test(html), `${path}: thiếu câu chữ của dự án`);
     check((html.match(/<h1[ >]/g) ?? []).length === 1, `${path}: phải có đúng một h1`);
     check(tag(html, /<title>([^<]+)</), `${path}: thiếu title`);
     const description = tag(html, /<meta name="description" content="([^"]+)"/);
