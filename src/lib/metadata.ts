@@ -34,16 +34,30 @@ export async function pageMetadata(locale: Locale, page: PageKey): Promise<Metad
       : `${t(`nav.${page}`)} — ${site.name}`;
   // Câu dẫn của trang, đã được duyệt cùng câu chữ trên trang.
   const description = t(`${page}.lead`);
-  const url = pageHref(locale, page);
+  return buildMetadata({ locale, title, description, href: (target) => pageHref(target, page) });
+}
 
+/** Metadata chung của trang nội dung. href cho biết địa chỉ của trang ở từng ngôn ngữ. */
+export function buildMetadata({
+  locale,
+  title,
+  description,
+  href,
+}: {
+  locale: Locale;
+  title: string;
+  description: string;
+  href: (locale: Locale) => string;
+}): Metadata {
+  const url = href(locale);
   return {
     title,
     description,
     alternates: {
       canonical: url,
       languages: {
-        ...Object.fromEntries(locales.map((l) => [l, pageHref(l, page)])),
-        "x-default": pageHref(defaultLocale, page),
+        ...Object.fromEntries(locales.map((l) => [l, href(l)])),
+        "x-default": href(defaultLocale),
       },
     },
     openGraph: { title, description, url, siteName: site.name, locale: locale === "vi" ? "vi_VN" : "en_US", type: "website" },

@@ -176,3 +176,10 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 3 — MVP Developme
 - Owner đã nghe thử bằng VoiceOver trên iPhone, kết quả đạt.
 - Chưa có case study vì chưa có dự án nào được duyệt công khai. Owner chọn làm Quán Xiên Bẩn trước, sau khi công bố.
 - Chưa thử: Android, Firefox, Safari trên máy tính. Làm sau khi công bố.
+
+### 2027-01-02, Claude → ChatGPT / Owner: case study đầu tiên, Buffet Xiên Anh Béo
+
+- Owner đã duyệt câu chữ, tên, logo và ảnh. Nội dung nằm ở `cases` trong `src/messages`, danh sách dự án công khai ở `src/config/projects.ts`.
+- Chuyển sang trạng thái một dự án theo DESIGN.md mục 6: Home có Dự án nổi bật và nút Xem dự án, Projects có một thẻ rộng, nút ở About và 404 dẫn đến Projects (D19), nhóm Công cụ quản lý kinh doanh ở Services có link đến case study.
+- Ảnh Báo cáo được dựng lại bằng số liệu mẫu, không phải doanh thu thật, và phải giữ chú thích "Số liệu mẫu" dưới ảnh.
+- Lưới hai cột, bộ lọc và dự án liên quan chưa làm, vì cần ít nhất hai dự án.

@@ -2,7 +2,8 @@
 import { existsSync, readFileSync } from "node:fs";
 
 const locales = ["vi", "en"];
-const pages = ["", "/services", "/projects", "/about", "/contact"];
+const slugs = [...readFileSync("src/config/projects.ts", "utf8").matchAll(/slug: "([^"]+)"/g)].map((m) => m[1]);
+const pages = ["", "/services", "/projects", "/about", "/contact", ...slugs.map((slug) => `/projects/${slug}`)];
 const errors = [];
 const check = (ok, message) => ok || errors.push(message);
 const read = (file) => {
