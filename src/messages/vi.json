@@ -43,7 +43,7 @@
       "title": "Những công việc có thể làm tốt hơn",
       "items": {
         "content": {
-          "title": "Nội dung mất nhiều thời gian",
+          "title": "Làm nội dung tốn nhiều thời gian",
           "body": "Lên ý tưởng, tạo nội dung và theo dõi phản hồi."
         },
         "operations": {
@@ -104,7 +104,7 @@
   "services": {
     "title": "AI phù hợp với cách bạn làm việc.",
     "lead": "Ba nhóm giải pháp tập trung vào những công việc cụ thể. Mỗi nhu cầu được xem xét riêng, từ vấn đề đến hướng triển khai.",
-    "discuss": "Trao đổi nhu cầu này",
+    "discuss": "Trao đổi về giải pháp này",
     "flow": {
       "input": "Đầu vào",
       "ai": "AI hỗ trợ",
@@ -163,7 +163,7 @@
       "items": {
         "intake": {
           "title": "Tiếp nhận nhu cầu",
-          "body": "Lắng nghe công việc hiện tại, khó khăn và kết quả mong muốn."
+          "body": "Tìm hiểu quy trình hiện tại, khó khăn và kết quả mong muốn."
         },
         "assessment": {
           "title": "Đánh giá quy trình",

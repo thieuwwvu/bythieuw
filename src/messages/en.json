@@ -30,20 +30,20 @@
   },
   "notFound": {
     "title": "Page not found",
-    "body": "The page may have moved or may not be published. Return home or explore solutions."
+    "body": "The page you’re looking for may have moved or may not have been published yet. You can return to the home page or explore solutions."
   },
   "home": {
-    "lead": "Bring AI into everyday work for small businesses — from content and operations to recurring workflows.",
+    "lead": "Bring AI into the everyday work of small businesses and independent business owners — from content creation and operations to recurring workflows.",
     "flow": {
       "problem": "Problem",
       "process": "Process",
       "solution": "Solution"
     },
     "problems": {
-      "title": "Work that could work better",
+      "title": "Everyday tasks that could be done better",
       "items": {
         "content": {
-          "title": "Time-consuming content",
+          "title": "Time-consuming content creation",
           "body": "Planning, creating content and tracking feedback."
         },
         "operations": {
@@ -79,7 +79,7 @@
       "items": {
         "intake": {
           "title": "Understand your needs",
-          "body": "Understand your current process and the outcomes you want."
+          "body": "Learn how you work today and what you want to achieve."
         },
         "proposal": {
           "title": "Assess and propose",
@@ -93,18 +93,18 @@
     },
     "about": {
       "title": "A practical approach to AI.",
-      "body": "bythieuw is a space for building, exploring and applying AI to real-world work.",
+      "body": "bythieuw is a space for developing, testing and applying AI to real-world work challenges.",
       "link": "Learn about bythieuw"
     }
   },
   "contactCta": {
-    "title": "Let’s find a solution for your work.",
+    "title": "Let’s find a solution that fits the way you work.",
     "body": "Share your needs and explore an approach suited to your project."
   },
   "services": {
     "title": "AI that fits the way you work.",
-    "lead": "Three solution groups focused on specific tasks. Each need is considered individually, from the problem to an implementation approach.",
-    "discuss": "Discuss this need",
+    "lead": "Three areas of support for practical tasks. Each project is considered individually, from identifying the problem to proposing an implementation approach.",
+    "discuss": "Discuss your needs",
     "flow": {
       "input": "Input",
       "ai": "AI assistance",
@@ -129,14 +129,14 @@
       },
       "management": {
         "title": "Business management tools",
-        "body": "Organize operations and information using digital tools tailored to the actual need.",
+        "body": "Organize operations and information with digital tools tailored to your business needs.",
         "scope": {
           "first": "Information and task management",
           "second": "Operational tracking and reporting",
-          "third": "Straightforward interaction flows"
+          "third": "Simple, easy-to-use workflows"
         },
         "flow": {
-          "input": "Operating data",
+          "input": "Operational data",
           "ai": "Compile and classify",
           "review": "Check and confirm",
           "output": "Validated report"
@@ -148,7 +148,7 @@
         "scope": {
           "first": "Identify recurring tasks",
           "second": "Assist with information processing and review",
-          "third": "Keep human confirmation where needed"
+          "third": "Retain human review and approval where needed"
         },
         "flow": {
           "input": "Documents and requests",
@@ -159,11 +159,11 @@
       }
     },
     "process": {
-      "title": "From a need to an implementation approach",
+      "title": "From your needs to a plan of action",
       "items": {
         "intake": {
           "title": "Understand your needs",
-          "body": "Listen to the current process, challenges and desired outcomes."
+          "body": "Understand your current process, challenges and desired outcomes."
         },
         "assessment": {
           "title": "Assess the workflow",
@@ -187,7 +187,7 @@
     "copyEmail": "Copy email",
     "copied": "Copied",
     "copyFailed": "Select the email address and copy it manually.",
-    "facebook": "Direct contact channel.",
+    "facebook": "Get in touch directly via Facebook.",
     "topics": {
       "title": "What to share",
       "items": {
@@ -198,14 +198,14 @@
     }
   },
   "about": {
-    "title": "Build from real-world problems.",
-    "lead": "bythieuw is a personal brand combining an AI lab with practical AI applications for work and business. The focus is on solutions that can be tested and improved, rather than on technology alone.",
+    "title": "Building from real-world problems.",
+    "lead": "bythieuw is a personal brand combining an AI Lab with practical AI applications for work and business. The focus is on solutions that can be tested and improved, rather than on technology alone.",
     "focus": {
       "title": "Areas of focus",
       "items": {
         "work": {
           "title": "AI for work",
-          "body": "Explore how AI can assist recurring tasks, from information organization to content preparation."
+          "body": "Explore how AI can help with recurring tasks, from organizing information to preparing content."
         },
         "business": {
           "title": "Digital tools for business",
@@ -213,7 +213,7 @@
         },
         "research": {
           "title": "Research and exploration",
-          "body": "AI Lab is a space to try ideas, learn from outcomes and keep improving."
+          "body": "AI Lab is a space to test ideas, learn from outcomes and keep improving."
         }
       }
     },
@@ -228,7 +228,7 @@
   },
   "projects": {
     "title": "Projects",
-    "lead": "Project content is being prepared and will be introduced here soon.",
+    "lead": "Projects are being prepared and will be featured here soon.",
     "empty": {
       "title": "No projects published yet",
       "body": "In the meantime, explore solutions or discuss your needs."

@@ -31,7 +31,8 @@ export async function pageMetadata(locale: Locale, page: PageKey): Promise<Metad
     page === "home"
       ? `${site.name} — ${t("brand.tagline")}`
       : `${t(`nav.${page}`)} — ${site.name}`;
-  const description = t("brand.message");
+  // Câu dẫn của trang, đã được duyệt cùng câu chữ trên trang.
+  const description = t(`${page}.lead`);
   const url = pageHref(locale, page);
 
   return {

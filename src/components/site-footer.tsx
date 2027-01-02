@@ -25,7 +25,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
             <Link href={pageHref(locale, "home")} className="flex min-h-11 w-fit items-center">
               <Wordmark />
             </Link>
-            <p className="mt-2 text-small text-secondary">
+            <p lang="en" className="mt-2 text-small text-secondary">
               {t("brand.tagline")}
               <br />
               {t("brand.slogan")}

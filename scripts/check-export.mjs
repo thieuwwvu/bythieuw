@@ -16,6 +16,7 @@ const indexable = /indexable: true/.test(readFileSync("src/config/site.ts", "utf
 const sitemap = read("sitemap.xml");
 
 for (const locale of locales) {
+  const descriptions = new Set();
   for (const page of pages) {
     const path = `/${locale}${page}`;
     const html = read(`${path.slice(1)}.html`);
@@ -23,7 +24,10 @@ for (const locale of locales) {
     check(html.includes(`<html lang="${locale}"`), `${path}: sai lang`);
     check((html.match(/<h1[ >]/g) ?? []).length === 1, `${path}: phải có đúng một h1`);
     check(tag(html, /<title>([^<]+)</), `${path}: thiếu title`);
-    check(tag(html, /<meta name="description" content="([^"]+)"/), `${path}: thiếu description`);
+    const description = tag(html, /<meta name="description" content="([^"]+)"/);
+    check(description, `${path}: thiếu description`);
+    check(!descriptions.has(description), `${path}: trùng description`);
+    descriptions.add(description);
     check(
       new URL(tag(html, /<link rel="canonical" href="([^"]+)"/) || "http://x").pathname === path,
       `${path}: sai canonical`,
