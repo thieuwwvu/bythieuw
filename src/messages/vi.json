@@ -343,6 +343,140 @@
         }
       }
     },
+    "ai-content-automation": {
+      "title": "Làm video hoạt hình 3D bằng AI — từ ý tưởng đến YouTube",
+      "summary": "Quá trình tôi xây dựng một quy trình sản xuất video hoạt hình với AI, từ kịch bản, nhân vật, giọng đọc đến video hoàn chỉnh cho kênh Hóa Ra Là Vậy.",
+      "intro": "Từ ngày 24/12/2026 đến ngày 2/1/2027, kênh Hóa Ra Là Vậy đã có 38 video. Tôi không trực tiếp dựng từng khung hình. Công việc của tôi là đưa ra yêu cầu, lựa chọn và góp ý; AI hỗ trợ viết kịch bản, xây dựng mã dựng hình, tạo giọng đọc và ghép video.\n\n[shorts]",
+      "problem": "Tôi muốn thử xây dựng một quy trình sản xuất nội dung có thể sử dụng nhiều lần. Thay vì bắt đầu lại từ đầu với từng video, tôi muốn giữ được phong cách nhân vật, giọng kể và bộ nhận diện nhất quán, đồng thời giảm bớt các thao tác dựng hình lặp lại.\n\nBài toán không chỉ là làm được video. Video cần dễ hiểu, phần hình và lời đọc phải phù hợp với nhau, còn nội dung phải đủ thú vị để người xem muốn xem tiếp.",
+      "approach": "Tôi bắt đầu với một video mẫu, rồi điều chỉnh từng phần qua những lần thử nghiệm. Trong quá trình đó, có những yêu cầu AI hiểu chưa đúng, những cảnh chưa vừa ý và những câu đọc bị sai. Tôi kiểm tra và góp ý trước khi đưa video lên kênh.\n\nQuy trình thử nghiệm sử dụng Claude để hỗ trợ xây dựng; three.js và Chrome để dựng hình; VieNeu-TTS để tạo giọng đọc; sherpa-onnx và mô hình Whisper để đối chiếu lời đọc với kịch bản; FFmpeg để ghép các thành phần thành video. Đây là ghi chép về bộ công cụ của dự án, không phải hướng dẫn đăng ký hoặc cài đặt. Điều kiện sử dụng từng công cụ và quyền sử dụng tài nguyên cần được kiểm tra theo tài liệu chính thức.",
+      "solutionTitle": "Giải pháp — bảy giai đoạn đã thử nghiệm",
+      "stages": {
+        "plan": {
+          "title": "1. Xác định nhu cầu và lập kế hoạch",
+          "body": "Ý tưởng ban đầu của tôi khá đơn giản: tạo công cụ làm video quảng cáo. Trong quá trình trao đổi, tôi làm rõ đối tượng người xem, nền tảng đăng tải, mục đích và những thành phần đã có sẵn. Từ đó, quy trình được chia thành những phần nhỏ hơn để kiểm tra lần lượt."
+        },
+        "style": {
+          "title": "2. Làm video mẫu và thống nhất phong cách",
+          "body": "Video đầu tiên là hoạt hình 2D dài khoảng 30 giây về một chiếc kẹp dây sạc. Sau một số lần thử và xem lại những yếu tố như nhịp kể, góc máy, phụ đề, tôi chuyển sang phong cách nhân vật khối 3D.\n\n[styles]\n\nTôi giữ lại một nhân vật kể chuyện, một bảng màu, kiểu chữ và các yếu tố nhận diện dùng chung. Các video sau đó có thể tiếp nối cùng phong cách mà không phải thiết kế lại mọi thứ.\n\n[identity]"
+        },
+        "script": {
+          "title": "3. Xây dựng kịch bản ngắn",
+          "body": "Tôi thử loại kịch bản đi thẳng vào tình huống, mỗi câu bổ sung một chi tiết mới. Chẳng hạn, video “Vòi sen bắt ký hợp đồng” gồm chín câu, dài khoảng 25 giây. Kịch bản cũng được chia thành các cụm phụ đề ngắn để dễ đọc trên điện thoại.\n\n[script]\n\nVới những câu chuyện hư cấu, tôi muốn người xem hiểu rằng đó là tình huống tưởng tượng. Những nội dung nhắc đến số liệu, nghiên cứu hoặc thông tin thực tế cần được đối chiếu với nguồn đáng tin cậy."
+        },
+        "voice": {
+          "title": "4. Tạo giọng đọc và kiểm tra lại lời thoại",
+          "body": "Tôi nghe thử 14 giọng nam rồi chọn một giọng miền Bắc. AI có thể đọc cùng một câu theo nhiều cách khác nhau, đôi lúc nuốt chữ hoặc phát âm chưa rõ. Quy trình thử nghiệm sử dụng nhận dạng giọng nói để so sánh lời đọc với kịch bản và lựa chọn bản đọc phù hợp hơn.\n\n[voice]\n\nCó câu đạt điểm 0,98 dù hệ thống nhận dạng nhầm “vòi sen” thành “vòi xe”. Vì vậy, tôi vẫn cần nghe lại trước khi duyệt. Tên chính xác của giọng và phiên bản phần mềm đã dùng chưa được đối chiếu, nên tôi không nêu tên preset trong bài này."
+        },
+        "scenes": {
+          "title": "5. Xem trước từng cảnh và dựng video",
+          "body": "Nhân vật, đồ vật và góc máy được dựng bằng mã three.js. Thời lượng các cảnh được điều chỉnh theo lời đọc để giúp phần hình và phần tiếng đồng bộ hơn.\n\nTrước khi dựng cả phim, tôi xem bảng ảnh của từng cảnh để phát hiện các vấn đề như chữ bị che, nhân vật nằm ngoài khung hoặc phụ đề khó đọc.\n\n[scenes]\n\nỞ lần thử trên máy 4 nhân, video dài khoảng 25 giây, độ phân giải 1080 × 1920, mất khoảng 2 phút 15 giây để dựng. Một video dài khoảng 7 phút rưỡi mất khoảng 32 phút theo ghi chép của tôi. Đây là thời gian của các lần chạy cụ thể, không phải cam kết về tốc độ trên mọi máy.\n\n[render]"
+        },
+        "publish": {
+          "title": "6. Chuẩn bị nội dung đăng và minh bạch về AI",
+          "body": "Tôi chuẩn bị tiêu đề và caption phù hợp với từng nền tảng, rồi tự kiểm tra nội dung trước khi đăng. Với các video được tạo bằng AI, tôi chọn công khai phương pháp sản xuất để người xem hiểu đúng nội dung đang xem.\n\nYouTube yêu cầu khai báo nội dung AI có vẻ chân thực hoặc những thay đổi đáng kể có thể khiến người xem hiểu nhầm; hoạt hình phi thực tế thường không bắt buộc khai báo chỉ vì hình ảnh hoạt hình, nhưng âm thanh và nhạc do AI tạo cần được xem xét riêng. TikTok yêu cầu gắn nhãn nội dung AI có hình ảnh, âm thanh hoặc video chân thực và khuyến khích minh bạch về nội dung do AI tạo hoặc thay đổi đáng kể. Nội dung thương mại trên TikTok Shop còn có quy định riêng.\n\n[label]\n\nViệc công khai sử dụng AI không thay thế cho việc kiểm chứng thông tin, tôn trọng bản quyền và không mô tả trải nghiệm sử dụng sản phẩm mà mình chưa thực sự có."
+        },
+        "measure": {
+          "title": "7. Đo lường và điều chỉnh",
+          "body": "Làm được nhiều video không đồng nghĩa với việc có nhiều người xem. Tôi ghi lại các chỉ số của 23 Shorts đầu tiên, tính đến ngày 28/12/2026:\n\n[metrics]\n\nTôi đặc biệt chú ý đến số lượt chia sẻ thấp. Sau đó, tôi thử rút thời lượng từ khoảng 60 giây xuống 25–35 giây, thay đổi cách mở đầu và kết thúc. Một vài Shorts đăng quanh năm mới chỉ có từ 6 đến 386 lượt xem.\n\n[channel]\n\nTôi chưa có đủ số liệu để kết luận cách làm mới tốt hơn. Các số liệu ngày 28/12 và ngày 2/1 có phạm vi và thời điểm khác nhau, không nên so sánh trực tiếp như cùng một báo cáo."
+        }
+      },
+      "metrics": {
+        "label": "Chỉ số",
+        "value": "Kết quả",
+        "caption": "Phạm vi: 23 Shorts đầu tiên, số liệu do tôi ghi lại tại thời điểm trên; không phải số liệu đã được kiểm toán hoặc xác minh độc lập.",
+        "rows": {
+          "views": {
+            "label": "Tổng lượt xem",
+            "value": "28.484"
+          },
+          "stayed": {
+            "label": "Tỷ lệ người dừng lại xem thay vì lướt qua",
+            "value": "56%"
+          },
+          "watched": {
+            "label": "Tỷ lệ phần video được xem trung bình",
+            "value": "67%"
+          },
+          "likes": {
+            "label": "Lượt thích",
+            "value": "173"
+          },
+          "shares": {
+            "label": "Lượt chia sẻ",
+            "value": "1"
+          },
+          "subscribers": {
+            "label": "Người đăng ký mới",
+            "value": "26"
+          }
+        }
+      },
+      "currentTitle": "Hiện trạng và những điều tôi học được",
+      "current": "Quy trình sản xuất video đang được sử dụng thử nghiệm. Các video đã được đăng trên kênh, nhưng điều đó chưa chứng minh hiệu quả kinh doanh hay khả năng bàn giao quy trình cho người khác.",
+      "limits": {
+        "sound": "Tôi từng dùng quá nhiều âm thanh chuyển cảnh. Sau khi có người xem góp ý, tôi giảm số lần xuất hiện và điều chỉnh âm lượng.",
+        "schedule": "Tôi từng xếp lịch đăng tới tám video trong một ngày. Sau đó, tôi thử giãn lịch đăng. Chưa có bằng chứng rằng lịch mới cải thiện hiệu quả.",
+        "license": "Tôi từng gặp nguồn giọng đọc có giới hạn về quyền sử dụng. Tôi nhận ra cần kiểm tra giấy phép của từng tài nguyên, không chỉ dựa vào câu trả lời của AI.",
+        "speech": "Một số câu ngắn bị nuốt chữ. Việc nghe lại và xác định chính xác đoạn bị lỗi giúp tôi biết phần nào cần sửa."
+      },
+      "results": "Bài viết này chỉ mô tả những gì đã thử nghiệm trong quy trình sản xuất video. Các khâu tự động đăng bài, trả lời bình luận và phân tích số liệu chưa được đánh giá đủ trong case study này để đưa ra kết luận.",
+      "next": "Tôi muốn tiếp tục kiểm tra chất lượng nội dung, giọng đọc và phản hồi của người xem; ghi lại kết quả theo từng đợt thử nghiệm và điều chỉnh từng yếu tố thay vì thay đổi mọi thứ cùng lúc.\n\nĐiều tôi đang tìm hiểu không chỉ là AI có thể làm nhanh đến đâu, mà là quy trình đó có tạo ra nội dung đủ tốt, nhất quán và thực sự hữu ích hay không.",
+      "link": "Xem các video trên kênh Hóa Ra Là Vậy",
+      "referencesTitle": "Tài liệu tham khảo",
+      "referencesNote": "Đối chiếu ngày 2/1/2027; các quy định và điều kiện sử dụng có thể thay đổi.",
+      "references": {
+        "youtube": {
+          "label": "YouTube Help — Khai báo nội dung do AI tạo"
+        },
+        "tiktok": {
+          "label": "TikTok Newsroom — Nhãn công khai nội dung AI"
+        },
+        "shop": {
+          "label": "TikTok Shop Việt Nam — Quy định nội dung AI"
+        },
+        "voice": {
+          "label": "VieNeu-TTS v3 Turbo — Model card và giấy phép"
+        }
+      },
+      "images": {
+        "shorts": {
+          "caption": "Các Shorts trên kênh, chụp ngày 2/1/2027.",
+          "alt": "Các video ngắn trên kênh Hóa Ra Là Vậy"
+        },
+        "styles": {
+          "caption": "Bốn giai đoạn phát triển phong cách hình ảnh.",
+          "alt": "Bốn khung hình thể hiện quá trình thay đổi từ hoạt hình 2D đến nhân vật 3D"
+        },
+        "identity": {
+          "caption": "Bộ nhận diện của kênh.",
+          "alt": "Bộ nhận diện Hóa Ra Là Vậy gồm nhân vật, màu sắc, kiểu chữ và biểu tượng"
+        },
+        "script": {
+          "caption": "Kịch bản của video thử nghiệm.",
+          "alt": "Kịch bản chín câu của video Vòi sen bắt ký hợp đồng"
+        },
+        "voice": {
+          "caption": "Điểm so khớp chỉ là tín hiệu tham khảo của hệ thống, không phải thang đo độ chính xác phát âm.",
+          "alt": "Kết quả đối chiếu kịch bản với lời đọc do hệ thống nhận dạng giọng nói ghi lại"
+        },
+        "scenes": {
+          "caption": "Các cảnh được xem trước để kiểm tra bố cục và nội dung.",
+          "alt": "Bảng các khung hình xem trước của video vòi sen"
+        },
+        "render": {
+          "caption": "Kết quả lần dựng video thử nghiệm.",
+          "alt": "Kết quả một lần dựng video, gồm độ phân giải, thời lượng và thời gian chạy"
+        },
+        "label": {
+          "caption": "Ví dụ nhãn AI bên dưới tiêu đề trên YouTube tại thời điểm chụp. Ảnh đã cắt phần quản trị.",
+          "alt": "Một video đã đăng trên YouTube có nhãn AI"
+        },
+        "channel": {
+          "caption": "Trang kênh ngày 2/1/2027: 32 người đăng ký và 38 video. Ảnh đã che liên kết thương mại và các nút quản trị.",
+          "alt": "Trang kênh Hóa Ra Là Vậy với 32 người đăng ký và 38 video"
+        }
+      }
+    },
     "building-bythieuw": {
       "title": "Xây dựng website bythieuw",
       "summary": "Chính website bạn đang xem, do tôi làm cùng ChatGPT và Claude.",

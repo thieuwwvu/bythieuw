@@ -343,6 +343,140 @@
         }
       }
     },
+    "ai-content-automation": {
+      "title": "Making 3D animated videos with AI — from an idea to YouTube",
+      "summary": "How I developed an AI-assisted animation production workflow, from scripts, characters and narration to finished videos for the Hóa Ra Là Vậy channel.",
+      "intro": "Between 24 December 2026 and 2 January 2027, Hóa Ra Là Vậy reached 38 videos. I did not render individual frames myself. My role was to explain what I wanted, make choices and give feedback; AI assisted with scripting, rendering code, narration and video assembly.\n\n[shorts]",
+      "problem": "I wanted to explore a repeatable content production workflow. Instead of starting every video from scratch, I wanted to maintain a consistent character style, narration and visual identity while reducing repetitive rendering work.\n\nThe challenge was not simply producing videos. The content had to be easy to understand, the visuals and narration had to work together, and the stories had to be interesting enough to keep viewers watching.",
+      "approach": "I began with a sample video and refined each part through successive tests. Along the way, AI sometimes misunderstood my requests, scenes did not look quite right, and some lines were mispronounced. I reviewed the results and provided feedback before publishing videos.\n\nThe experimental workflow used Claude to assist with development, three.js and Chrome for rendering, VieNeu-TTS for narration, sherpa-onnx and Whisper for comparing recognised speech with scripts, and FFmpeg for assembling video components. This is a record of the project's tools, not a sign-up or installation guide. Each tool's terms and the rights to any assets need to be checked against official documentation.",
+      "solutionTitle": "Solution — seven stages of experimentation",
+      "stages": {
+        "plan": {
+          "title": "1. Clarifying the goal and planning",
+          "body": "My initial idea was simple: to create a tool for making promotional videos. During the planning discussions, I clarified the intended audience, publishing platforms, purpose and existing materials. The workflow was then divided into smaller parts that could be reviewed individually."
+        },
+        "style": {
+          "title": "2. Creating a sample video and defining a visual style",
+          "body": "The first video was a roughly 30-second 2D animation about a cable clip. After several iterations and reviewing elements such as storytelling pace, camera angles and captions, I moved towards a block-style 3D character.\n\n[styles]\n\nI kept the same narrator character, colour palette, typography and shared visual elements. Subsequent videos could build on this identity rather than redesign everything from scratch.\n\n[identity]"
+        },
+        "script": {
+          "title": "3. Developing short scripts",
+          "body": "I experimented with scripts that open directly with a situation, with each line introducing something new. For example, a video about a showerhead demanding a contract consisted of nine lines and lasted about 25 seconds. The script was also divided into short caption phrases for easier reading on a phone.\n\n[script]\n\nFor fictional stories, I wanted viewers to understand that the situations were imagined. Any references to statistics, research or factual information need to be checked against reliable sources."
+        },
+        "voice": {
+          "title": "4. Creating narration and reviewing speech",
+          "body": "I listened to 14 male voices before choosing a northern Vietnamese voice. AI can read the same sentence in different ways and sometimes drops syllables or produces unclear speech. The experimental workflow used speech recognition to compare the narration with the script and identify a more suitable reading.\n\n[voice]\n\nOne sentence received a score of 0.98 even though the speech recognition system misheard a word. I still needed to listen to it myself before approving it. The exact preset name and software version have not been verified, so I have omitted the preset name here."
+        },
+        "scenes": {
+          "title": "5. Previewing scenes and rendering videos",
+          "body": "The characters, objects and camera angles were rendered using three.js code. Scene durations were adjusted to follow the narration, helping the visuals and audio stay in sync.\n\nBefore rendering the entire video, I reviewed a contact sheet of scenes to look for issues such as obscured text, characters outside the frame or captions that were difficult to read.\n\n[scenes]\n\nIn one test on a four-core machine, a roughly 25-second video at 1080 × 1920 took about two minutes and fifteen seconds to render. According to my notes, a video lasting around seven and a half minutes took about 32 minutes. These are results from specific test runs, not guaranteed speeds on every machine.\n\n[render]"
+        },
+        "publish": {
+          "title": "6. Preparing posts and being transparent about AI",
+          "body": "I prepared titles and captions suited to each platform and reviewed the content before publishing it. For AI-generated videos, I chose to disclose how they were produced so viewers could understand what they were watching.\n\nYouTube requires disclosure of AI-generated content that appears realistic and significant alterations that could mislead viewers. Clearly fictional animation does not generally require disclosure simply for being animated, but AI-generated audio and music need to be considered separately. TikTok requires labelling AI-generated realistic images, audio or video and encourages transparency about content generated or significantly altered by AI. Commercial content on TikTok Shop has additional requirements.\n\n[label]\n\nDisclosing AI use does not replace fact-checking, respecting copyright or avoiding claims about product experiences that did not actually happen."
+        },
+        "measure": {
+          "title": "7. Measuring results and making adjustments",
+          "body": "Producing more videos does not necessarily mean reaching more viewers. I recorded these figures for the first 23 Shorts, as of 28 December 2026:\n\n[metrics]\n\nThe low number of shares particularly caught my attention. I then tried reducing the length from around 60 seconds to 25–35 seconds and changing how the videos opened and ended. Some Shorts published around the new year received only 6 to 386 views.\n\n[channel]\n\nI do not yet have enough data to conclude that the new approach works better. The figures from 28 December and 2 January cover different dates and scopes and should not be compared as if they were a single report."
+        }
+      },
+      "metrics": {
+        "label": "Metric",
+        "value": "Result",
+        "caption": "Scope: the first 23 Shorts, based on figures I recorded at that point in time; the numbers have not been audited or independently verified.",
+        "rows": {
+          "views": {
+            "label": "Total views",
+            "value": "28,484"
+          },
+          "stayed": {
+            "label": "Viewers who stayed to watch rather than swiping away",
+            "value": "56%"
+          },
+          "watched": {
+            "label": "Average percentage viewed",
+            "value": "67%"
+          },
+          "likes": {
+            "label": "Likes",
+            "value": "173"
+          },
+          "shares": {
+            "label": "Shares",
+            "value": "1"
+          },
+          "subscribers": {
+            "label": "New subscribers",
+            "value": "26"
+          }
+        }
+      },
+      "currentTitle": "Where it stands and what I learned",
+      "current": "The video production workflow is being tested in practice. Videos have been published on the channel, but that does not establish business outcomes or readiness to hand the workflow over to other businesses.",
+      "limits": {
+        "sound": "I initially used too many transition sounds. After receiving feedback from a viewer, I reduced how often they appeared and adjusted their volume.",
+        "schedule": "At one point, I scheduled up to eight videos a day. I later tried spreading out the schedule. There is not yet evidence that the new schedule improved performance.",
+        "license": "I encountered a voice resource with usage restrictions. I learned that each asset's licence needs to be checked, rather than relying on AI's answer alone.",
+        "speech": "Some short lines were read unclearly. Listening again and identifying the exact problem helped me understand what needed to change."
+      },
+      "results": "This case study only documents the video production workflow explored so far. Automated publishing, comment replies and analytics have not been sufficiently evaluated in this case study to draw conclusions about them.",
+      "next": "I want to continue checking content quality, narration and audience feedback, record the results of individual experiments, and adjust one factor at a time.\n\nWhat I'm exploring is not just how quickly AI can work, but whether the workflow can produce content that is consistent, genuinely useful and worth watching.",
+      "link": "Watch the videos on Hóa Ra Là Vậy",
+      "referencesTitle": "References",
+      "referencesNote": "Checked on 2 January 2027; policies and terms may change.",
+      "references": {
+        "youtube": {
+          "label": "YouTube Help — Disclosing use of GenAI content"
+        },
+        "tiktok": {
+          "label": "TikTok Newsroom — New labels for disclosing AI-generated content"
+        },
+        "shop": {
+          "label": "TikTok Shop Vietnam — AI-generated content requirements"
+        },
+        "voice": {
+          "label": "VieNeu-TTS v3 Turbo — Model card and licensing"
+        }
+      },
+      "images": {
+        "shorts": {
+          "caption": "Shorts on the channel, captured on 2 January 2027.",
+          "alt": "Short videos on the Hóa Ra Là Vậy channel"
+        },
+        "styles": {
+          "caption": "Four stages in the development of the visual style.",
+          "alt": "Four frames showing the progression from 2D animation to a 3D character"
+        },
+        "identity": {
+          "caption": "The channel's visual identity.",
+          "alt": "The Hóa Ra Là Vậy brand identity, including the character, colours, typography and icons"
+        },
+        "script": {
+          "caption": "The script for an experimental video.",
+          "alt": "Nine-line script for the showerhead video"
+        },
+        "voice": {
+          "caption": "The matching score is an internal reference signal, not a measure of pronunciation accuracy.",
+          "alt": "Comparison between the written script and the recognised narration"
+        },
+        "scenes": {
+          "caption": "Scenes reviewed for layout and content before rendering.",
+          "alt": "Preview sheet showing the scenes of the showerhead video"
+        },
+        "render": {
+          "caption": "Results from an experimental render.",
+          "alt": "Output from a test render showing resolution, duration and rendering time"
+        },
+        "label": {
+          "caption": "An example of the AI label beneath a video title on YouTube at the time of capture. Owner-only controls have been cropped out.",
+          "alt": "A published YouTube video displaying an AI label"
+        },
+        "channel": {
+          "caption": "The channel on 2 January 2027: 32 subscribers and 38 videos. The commercial link and owner-only controls have been redacted.",
+          "alt": "Hóa Ra Là Vậy channel showing 32 subscribers and 38 videos"
+        }
+      }
+    },
     "building-bythieuw": {
       "title": "Building the bythieuw website",
       "summary": "This is the website you’re visiting, built with ChatGPT and Claude.",
