@@ -6,6 +6,11 @@
   // Mỗi lần deploy, hai dòng này ghi đè hai công tắc Production và Preview trên dashboard.
   "workers_dev": true,
   "preview_urls": true,
+  // Tên miền riêng mua tại Cloudflare. Cloudflare tự tạo DNS và chứng chỉ HTTPS khi deploy.
+  "routes": [
+    { "pattern": "bythieuw.com", "custom_domain": true },
+    { "pattern": "www.bythieuw.com", "custom_domain": true }
+  ],
   // Bắt buộc để Cloudflare tạo bản xem thử cho Pull Request. Để trống vì không có thiết lập riêng.
   "previews": {},
   "assets": {
