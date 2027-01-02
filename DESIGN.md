@@ -1,12 +1,12 @@
 # bythieuw — DESIGN.md
 
-Phiên bản: **0.8 — Hiệu chỉnh Phase 2.7, chờ Claude kiểm tra lại và Owner duyệt cuối**  
+Phiên bản: **0.8 — Final Design Approval (Owner đã duyệt; bổ sung N1)**  
 Ngày cập nhật: 2027-01-02  
-Task ID: D-01, D-04  
+Task ID: D-01, D-04, D-05  
 Nguồn yêu cầu: [PROJECT.md V1.2](PROJECT.md), [TASKS.md](TASKS.md).  
 Phụ trách: ChatGPT (Branding & Design); Claude phản biện kỹ thuật; Project Owner quyết định cuối cùng.
 
-Tài liệu này ghi nhận các quyết định thiết kế đã được Owner phê duyệt và hiệu chỉnh kỹ thuật theo [DESIGN_REVIEW.md](DESIGN_REVIEW.md). D15–D20 đã được Owner duyệt; PR #6 đã merge vào main. Phase 2.5 (Design System V1.0) đã được Owner duyệt; prototype Phase 2.6 đã được hiệu chỉnh theo T1–T21 của Phase 2.7. Claude cần kiểm tra lại, Owner chưa duyệt cuối (Phase 2.8). Hiệu lực chính thức của đặc tả sau khi Owner merge PR #5. Không coi tài liệu này là thiết kế cuối cùng hay mã nguồn triển khai.
+Tài liệu này ghi nhận thiết kế đã được Owner phê duyệt và hiệu chỉnh kỹ thuật theo [DESIGN_REVIEW.md](DESIGN_REVIEW.md). D15–D20 đã được Owner duyệt; PR #6 và #7 đã merge vào main. Claude xác nhận prototype V0.8 đạt T1–T21 và D18–D20; Owner đã duyệt cuối giao diện ngày 2027-01-02. N1 được bổ sung vào đặc tả để áp dụng khi triển khai. Phase 2.8 chính thức đóng sau khi Owner merge PR #5. Đây là đặc tả thiết kế cuối đã duyệt, không phải mã nguồn website hoặc chứng nhận kiểm thử production.
 
 ## 0. Design Decision Log
 
@@ -17,9 +17,9 @@ Tài liệu này ghi nhận các quyết định thiết kế đã được Owne
 | DS-03 | User Flow, bốn nhóm người dùng, CTA, interaction & accessibility principles | Owner đã duyệt |
 | DS-04 | Wireframe, layout 1200px, responsive grid, sticky header, motion tối giản | Owner đã duyệt |
 | DS-05 | Design System V1.0 chi tiết: component states, spacing tokens, breakpoints, motion, media, icon library | Owner đã duyệt |
-| DS-06 | High-fidelity UI | In Review — prototype V0.8 riêng đã sửa theo technical review; chưa duyệt cuối |
-| DS-07 | Claude technical review | In Progress — review hoàn chỉnh tại PR #6; chờ Claude retest prototype V0.8 |
-| DS-08 | Final DESIGN.md và Owner approval | Chưa thực hiện |
+| DS-06 | High-fidelity UI | Owner đã duyệt cuối V0.8 (2027-01-02) |
+| DS-07 | Claude technical review | Hoàn thành — PR #7 đã merge; T1–T21, D18–D20 đạt, không còn blocker |
+| DS-08 | Final DESIGN.md và Owner approval | Owner đã duyệt V0.8 (2027-01-02); chờ merge PR #5 để đóng Phase 2.8 |
 
 Mọi thay đổi phạm vi, hosting hoặc stack cần theo Change Management của PROJECT.md. Các bản hiển thị thử trong giai đoạn thiết kế không phải sản phẩm thật; không đưa nội dung case study chưa được phép công khai vào repo hoặc bản build.
 
@@ -175,7 +175,7 @@ Editorial layout kết hợp Bento Grid có chọn lọc. Hero ưu tiên typogra
 | About | Hero split text/portrait (3:4) hoặc text-only (không ô ảnh trống); story; what I build; philosophy 3 cột; tools; Projects/Contact CTA | Text trước ảnh; story và philosophy một cột; CTA |
 | Contact | Hero cô đọng; 2 contact cards ngang; email chọn được + copy; 3 gợi ý nội dung trao đổi; footer | Contact cards một cột; link dễ chạm; hướng dẫn ngắn; footer |
 
-Trang 404: HTTP 404 thật, wordmark/header, H1 "Không tìm thấy trang" / "Page not found", hướng dẫn ngắn, nút về Home và CTA Projects nếu có dự án, Services nếu 0 dự án (D19); bản chung không prefix chỉ có wordmark, hai khối VI/EN, không có menu hoặc footer theo một locale. Hai ngôn ngữ đọc được, không tự suy diễn locale. Desktop theo container, nội dung đọc rộng tối đa 760px; mobile một cột. High-fidelity và kiểm thử HTTP thực tế còn chờ.
+Trang 404: HTTP 404 thật, wordmark/header, H1 "Không tìm thấy trang" / "Page not found", hướng dẫn ngắn, nút về Home và CTA Projects nếu có dự án, Services nếu 0 dự án (D19); bản chung không prefix chỉ có wordmark, hai khối VI/EN, không có menu hoặc footer theo một locale. Hai ngôn ngữ đọc được, không tự suy diễn locale. Desktop theo container, nội dung đọc rộng tối đa 760px; mobile một cột. High-fidelity đã được Owner duyệt; kiểm thử HTTP thực tế còn chờ Phase 3.
 
 ### Responsive & interaction
 
@@ -231,6 +231,7 @@ R3: Display line-height 1.15 chỉ cho câu viết thường/sentence case; khô
 - Scale 4px: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 112, 128px.
 - Khoảng icon/text 8; nhóm nút 12; nội dung 16–24; padding card và card gap 24; khoảng heading section 32.
 - Mobile <640: 4 cột; tablet 640–1023: 8; desktop ≥1024: 12; wide ≥1440: 12. Gutter 16/20/24; padding tối thiểu 20/32/48; section 64/80/112; header 64/64/72px. Header hamburger khi viewport <768px; grid vẫn đổi tại 640px và 1024px. Tablet 640–1023px ưu tiên lưới 2 cột khi đủ chỗ; card đơn dạng ngang chỉ từ 1024px.
+- **N1:** Riêng các khối đúng ba mục (Business Problems, Services preview, quy trình rút gọn trên Home, Philosophy/Cách tiếp cận trên About) xếp 3 cột từ 768px, 1 cột dưới 768px; không dùng 2 cột khiến mục thứ ba đứng lẻ. Các mốc lưới nền, Projects và quy trình 4 bước Services giữ nguyên.
 - Container tối đa 1200px; reading width 760px. Không tràn ngang ở viewport nhỏ.
 - Radius kỹ thuật 4, nút 8, dropdown/service/project card 12, visual lớn 16px, avatar 50%. Chủ yếu dùng border/surface, shadow chỉ cho menu nổi.
 
@@ -308,7 +309,7 @@ Services trình bày bốn bước: (1) Tiếp nhận nhu cầu, (2) Đánh giá
 | R18 | Favicon 16px riêng, tăng dot/khe | Đã cập nhật yêu cầu; asset và kiểm tra 16px còn chờ |
 | R19 | Badge trên surface/surface-muted; không tint chưa đo | Đã cập nhật |
 
-Không bác bỏ đề xuất nào trong R1–R19. Không thêm thư viện hoặc đổi stack. Các kiểm tra Cloudflare, SEO, Lighthouse 90+, screen reader, font file/version, 404 runtime và clipboard thực sẽ thực hiện khi có bản chạy; không coi review sơ bộ là chứng nhận đạt chuẩn. High-fidelity còn cần Owner duyệt các màn hình; không commit mock content/asset chưa được phép công khai.
+Không bác bỏ đề xuất nào trong R1–R19. Không thêm thư viện hoặc đổi stack. Các kiểm tra Cloudflare, SEO, Lighthouse 90+, screen reader, font file/version, 404 runtime và clipboard thực sẽ thực hiện khi có bản chạy; không coi review sơ bộ là chứng nhận đạt chuẩn. High-fidelity V0.8 đã được Owner duyệt cuối; không commit mock content/asset chưa được phép công khai.
 
 ### High-fidelity UI — tình trạng bàn giao D-04 (V0.8)
 
@@ -329,39 +330,43 @@ Preview riêng có lựa chọn viewport 320/390/640/700/768/1024/1440, VI/EN, L
 
 ## 7. Phase 2.7 — Kết quả hiệu chỉnh technical review
 
-Đối chiếu nguyên văn phần Phase 2.7 trong [DESIGN_REVIEW.md](DESIGN_REVIEW.md) (PR #6 đã merge). D18–D20 đã có hiệu lực trên main; không cần Owner trả lời lại. Nhánh `design/phase-2-6` (PR #5) đã đồng bộ main sau PR #6. V0.8 sửa tất cả T1–T21 ở mức prototype riêng/đặc tả; các mục cần kiểm thử lại được đánh dấu rõ. Không ghi trạng thái đạt runtime nếu chưa đo.
+Đối chiếu phần Phase 2.7 trong [DESIGN_REVIEW.md](DESIGN_REVIEW.md): PR #6 là technical review, PR #7 là kết quả kiểm tra lại V0.8. Cả hai đã merge; nhánh `design/phase-2-6` (PR #5) đã đồng bộ main. D18–D20 đã có hiệu lực trên main. Bảng dưới ghi nhận kết quả retest của Claude trên prototype, không phải kết quả kiểm thử website production.
 
 | ID | Mức | Xử lý V0.8 | Tình trạng |
 |---|---|---|---|
-| T1 | A | Event delegation giới hạn `button[data-theme]`, `button#copy` và đúng liên kết; click thường không render lại, menu native details mở, copy có phản hồi | Đã sửa; Claude retest tương tác thật |
-| T2 | A | Card đơn ngang chỉ ≥1024, dưới mức đó xếp dọc; visual width 100%, min-width 0, 16:10, không min-height; Related và AI Lab dùng cùng logic | Đã sửa; đo tràn ở 320–1440 |
-| T3 | A | Diagram height theo nội dung, không tỷ lệ 4:3/min-height; luồng đầu vào, AI hỗ trợ, người duyệt, kết quả riêng từng nhóm; wrap text | Đã sửa; đo 320–390 và 640–800 |
-| T4 | A | Home links Xem chi tiết tới Services đúng section ID; production URL /vi/services#content, #management, #workflow và tương ứng EN; anchor offset/focus | Đã sửa; D18 giữ tên nhóm |
-| T5 | A | About đủ section mẫu/rút gọn theo D20; Case Study đủ section mẫu/rút gọn, meta công nghệ; card/hero/gallery ảnh hoặc không ảnh. Ảnh minh họa riêng được ghi nhãn, không có ảnh dự án thật đã được duyệt; không tạo tên hoặc chân dung thật giả | Đã sửa bố cục; retest hai biến thể; ảnh thật chờ Owner cung cấp/duyệt |
-| T6 | A | D19: CTA About, 404 VI/EN và 404 chung khi 0 → Services; khi có dự án → Projects, menu giữ Projects | Đã sửa |
-| T7 | B | Mỗi lần chỉ mở một details; click ngoài đóng, Escape đóng và trả focus | Đã sửa; retest keyboard/menu |
-| T8 | B | Header/footer link hiển thị locale đích VI/EN, accessible name chứa nhãn, hreflang; Home tĩnh VI/EN có anchor fallback trong file riêng. Các URL route thực và no-JS trên toàn site kiểm tra ở Phase 3 | Đã sửa prototype và đặc tả |
-| T9 | B | Copy lỗi hướng dẫn thủ công bằng text-primary; success chỉ khi Clipboard API thành công, aria-live | Đã sửa; retest cả thành công và từ chối clipboard |
-| T10 | B | Footer link VI/EN và theme menu 3 lựa chọn hoạt động cùng header | Đã sửa |
-| T11 | B | Featured tối đa hai mẫu trong prototype; AI Lab preview loại trừ ID ở Featured, ẩn khi rỗng. Có trạng thái 3 dự án để thử trường hợp còn AI Lab | Đã sửa |
-| T12 | B | 404 chung chỉ wordmark, hai khối VI/EN; bỏ header menu và footer | Đã sửa |
-| T13 | B | Layout gallery theo tổng số dự án, filter chỉ ẩn/hiện item; không đổi grid khi còn một | Đã sửa |
-| T14 | B | Card text-only bỏ hẳn vùng visual, nền surface-muted, title duy nhất | Đã sửa |
-| T15 | B | Dùng typography DS-05, bỏ các cỡ 10/15/19/30px ngoài thang; H3 22–24, body 16, mono ≥12, wordmark 20–22 | Đã sửa |
-| T16 | B | Grid 640/1024, menu hamburger <768; kiểm tra R12 min 44px cả ngang/dọc; một card ngang chỉ ≥1024 | Đã sửa; đo hit target |
-| T17 | B | Contact card h2; Projects h2 ẩn trước h3, footer label là p; 404 chung không footer | Đã sửa |
-| T18 | B | Bỏ nhãn phụ Understand/Explore/Build trên Hero | Đã sửa |
-| T19 | B | Projects có lead riêng trung thực khi 0 dự án công khai | Đã sửa |
-| T20 | B | Skip link VI/EN; nút gửi email dùng Mail icon, không ExternalLink | Đã sửa |
-| T21 | B | DESIGN.md và README.md cập nhật V0.8; các ghi chú bàn giao cũ giữ như lịch sử | Đã cập nhật |
+| T1 | A | Event delegation giới hạn `button[data-theme]`, `button#copy` và đúng liên kết; click thường không render lại, menu native details mở, copy có phản hồi | Đạt — Claude retest V0.8 (PR #7) |
+| T2 | A | Card đơn ngang chỉ ≥1024, dưới mức đó xếp dọc; visual width 100%, min-width 0, 16:10, không min-height; Related và AI Lab dùng cùng logic | Đạt — Claude retest V0.8 (PR #7) |
+| T3 | A | Diagram height theo nội dung, không tỷ lệ 4:3/min-height; luồng đầu vào, AI hỗ trợ, người duyệt, kết quả riêng từng nhóm; wrap text | Đạt — Claude retest V0.8 (PR #7) |
+| T4 | A | Home links Xem chi tiết tới Services đúng section ID; production URL /vi/services#content, #management, #workflow và tương ứng EN; anchor offset/focus | Đạt — Claude retest V0.8 (PR #7) |
+| T5 | A | About đủ section mẫu/rút gọn theo D20; Case Study đủ section mẫu/rút gọn, meta công nghệ; card/hero/gallery ảnh hoặc không ảnh. Ảnh minh họa riêng được ghi nhãn, không có ảnh dự án thật đã được duyệt; không tạo tên hoặc chân dung thật giả | Đạt — ảnh thật vẫn chờ Owner duyệt |
+| T6 | A | D19: CTA About, 404 VI/EN và 404 chung khi 0 → Services; khi có dự án → Projects, menu giữ Projects | Đạt — Claude retest V0.8 (PR #7) |
+| T7 | B | Mỗi lần chỉ mở một details; click ngoài đóng, Escape đóng và trả focus | Đạt — Claude retest V0.8 (PR #7) |
+| T8 | B | Header/footer link hiển thị locale đích VI/EN, accessible name chứa nhãn, hreflang; Home tĩnh VI/EN có anchor fallback trong file riêng. Các URL route thực và no-JS trên toàn site kiểm tra ở Phase 3 | Đạt — Claude retest V0.8 (PR #7) |
+| T9 | B | Copy lỗi hướng dẫn thủ công bằng text-primary; success chỉ khi Clipboard API thành công, aria-live | Đạt — Claude retest V0.8 (PR #7) |
+| T10 | B | Footer link VI/EN và theme menu 3 lựa chọn hoạt động cùng header | Đạt — Claude retest V0.8 (PR #7) |
+| T11 | B | Featured tối đa hai mẫu trong prototype; AI Lab preview loại trừ ID ở Featured, ẩn khi rỗng. Có trạng thái 3 dự án để thử trường hợp còn AI Lab | Đạt — Claude retest V0.8 (PR #7) |
+| T12 | B | 404 chung chỉ wordmark, hai khối VI/EN; bỏ header menu và footer | Đạt — Claude retest V0.8 (PR #7) |
+| T13 | B | Layout gallery theo tổng số dự án, filter chỉ ẩn/hiện item; không đổi grid khi còn một | Đạt — Claude retest V0.8 (PR #7) |
+| T14 | B | Card text-only bỏ hẳn vùng visual, nền surface-muted, title duy nhất | Đạt — Claude retest V0.8 (PR #7) |
+| T15 | B | Dùng typography DS-05, bỏ các cỡ 10/15/19/30px ngoài thang; H3 22–24, body 16, mono ≥12, wordmark 20–22 | Đạt — Claude retest V0.8 (PR #7) |
+| T16 | B | Grid 640/1024, menu hamburger <768; kiểm tra R12 min 44px cả ngang/dọc; một card ngang chỉ ≥1024 | Đạt — N1 là tinh chỉnh triển khai |
+| T17 | B | Contact card h2; Projects h2 ẩn trước h3, footer label là p; 404 chung không footer | Đạt — Claude retest V0.8 (PR #7) |
+| T18 | B | Bỏ nhãn phụ Understand/Explore/Build trên Hero | Đạt — Claude retest V0.8 (PR #7) |
+| T19 | B | Projects có lead riêng trung thực khi 0 dự án công khai | Đạt — Claude retest V0.8 (PR #7) |
+| T20 | B | Skip link VI/EN; nút gửi email dùng Mail icon, không ExternalLink | Đạt — Claude retest V0.8 (PR #7) |
+| T21 | B | DESIGN.md và README.md cập nhật V0.8; các ghi chú bàn giao cũ giữ như lịch sử | Đạt — Claude retest V0.8 (PR #7) |
 
-**Kiểm tra hiện tại của ChatGPT:** cú pháp JS hợp lệ; render logic trong Node VM cho 864 tổ hợp (9 màn hình × 4 số lượng × 2 ngôn ngữ × 3 theme × 2 media × 2 mức nội dung), kiểm tra có điều kiện CTA, count, card, sections, filter, 404, locale, heading, ảnh và bộ chọn event delegation. HTML parse được; Home VI được dựng sẵn và Home EN có fallback no-JS, không iframe; file standalone. Không có Chromium engine chạy được trong môi trường hiện tại, nên chưa xác minh tràn ngang bằng layout engine, tương phản thực, font thật, axe, phím Tab/Escape, clipboard thực, hoặc screen reader. Claude cần dùng trình duyệt để retest; đây không phải kết quả pass WCAG/production.
+**Kiểm tra trước retest của ChatGPT (lịch sử):** cú pháp JS hợp lệ; render logic trong Node VM cho 864 tổ hợp (9 màn hình × 4 số lượng × 2 ngôn ngữ × 3 theme × 2 media × 2 mức nội dung), kiểm tra có điều kiện CTA, count, card, sections, filter, 404, locale, heading, ảnh và bộ chọn event delegation. HTML parse được; Home VI được dựng sẵn và Home EN có fallback no-JS, không iframe; file standalone. Không có Chromium engine chạy được trong môi trường hiện tại, nên chưa xác minh tràn ngang bằng layout engine, tương phản thực, font thật, axe, phím Tab/Escape, clipboard thực, hoặc screen reader. Đây không phải kết quả pass WCAG/production.
+
+**Kết quả retest của Claude (PR #7):** Chromium với font Be Vietnam Pro và IBM Plex Mono; 288 trạng thái tại 10 bề rộng (2.880 phép đo Light, không tràn ngang), axe các trạng thái đại diện ở 390/1440px cả Light và Dark, kiểm tra chuột/bàn phím/clipboard thành công và thất bại, Home không JS. T1–T21 và D18–D20 đều đạt; không còn blocker thiết kế. R18 favicon 16px vẫn chờ Phase 3. Axe còn báo banner trùng do toolbar riêng của prototype, không phải layout website chính thức. Chưa kiểm tra Cloudflare, Lighthouse, screen reader, Safari, Firefox, thiết bị thật.
+
+**N1–N5 (không chặn duyệt):** N1 đã được bổ sung vào mục 5 (Spacing, grid, shape), áp dụng khi code; N2 đóng menu khi focus rời, N3 căn giữa dọc copyright với ngôn ngữ/theme thực hiện Phase 3; N4 bổ sung About có ảnh khi Owner chọn ảnh 3:4; N5 chỉ là sai lệch 2px của khung prototype, không phải breakpoint production. Không cần xuất lại prototype.
 
 ## 8. Các bước tiếp theo và điều kiện chuyển Phase
 
-1. Claude (D-02) kiểm tra lại prototype V0.8 do Owner chuyển riêng, ưu tiên T1–T6 trước, sau đó các mục T7–T21/R liên quan. Kiểm tra 320, 390, 640, 700, 768, 1024 và 1440px; VI/EN, Light/Dark/System, 0/1/2/3 dự án, ảnh/không ảnh, đầy đủ/rút gọn. Ghi lại kết quả, không tự sửa thiết kế.
-2. D18–D20 đã merge main; D-04 vẫn In Review, D-02 In Progress chờ retest. Phase 2.8 chỉ khi Claude xác nhận điểm chặn đã xử lý, Owner duyệt cuối DS-06/DS-08 và merge PR #5.
-3. Trước Phase 3, Owner duyệt câu chữ VI theo từng trang; nội dung chưa duyệt không đưa vào public repo. Chưa viết mã nguồn website, chưa deploy.
+1. D-02 đã hoàn thành retest, D-04 đã được Owner duyệt và D-05 đã hoàn thiện tài liệu cuối; Owner là người merge PR #5 để đóng Phase 2.8. D18–D20, review PR #7 đã trên main; DS-06–DS-08 có hiệu lực chính thức sau merge PR #5.
+2. Phase 3: sau khi Phase 2.8 đóng, Claude có thể khởi tạo khung kỹ thuật và chạy thử Cloudflare, không chứa nội dung chưa duyệt. Không triển khai các trang có câu chữ VI chưa được Owner phê duyệt; Owner có thể duyệt lần lượt từng trang. Chưa viết mã nguồn website hoặc deploy trong PR này.
+3. Các tinh chỉnh N1–N5 được bàn giao theo kết quả review; không cần thêm vòng prototype.
 4. Phase 3: kiểm tra static export, Cloudflare HTTP 404/locale routes, root locale, no-JS toàn website, theme không nháy, filter Back/canonical, a11y (screen reader/400% zoom/keyboard/axe), Safari/Firefox, SEO/noindex, Lighthouse mobile ≥90. R18 favicon 16px/asset có thể thực hiện song song đầu Phase 3. Trước launch cần nội dung/bản dịch và tài nguyên được duyệt, analytics nếu được quyết định.
 5. Mọi case study vẫn chỉ được xuất bản theo Approval; không phát hành prototype nội bộ.
 

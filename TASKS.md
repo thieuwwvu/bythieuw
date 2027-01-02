@@ -1,6 +1,6 @@
 # Tiến độ và bàn giao
 
-Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.7 — Prototype V0.8 đã hiệu chỉnh, chờ Claude retest; Phase 2.6 In Review. Phase 1 đã hoàn thành**.
+Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.8 — Owner đã duyệt cuối V0.8, chờ Owner merge PR #5 để đóng Phase 2. Phase 1 đã hoàn thành**.
 
 **Task Status:** Backlog, Ready, In Progress, In Review, Blocked, Done. Mỗi việc có một Task Owner duy nhất.
 
@@ -23,10 +23,10 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.7 — Prototype V
 | Task ID | Việc | Task Owner | Task Status | Acceptance Criteria |
 |---|---|---|---|---|
 | D-01 | Brand identity, information architecture, user flow, wireframe, design system | ChatGPT | Done | Phase 2.1–2.5 đã được Owner duyệt và merge PR #2 |
-| D-02 | Phản biện kỹ thuật cho đề xuất thiết kế | Claude | In Progress | Nêu rõ điểm khả thi, rủi ro và cách thay thế |
+| D-02 | Phản biện kỹ thuật cho đề xuất thiết kế | Claude | Done | Nêu rõ điểm khả thi, rủi ro và cách thay thế |
 | D-03 | Cung cấp thông tin dự án, tên thật và ảnh cá nhân | Project Owner | Ready | Đủ các mục "Cần trong Phase 2" ở mục 16 của PROJECT.md |
-| D-04 | High-fidelity UI, năm trang + Case Study + 404 | ChatGPT | In Review | Các màn hình desktop/mobile, Light/Dark, VI/EN được Owner xem xét |
-| D-05 | Hoàn thiện DESIGN.md và nghiệm thu Phase 2 | ChatGPT | Backlog | Đã có phản biện kỹ thuật của Claude, các điều chỉnh được Owner duyệt |
+| D-04 | High-fidelity UI, năm trang + Case Study + 404 | ChatGPT | Done | Các màn hình desktop/mobile, Light/Dark, VI/EN được Owner xem xét |
+| D-05 | Hoàn thiện DESIGN.md và nghiệm thu Phase 2 | ChatGPT | Done | Đã có phản biện kỹ thuật, Owner duyệt cuối, bổ sung N1; việc đóng Phase 2.8 chờ Owner merge PR #5 |
 
 ### Tiến độ chi tiết D-01
 
@@ -37,9 +37,9 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.7 — Prototype V
 | 2.3 | User Flow | Owner đã duyệt, ghi vào DESIGN.md |
 | 2.4 | Wireframe | Owner đã duyệt, ghi vào DESIGN.md |
 | 2.5 | Design System V1.0 chi tiết | Owner đã duyệt, ghi DESIGN.md |
-| 2.6 | High-fidelity UI | In Review — prototype V0.8 đã sửa T1–T21, chờ retest và Owner duyệt |
-| 2.7 | Claude Technical Review | In Progress — PR #6 đã merge; Claude retest prototype V0.8 sau hiệu chỉnh |
-| 2.8 | Final Approval | Backlog |
+| 2.6 | High-fidelity UI | Done — Owner đã duyệt cuối V0.8 |
+| 2.7 | Claude Technical Review | Done — PR #7 đã merge; T1–T21 và D18–D20 đạt |
+| 2.8 | Final Approval | Owner đã duyệt; chờ Owner merge PR #5 để đóng Phase 2.8 |
 
 ## Handover Notes
 
@@ -103,3 +103,9 @@ Cập nhật: 2027-01-02. Giai đoạn hiện tại: **Phase 2.7 — Prototype V
 - Prototype HTML riêng đã được xuất lại cho Owner chuyển trực tiếp Claude; không commit hoặc deploy. Có 9 màn hình, 0/1/2/3 dự án mẫu, VI/EN, Light/Dark/System, ảnh/không ảnh, đầy đủ/rút gọn; 7 kích thước kiểm tra và fit. Hình mẫu AI được ghi nhãn, không phải ảnh dự án thật. Home VI/EN có fallback tĩnh nếu JS bị chặn; muốn thử đầy đủ cần mở file bằng trình duyệt.
 - ChatGPT đã kiểm tra cú pháp/DOM tĩnh, logic 864 tổ hợp và event selector T1; chưa có Chromium chạy được để xác nhận layout, menu/clipboard thực, axe/font thật. Claude kiểm tra lại trên Chromium với Be Vietnam Pro và IBM Plex Mono; ưu tiên T1–T6, thử cả hai biến thể T5, sau đó T7–T21. Kết quả ghi bổ sung DESIGN_REVIEW.md trên nhánh riêng theo quy trình; Owner duyệt cuối sau khi retest đạt.
 - Điều kiện Phase 3: retest kỹ thuật đạt, Owner duyệt cuối/merge PR #5 và duyệt copy VI. Không thay stack, Publication Status, không công khai prototype.
+
+### 2027-01-02, ChatGPT → Owner / Claude: Final Design Approval V0.8 (D-05)
+
+- Owner đã duyệt cuối giao diện V0.8. PR #7 đã merge vào main, nhánh `design/phase-2-6` đã đồng bộ. Claude retest 2.880 phép đo bố cục trên Chromium, không tràn ngang; T1–T21 và D18–D20 đều đạt, không còn blocker thiết kế. D-02, D-04, D-05 Done; DS-06, DS-07, DS-08 cập nhật trong DESIGN.md và PROJECT.md. PR #5 chuyển Ready for review; chỉ Owner merge để đóng Phase 2.8.
+- N1 đã bổ sung đặc tả: các khối đúng ba mục dùng 3 cột từ 768px, 1 cột dưới 768px; các mốc lưới khác giữ nguyên. Claude áp dụng N1, N2 (đóng menu khi focus rời), N3 (căn giữa dọc copyright) khi code; N4 khi Owner cung cấp ảnh; N5 chỉ là khung xem prototype. R18 favicon 16px làm đầu Phase 3.
+- Sau khi Owner merge PR #5, Claude có thể khởi tạo khung kỹ thuật và chạy thử Cloudflare không chứa nội dung. Owner duyệt câu chữ VI theo từng trang trước khi triển khai nội dung; bản dịch EN, ảnh và case study phải được duyệt trước launch. Giữ checklist runtime Phase 3 trong DESIGN_REVIEW.md. Chưa viết code production, chưa deploy, không commit prototype hoặc nội dung chưa duyệt.

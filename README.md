@@ -4,7 +4,7 @@
 
 Website thương hiệu cá nhân kết hợp AI Lab: biến AI thành giải pháp thực tế cho công việc và kinh doanh.
 
-**Trạng thái:** Phase 2.7, prototype V0.8 đã hiệu chỉnh theo technical review, chờ Claude retest và Owner duyệt cuối; Phase 1 hoàn thành (PR #1 và #3 đã merge; main đã được bảo vệ theo xác nhận Owner). Repository hiện chỉ có tài liệu, chưa có mã nguồn website.
+**Trạng thái:** Phase 2.8, Owner đã duyệt cuối thiết kế V0.8 và Claude đã retest đạt; chờ merge PR #5 để đóng Phase 2. Phase 1 hoàn thành (PR #1 và #3 đã merge; main đã được bảo vệ theo xác nhận Owner). Repository hiện chỉ có tài liệu, chưa có mã nguồn website.
 
 ## Tài liệu
 
@@ -14,8 +14,8 @@ Website thương hiệu cá nhân kết hợp AI Lab: biến AI thành giải ph
 | [AGENTS.md](AGENTS.md) | Quy tắc làm việc chung cho AI |
 | [TASKS.md](TASKS.md) | Tiến độ và bàn giao |
 | [SETUP.md](SETUP.md) | Chuẩn bị môi trường phát triển |
-| [DESIGN.md](DESIGN.md) | Thiết kế Phase 2.1–2.5 đã duyệt; V0.8 hiệu chỉnh T1–T21 sau Phase 2.7, chờ retest |
-| [DESIGN_REVIEW.md](DESIGN_REVIEW.md) | Phản biện sơ bộ R1–R19 và hoàn chỉnh T1–T21 của Claude; D15–D20 đã duyệt |
+| [DESIGN.md](DESIGN.md) | Thiết kế V0.8 đã được Owner duyệt cuối, bổ sung N1; chờ merge PR #5 |
+| [DESIGN_REVIEW.md](DESIGN_REVIEW.md) | Phản biện R1–R19, T1–T21 và retest V0.8 (PR #7); D15–D20 đã duyệt, không còn blocker thiết kế |
 
 `CHANGELOG.md` được duy trì từ bản phát hành đầu tiên.
 
